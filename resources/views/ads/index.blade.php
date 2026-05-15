@@ -1,0 +1,211 @@
+@extends('layouts.app')
+@section('title', 'My Ads – Deep Escorts')
+
+@push('styles')
+<style>
+    /* ── PRIVATE AREA LAYOUT ── */
+    .private-container { display: flex; min-height: 100vh; background: #f4f5f9; }
+
+    /* Sidebar */
+    .sidebar { width: 240px; background: #fff; border-right: 1px solid #e0e0e0; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; flex-shrink: 0; }
+    .sidebar-header { padding: 24px; border-bottom: 1px solid #eee; }
+    .sidebar-logo { font-size: 18px; font-weight: 900; color: #f05a00; text-decoration: none; }
+    .sidebar-logo span { color: #8f83f7; }
+    .sidebar-nav { flex: 1; padding: 16px 0; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 24px; color: #555; text-decoration: none; font-weight: 700; font-size: 14px; transition: all 0.2s; }
+    .nav-item:hover { background: #f8f8fb; color: #f05a00; }
+    .nav-item.active { background: #fff4ee; color: #f05a00; border-right: 3px solid #f05a00; }
+    .nav-icon { width: 20px; text-align: center; }
+
+    /* Main Content */
+    .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    /* Sticky Header */
+    .sticky-header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e0e0e0; padding: 12px 32px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; height: 64px; }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .header-right { display: flex; align-items: center; gap: 20px; }
+
+    .btn-post-ad { background: #f05a00; color: #fff; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 800; font-size: 13px; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .icon-btn { color: #777; cursor: pointer; position: relative; display: flex; align-items: center; }
+    .badge { position: absolute; top: -5px; right: -5px; background: #cc355d; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; border: 2px solid #fff; }
+
+    /* Account Dropdown */
+    .account-dropdown { position: relative; display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 4px; border-radius: 8px; transition: background 0.2s; }
+    .account-dropdown:hover { background: #f0f0f5; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: #eee; object-fit: cover; }
+    .dropdown-menu { position: absolute; top: 100%; right: 0; width: 240px; background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: none; margin-top: 10px; padding: 8px 0; z-index: 1100; }
+    .account-dropdown:hover .dropdown-menu { display: block; }
+    .dropdown-header { padding: 12px 20px; border-bottom: 1px solid #eee; margin-bottom: 8px; }
+    .dropdown-user-name { font-weight: 800; font-size: 14px; color: #111; }
+    .dropdown-user-email { font-size: 12px; color: #888; }
+    .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 10px 20px; color: #555; text-decoration: none; font-size: 13px; font-weight: 700; }
+    .dropdown-item:hover { background: #f8f8fb; color: #f05a00; }
+    .dropdown-divider { height: 1px; background: #eee; margin: 8px 0; }
+
+    /* My Ads Tabs */
+    .content-wrapper { padding: 32px; flex: 1; }
+    .ads-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
+    .tab-nav { display: flex; gap: 32px; border-bottom: 2px solid #e0e0e0; padding-bottom: 0; }
+    .tab-link { color: #888; text-decoration: none; font-weight: 700; font-size: 15px; padding-bottom: 12px; position: relative; }
+    .tab-link.active { color: #f05a00; }
+    .tab-link.active::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px; background: #f05a00; }
+    .count { font-size: 12px; background: #eee; padding: 2px 8px; border-radius: 10px; color: #666; margin-left: 4px; }
+    .tab-link.active .count { background: #f05a00; color: #fff; }
+
+    /* Ad Cards */
+    .ad-list { display: grid; gap: 16px; }
+    .ad-card-p { background: #fff; border-radius: 12px; border: 1px solid #eef0f5; padding: 16px; display: flex; gap: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+    .ad-img-p { width: 120px; height: 120px; border-radius: 8px; background: #f9f9fc; object-fit: cover; }
+    .ad-body-p { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .ad-title-p { font-size: 17px; font-weight: 800; color: #111; margin-bottom: 4px; }
+    .ad-loc-p { font-size: 13px; color: #888; margin-bottom: 8px; }
+    .ad-meta-p { display: flex; gap: 15px; font-size: 12px; color: #999; }
+    .ad-actions-p { display: flex; gap: 10px; }
+    .btn-action { padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; border: 1px solid #ddd; background: #fff; color: #555; text-decoration: none; cursor: pointer; }
+    .btn-action:hover { border-color: #f05a00; color: #f05a00; }
+    .btn-action.primary { background: #f05a00; border-color: #f05a00; color: #fff; }
+    .btn-action.primary:hover { background: #d04a00; }
+
+    @media (max-width: 900px) {
+        .sidebar { display: none; }
+        .sticky-header { padding: 12px 16px; }
+    }
+</style>
+@endpush
+
+@section('content')
+<div class="private-container">
+    {{-- Sidebar --}}
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="{{ route('home') }}" class="sidebar-logo">DEEPESCORTS<span>|IN</span></a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ route('dashboard') }}" class="nav-item">
+                <span class="nav-icon">📊</span> Dashboard
+            </a>
+            <a href="{{ route('ads.index') }}" class="nav-item active">
+                <span class="nav-icon">📋</span> My Ads
+            </a>
+            <a href="{{ route('profile.billing') }}" class="nav-item">
+                <span class="nav-icon">🧾</span> Billing History
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">⚙️</span> Settings
+            </a>
+        </nav>
+        <div style="padding: 20px; border-top: 1px solid #eee;">
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" style="background:none; border:none; width:100%; text-align:left; cursor:pointer;" class="nav-item">
+                    <span class="nav-icon">🚪</span> Logout
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    {{-- Main Area --}}
+    <main class="main-content">
+        {{-- Sticky Header --}}
+        <header class="sticky-header">
+            <div class="header-left">
+                <span class="icon-btn" onclick="openSidebar(event)" style="font-size: 20px; cursor: pointer;">☰</span>
+                <h1 style="font-size: 18px; font-weight: 800;">My Ads</h1>
+            </div>
+            <div class="header-right">
+                <a href="{{ route('ads.create') }}" class="btn-post-ad">
+                    <span>+</span> POST YOUR AD
+                </a>
+                <div class="icon-btn">
+                    🔔 <span class="badge">3</span>
+                </div>
+
+                {{-- Account Dropdown --}}
+                <div class="account-dropdown">
+                    <img src="{{ auth()->user()->profile_photo ? asset('storage/'.auth()->user()->profile_photo) : 'https://ui-avatars.com/api/?name='.urlencode(auth()->user()->name) }}" class="avatar">
+                    <span style="font-weight: 700; font-size: 14px;">My Account</span>
+                    <span>▼</span>
+
+                    <div class="dropdown-menu">
+                        <div class="dropdown-header">
+                            <div class="dropdown-user-name">{{ auth()->user()->name }}</div>
+                            <div class="dropdown-user-email">{{ auth()->user()->email }}</div>
+                        </div>
+                        <a href="{{ route('ads.index') }}" class="dropdown-item">📋 My Ads</a>
+                        <a href="{{ route('ads.create') }}" class="dropdown-item">➕ Post Ad</a>
+                        <a href="{{ route('profile.billing') }}" class="dropdown-item">🧾 Billing History</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item">👤 Profile Settings</a>
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="dropdown-item" style="background:none; border:none; width:100%; text-align:left; cursor:pointer;">🚪 Logout</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            {{-- Tabs --}}
+            <div class="ads-header">
+                <nav class="tab-nav">
+                    <a href="{{ route('ads.index', ['status' => 'active']) }}" class="tab-link {{ $status === 'active' || $status === 'all' ? 'active' : '' }}">
+                        Active <span class="count">{{ \App\Models\Ad::where('user_id', auth()->id())->where('status', 'active')->count() }}</span>
+                    </a>
+                    <a href="{{ route('ads.index', ['status' => 'draft']) }}" class="tab-link {{ $status === 'draft' ? 'active' : '' }}">
+                        Draft <span class="count">{{ \App\Models\Ad::where('user_id', auth()->id())->where('status', 'draft')->count() }}</span>
+                    </a>
+                    <a href="{{ route('ads.index', ['status' => 'promoted']) }}" class="tab-link {{ $status === 'promoted' ? 'active' : '' }}">
+                        Promoted <span class="count">{{ \App\Models\Ad::where('user_id', auth()->id())->where('is_promoted', true)->count() }}</span>
+                    </a>
+                    <a href="{{ route('ads.index', ['status' => 'paused']) }}" class="tab-link {{ $status === 'paused' ? 'active' : '' }}">
+                        Paused <span class="count">{{ \App\Models\Ad::where('user_id', auth()->id())->where('status', 'paused')->count() }}</span>
+                    </a>
+                    <a href="{{ route('ads.index', ['status' => 'expired']) }}" class="tab-link {{ $status === 'expired' ? 'active' : '' }}">
+                        Expired <span class="count">{{ \App\Models\Ad::where('user_id', auth()->id())->where('status', 'expired')->count() }}</span>
+                    </a>
+                </nav>
+            </div>
+
+            {{-- Ad List --}}
+            <div class="ad-list">
+                @forelse($ads as $ad)
+                    <div class="ad-card-p">
+                        <img src="{{ $ad->coverImage ? asset('storage/'.$ad->coverImage->thumbnail_path) : 'https://via.placeholder.com/120?text=No+Image' }}" class="ad-img-p">
+                        <div class="ad-body-p">
+                            <div>
+                                <div class="ad-title-p">{{ $ad->title }}</div>
+                                <div class="ad-loc-p">📍 {{ $ad->district?->name }}, {{ $ad->district?->state?->name }}</div>
+                                <div class="ad-meta-p">
+                                    <span>👁️ {{ $ad->views_count }} views</span>
+                                    <span>📞 {{ $ad->contact_clicks }} clicks</span>
+                                    <span>📅 Expired: {{ $ad->expires_at?->format('d M Y') }}</span>
+                                </div>
+                            </div>
+                            <div class="ad-actions-p">
+                                <a href="{{ route('ads.edit', $ad) }}" class="btn-action">Edit Ad</a>
+                                @if($ad->status === 'active')
+                                    <form action="{{ route('ads.pause', $ad) }}" method="POST">@csrf<button type="submit" class="btn-action">Pause</button></form>
+                                @elseif($ad->status === 'paused')
+                                    <form action="{{ route('ads.resume', $ad) }}" method="POST">@csrf<button type="submit" class="btn-action">Resume</button></form>
+                                @endif
+                                <a href="{{ route('ads.show', $ad) }}" class="btn-action primary">View Live</a>
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div style="text-align: center; padding: 60px; color: #888;">
+                        <div style="font-size: 40px; margin-bottom: 10px;">📋</div>
+                        <p>No ads found in this category.</p>
+                        <a href="{{ route('ads.create') }}" style="color: #f05a00; font-weight: 700; text-decoration: none;">Post your first ad now</a>
+                    </div>
+                @endforelse
+            </div>
+
+            <div style="margin-top: 24px;">
+                {{ $ads->appends(request()->query())->links() }}
+            </div>
+        </div>
+    </main>
+</div>
+@endsection

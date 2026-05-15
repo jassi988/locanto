@@ -1,0 +1,202 @@
+@extends('layouts.app')
+@section('title', 'Deep Escorts – Find Services in Your City')
+
+@section('content')
+<style>
+    .ww-home-hero {
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+        background: radial-gradient(circle at 68% 40%, #3b2aaf 0%, #2f208f 25%, #27187E 65%, #201466 100%);
+        color: #fff;
+        overflow: hidden;
+    }
+    .ww-home-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 22px 16px 42px;
+    }
+    .ww-home-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+    }
+    .ww-home-brand {
+        color: #fff;
+        text-decoration: none;
+        font-size: 32px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: .6px;
+    }
+    .ww-home-brand span { color: #8f83f7; }
+    .ww-home-nav { display: flex; align-items: center; gap: 16px; }
+    .ww-home-nav a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 17px;
+        font-weight: 800;
+    }
+    .ww-home-cta {
+        background: #5a3df0;
+        padding: 14px 22px;
+        border-radius: 14px;
+    }
+    .ww-home-content {
+        display: grid;
+        grid-template-columns: minmax(320px, 1fr) minmax(280px, 560px);
+        gap: 20px;
+        align-items: end;
+    }
+    .ww-home-title {
+        margin-top: 18px;
+        margin-bottom: 14px;
+        line-height: .98;
+        font-size: 64px;
+        font-weight: 900;
+        color: #f7f7ff;
+    }
+    .ww-home-title span { display: block; margin-bottom: 6px; }
+    .ww-home-sub {
+        font-size: 34px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 10px;
+    }
+    .ww-home-sub strong { color: #8f83f7; }
+    .ww-home-visual {
+        position: relative;
+        min-height: 380px;
+    }
+    .ww-home-glow {
+        position: absolute;
+        right: 24px;
+        left: 24px;
+        bottom: 0;
+        top: 24px;
+        border-radius: 58% 42% 55% 45% / 42% 56% 44% 58%;
+        background: radial-gradient(circle at 50% 35%, rgba(138,120,255,.78), rgba(74,57,201,.44) 45%, rgba(39,24,126,0) 74%);
+    }
+    .ww-home-form {
+        margin-top: -8px;
+        width: min(760px, 100%);
+        margin-left: auto;
+        margin-right: auto;
+        background: #dbdde5;
+        border-radius: 999px;
+        padding: 4px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto;
+        align-items: center;
+        box-shadow: 0 10px 22px rgba(13, 8, 50, .26);
+        position: relative;
+        z-index: 5;
+    }
+    .ww-home-field {
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+    }
+    .ww-home-field + .ww-home-field {
+        border-left: 1.5px solid #c6cad4;
+    }
+    .ww-home-input,
+    .ww-home-select {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        outline: none;
+        color: #35305a;
+        font-size: 15px;
+        font-weight: 700;
+        font-family: 'Nunito', sans-serif;
+    }
+    .ww-home-input::placeholder { color: #70728a; }
+    .ww-home-select { appearance: none; cursor: pointer; }
+    .ww-home-input[list]::-webkit-calendar-picker-indicator { display: none !important; }
+    .ww-home-input[list]::-webkit-list-button { display: none !important; }
+    .ww-home-search {
+        border: none;
+        border-radius: 999px;
+        background: #5a3df0;
+        color: #fff;
+        font-weight: 900;
+        font-size: 14px;
+        letter-spacing: .4px;
+        width: 140px;
+        height: 48px;
+        cursor: pointer;
+    }
+    @media (max-width: 1080px) {
+        .ww-home-content { grid-template-columns: 1fr; }
+        .ww-home-visual { min-height: 220px; }
+    }
+    @media (max-width: 860px) {
+        .ww-home-form {
+            grid-template-columns: 1fr;
+            border-radius: 20px;
+            padding: 10px;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .ww-home-field {
+            min-height: 48px;
+            border-left: 0 !important;
+            border-radius: 12px;
+            background: #eceff6;
+        }
+        .ww-home-search { width: 100%; height: 50px; }
+    }
+    @media (max-width: 620px) {
+        .ww-home-title { font-size: 42px; }
+        .ww-home-sub { font-size: 22px; }
+        .ww-home-input { font-size: 15px; }
+        .ww-home-brand { font-size: 26px; }
+    }
+</style>
+
+<section class="ww-home-hero">
+    <div class="ww-home-inner">
+        <header class="ww-home-top">
+            <a href="{{ route('home') }}" class="ww-home-brand">Deep Escorts<span>IN</span></a>
+            <nav class="ww-home-nav">
+                <a href="{{ route('login') }}">LOG IN</a>
+                <a href="{{ route('ads.create') }}" class="ww-home-cta">POST YOUR AD</a>
+            </nav>
+        </header>
+
+        <div class="ww-home-content">
+            <div>
+                <h1 class="ww-home-title">
+                    <span>SIMPLE,</span>
+                    <span>RELIABLE,</span>
+                    <span>VERIFIED</span>
+                </h1>
+                <p class="ww-home-sub">Find <strong>ESCORTS</strong> in your city</p>
+            </div>
+
+            <div class="ww-home-visual">
+                <div class="ww-home-glow"></div>
+            </div>
+        </div>
+
+        <form action="{{ route('search') }}" method="GET" class="ww-home-form">
+            <div class="ww-home-field">
+                <input type="text" name="q" class="ww-home-input" placeholder="Looking for?" value="{{ request('q') }}">
+            </div>
+            <div class="ww-home-field">
+                <input type="text" name="state" class="ww-home-input" placeholder="Where?" autocomplete="off" list="stateOptions" value="{{ request('state') }}">
+                <datalist id="stateOptions">
+                    @foreach($states as $state)
+                        <option value="{{ $state->name }}">
+                    @endforeach
+                </datalist>
+            </div>
+            <button type="submit" class="ww-home-search">SEARCH</button>
+        </form>
+    </div>
+</section>
+@endsection

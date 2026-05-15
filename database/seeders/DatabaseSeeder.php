@@ -2,9 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Models\Plan;
+use App\Models\Subscription;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +18,45 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            PlanSeeder::class,
+            AdSettingSeeder::class,
+            ServiceCategorySeeder::class,
+            ServiceSeeder::class,
+            CountrySeeder::class,
         ]);
+
+        $defaultPlan = Plan::defaultPlan();
+
+        $user = User::firstOrCreate(
+            ['email' => 'test@example.com'],
+            [
+                'name' => 'Test User',
+                'password' => Hash::make('password'),
+                'role' => 'user',
+                'status' => 'active',
+                'current_plan_id' => $defaultPlan->id,
+                'email_verified_at' => now(),
+            ]
+        );
+
+        if (! $user->current_plan_id) {
+            $user->update(['current_plan_id' => $defaultPlan->id]);
+        }
+
+        Subscription::firstOrCreate(
+            [
+                'user_id' => $user->id,
+                'plan_id' => $defaultPlan->id,
+                'status' => 'active',
+            ],
+            [
+                'source' => 'default',
+                'starts_at' => now()->startOfMonth(),
+                'ends_at' => null,
+                'assigned_by' => null,
+                'notes' => 'Default seeded subscription.',
+            ]
+        );
     }
 }

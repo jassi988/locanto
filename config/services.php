@@ -35,4 +35,31 @@ return [
         ],
     ],
 
+    'mailgun' => [
+        'domain'   => env('MAILGUN_DOMAIN'),
+        'secret'   => env('MAILGUN_SECRET'),
+        'endpoint' => env('MAILGUN_ENDPOINT', 'api.mailgun.net'),
+        'scheme'   => 'https',
+    ],
+ 
+    // ── Google OAuth ──────────────────────────────────────────────────────────
+    'google' => [
+        'client_id'     => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect'      => env('GOOGLE_REDIRECT_URI', 'http://localhost:8000/auth/google/callback'),
+    ],
+ 
+    // ── Facebook OAuth ────────────────────────────────────────────────────────
+    'facebook' => [
+        'client_id'     => env('FACEBOOK_CLIENT_ID'),
+        'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
+        'redirect'      => env('FACEBOOK_REDIRECT_URI', '/auth/facebook/callback'),
+    ],
+
+    'country_state_city' => [
+        'base_url' => env('COUNTRY_STATE_CITY_BASE_URL', 'https://api.countrystatecity.in/v1'),
+        'api_key' => env('COUNTRY_STATE_CITY_API_KEY'),
+        'country_code' => env('COUNTRY_STATE_CITY_COUNTRY_CODE', 'IN'),
+    ],
+
 ];
