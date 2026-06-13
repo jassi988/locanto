@@ -155,7 +155,6 @@ class AdController extends Controller
     // ── Update ad ─────────────────────────────────────────────────────────────
     public function update(UpdateAdRequest $request, Ad $ad)
     {
-        dd($request);
         $this->authorizeAd($ad);
 
         DB::transaction(function () use ($request, $ad) {

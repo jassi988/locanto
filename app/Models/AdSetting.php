@@ -21,12 +21,19 @@ class AdSetting extends Model
 
     public static function get(): self
     {
-        return static::firstOrCreate(['id' => 1], [
-            'min_images'               => 2,
-            'max_images'               => 15,
-            'search_page_size'         => 20,
-            'require_approval'         => false,
-            'promoted_first_in_search' => true,
-        ]);
+        return \Illuminate\Support\Facades\Cache::rememberForever('ad_settings', function () {
+            return static::firstOrCreate(['id' => 1], [
+                'min_images'               => 2,
+                'max_images'               => 15,
+                'search_page_size'         => 20,
+                'require_approval'         => false,
+                'promoted_first_in_search' => true,
+            ]);
+        });
+    }
+
+    protected static function booted()
+    {
+        static::updated(fn () => \Illuminate\Support\Facades\Cache::forget('ad_settings'));
     }
 }

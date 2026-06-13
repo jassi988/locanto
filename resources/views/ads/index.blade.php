@@ -4,17 +4,17 @@
 @push('styles')
 <style>
     /* ── PRIVATE AREA LAYOUT ── */
-    .private-container { display: flex; min-height: 100vh; background: #f4f5f9; }
+    .private-container { display: flex; min-height: 100vh; background: #F7F7FF; }
 
     /* Sidebar */
-    .sidebar { width: 240px; background: #fff; border-right: 1px solid #e0e0e0; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; flex-shrink: 0; }
+    .sidebar { width: 240px; background: #fff; border-right: 1px solid var(--border); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; flex-shrink: 0; }
     .sidebar-header { padding: 24px; border-bottom: 1px solid #eee; }
-    .sidebar-logo { font-size: 18px; font-weight: 900; color: #f05a00; text-decoration: none; }
+    .sidebar-logo { font-size: 18px; font-weight: 900; color: var(--purple); text-decoration: none; }
     .sidebar-logo span { color: #8f83f7; }
     .sidebar-nav { flex: 1; padding: 16px 0; }
-    .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 24px; color: #555; text-decoration: none; font-weight: 700; font-size: 14px; transition: all 0.2s; }
-    .nav-item:hover { background: #f8f8fb; color: #f05a00; }
-    .nav-item.active { background: #fff4ee; color: #f05a00; border-right: 3px solid #f05a00; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 24px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 14px; transition: all 0.2s; }
+    .nav-item:hover { background: var(--purple-bg); color: var(--purple); }
+    .nav-item.active { background: var(--purple); color: #fff; border-right: 3px solid var(--purple-dark); }
     .nav-icon { width: 20px; text-align: center; }
 
     /* Main Content */
@@ -25,9 +25,9 @@
     .header-left { display: flex; align-items: center; gap: 12px; }
     .header-right { display: flex; align-items: center; gap: 20px; }
 
-    .btn-post-ad { background: #f05a00; color: #fff; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 800; font-size: 13px; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .btn-post-ad { background: var(--purple); color: #fff; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 800; font-size: 13px; text-decoration: none; display: flex; align-items: center; gap: 6px; }
     .icon-btn { color: #777; cursor: pointer; position: relative; display: flex; align-items: center; }
-    .badge { position: absolute; top: -5px; right: -5px; background: #cc355d; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; border: 2px solid #fff; }
+    .badge { position: absolute; top: -5px; right: -5px; background: var(--danger); color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; border: 2px solid #fff; }
 
     /* Account Dropdown */
     .account-dropdown { position: relative; display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 4px; border-radius: 8px; transition: background 0.2s; }
@@ -36,35 +36,35 @@
     .dropdown-menu { position: absolute; top: 100%; right: 0; width: 240px; background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: none; margin-top: 10px; padding: 8px 0; z-index: 1100; }
     .account-dropdown:hover .dropdown-menu { display: block; }
     .dropdown-header { padding: 12px 20px; border-bottom: 1px solid #eee; margin-bottom: 8px; }
-    .dropdown-user-name { font-weight: 800; font-size: 14px; color: #111; }
-    .dropdown-user-email { font-size: 12px; color: #888; }
-    .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 10px 20px; color: #555; text-decoration: none; font-size: 13px; font-weight: 700; }
-    .dropdown-item:hover { background: #f8f8fb; color: #f05a00; }
+    .dropdown-user-name { font-weight: 800; font-size: 14px; color: var(--text); }
+    .dropdown-user-email { font-size: 12px; color: var(--muted); }
+    .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 10px 20px; color: var(--text); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .dropdown-item:hover { background: var(--purple-bg); color: var(--purple); }
     .dropdown-divider { height: 1px; background: #eee; margin: 8px 0; }
 
     /* My Ads Tabs */
     .content-wrapper { padding: 32px; flex: 1; }
     .ads-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
     .tab-nav { display: flex; gap: 32px; border-bottom: 2px solid #e0e0e0; padding-bottom: 0; }
-    .tab-link { color: #888; text-decoration: none; font-weight: 700; font-size: 15px; padding-bottom: 12px; position: relative; }
-    .tab-link.active { color: #f05a00; }
-    .tab-link.active::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px; background: #f05a00; }
-    .count { font-size: 12px; background: #eee; padding: 2px 8px; border-radius: 10px; color: #666; margin-left: 4px; }
-    .tab-link.active .count { background: #f05a00; color: #fff; }
+    .tab-link { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 15px; padding-bottom: 12px; position: relative; }
+    .tab-link.active { color: var(--purple); }
+    .tab-link.active::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 3px; background: var(--purple); }
+    .count { font-size: 11px; background: #eee; padding: 2px 8px; border-radius: 10px; color: #666; margin-left: 4px; font-weight: 900; }
+    .tab-link.active .count { background: var(--purple); color: #fff; }
 
     /* Ad Cards */
     .ad-list { display: grid; gap: 16px; }
     .ad-card-p { background: #fff; border-radius: 12px; border: 1px solid #eef0f5; padding: 16px; display: flex; gap: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
     .ad-img-p { width: 120px; height: 120px; border-radius: 8px; background: #f9f9fc; object-fit: cover; }
     .ad-body-p { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .ad-title-p { font-size: 17px; font-weight: 800; color: #111; margin-bottom: 4px; }
-    .ad-loc-p { font-size: 13px; color: #888; margin-bottom: 8px; }
-    .ad-meta-p { display: flex; gap: 15px; font-size: 12px; color: #999; }
+    .ad-title-p { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .ad-loc-p { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .ad-meta-p { display: flex; gap: 15px; font-size: 12px; color: var(--muted); }
     .ad-actions-p { display: flex; gap: 10px; }
-    .btn-action { padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; border: 1px solid #ddd; background: #fff; color: #555; text-decoration: none; cursor: pointer; }
-    .btn-action:hover { border-color: #f05a00; color: #f05a00; }
-    .btn-action.primary { background: #f05a00; border-color: #f05a00; color: #fff; }
-    .btn-action.primary:hover { background: #d04a00; }
+    .btn-action { padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; border: 1.5px solid var(--border); background: #fff; color: var(--text); text-decoration: none; cursor: pointer; transition: 0.2s;}
+    .btn-action:hover { border-color: var(--purple); color: var(--purple); background: var(--purple-bg); }
+    .btn-action.primary { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .btn-action.primary:hover { background: var(--purple-dark); color: #fff; border-color: var(--purple-dark); }
 
     @media (max-width: 900px) {
         .sidebar { display: none; }
@@ -197,7 +197,7 @@
                     <div style="text-align: center; padding: 60px; color: #888;">
                         <div style="font-size: 40px; margin-bottom: 10px;">📋</div>
                         <p>No ads found in this category.</p>
-                        <a href="{{ route('ads.create') }}" style="color: #f05a00; font-weight: 700; text-decoration: none;">Post your first ad now</a>
+                        <a href="{{ route('ads.create') }}" style="color: var(--orange); font-weight: 700; text-decoration: none;">Post your first ad now</a>
                     </div>
                 @endforelse
             </div>

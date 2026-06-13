@@ -8,6 +8,7 @@ use App\Models\ServiceCategory;
 use App\Models\State;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Cache;
 
 class SearchController extends Controller
 {
@@ -89,15 +90,15 @@ class SearchController extends Controller
             'filters' => $filters,
             'discover_ads' => $discoverAds->map(fn (Ad $ad) => $this->transformAdCard($ad))->values(),
             'results' => $this->transformPaginator($results),
-            'states' => State::query()
+            'states' => Cache::remember('all_active_states', 3600, fn() => State::query()
                 ->where('is_active', true)
                 ->with(['districts' => fn ($query) => $query->where('is_active', true)->orderBy('name')])
                 ->orderBy('name')
-                ->get(),
-            'service_categories' => ServiceCategory::query()
+                ->get()),
+            'service_categories' => Cache::remember('all_service_categories', 3600, fn() => ServiceCategory::query()
                 ->with(['services' => fn ($query) => $query->where('is_active', true)->orderBy('sort_order')])
                 ->orderBy('sort_order')
-                ->get(),
+                ->get()),
         ];
 
         if ($request->wantsJson()) {

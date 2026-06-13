@@ -120,7 +120,7 @@
       display: block;
     }
 
-    /* Search bar */
+    /* Search bar (visible on desktop by default) */
     .ww-home-search-bar {
       display: flex;
       align-items: center;
@@ -129,7 +129,27 @@
       overflow: hidden;
       max-width: 580px;
       box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+      margin-top: 20px;
     }
+
+    /* Main purple search trigger button (hidden on desktop) */
+    .btn-search-trigger {
+      display: none;
+      background: #6c4ef5;
+      color: var(--white);
+      border: none;
+      padding: 16px 60px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+      margin-top: 24px;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 8px 20px rgba(108, 78, 245, 0.3);
+    }
+    .btn-search-trigger:hover { background: #5a3de0; transform: translateY(-2px); }
+    .btn-search-trigger:active { transform: translateY(0); }
 
     .ww-home-search-bar input {
       flex: 1;
@@ -423,7 +443,16 @@
         opacity: 0.6;
       }
 
-      .ww-home-search-bar { max-width: 100%; }
+      .ww-home-search-bar {
+        max-width: 100%;
+        display: none; /* Hidden on phone by default */
+      }
+      .ww-home-search-bar.active {
+        display: flex; /* Show when button clicked on phone */
+      }
+      .btn-search-trigger {
+        display: inline-block; /* Show only on phone */
+      }
       .ww-home-search-bar input { padding: 12px 14px; font-size: 0.85rem; }
       .ww-home-search-bar button { padding: 12px 20px; }
 
@@ -443,6 +472,15 @@
     @media (max-width: 480px) {
       .ww-home-hero-text h1 { font-size: 1.7rem; }
       .ww-home-footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 901px) {
+      .ww-home-search-bar {
+        display: flex !important;
+      }
+      .btn-search-trigger {
+        display: none !important;
+      }
     }
 </style>
 
@@ -473,7 +511,10 @@
     <div class="ww-home-hero-text">
         <h1>SIMPLE,<br>RELIABLE,<br>VERIFIED</h1>
         <p>Find <span>ESCORTS</span> in your city</p>
-        <form action="{{ route('search') }}" method="GET" class="ww-home-search-bar">
+
+        <button class="btn-search-trigger" id="searchTrigger">Search</button>
+
+        <form action="{{ route('search') }}" method="GET" class="ww-home-search-bar" id="searchForm">
             <input type="text" name="q" placeholder="Looking for?" value="{{ request('q') }}" />
             <div class="ww-home-search-divider"></div>
             <input type="text" name="state" placeholder="Where?" autocomplete="off" list="stateOptions" value="{{ request('state') }}" />
@@ -492,6 +533,15 @@
         </svg>
     </div>
 </section>
+
+@push('scripts')
+<script>
+    document.getElementById('searchTrigger').addEventListener('click', function() {
+        this.style.display = 'none';
+        document.getElementById('searchForm').classList.add('active');
+    });
+</script>
+@endpush
 
 <!-- Featured Locations -->
 <section class="ww-home-featured">
