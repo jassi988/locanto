@@ -1,658 +1,858 @@
 @extends('layouts.app')
-@section('title', 'Deep Escorts – Find Services in Your City')
+@section('title', 'Your Brand – Find What You Need In Your City')
 
 @section('content')
-<style>
-    /* CSS from index.html applied here */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
 
-    :root {
-      --purple: #3d1fbd;
-      --purple-light: #5b3de8;
-      --purple-btn: #6c4ef5;
-      --purple-tag: #d5ccf9;
-      --purple-tag-text: #3d1fbd;
-      --dark: #111827;
-      --dark2: #1a2233;
-      --white: #ffffff;
-      --gray-bg: #f3f4f6;
-    }
+        :root {
+            --purple: #2b0b63;
+            --purple-deep: #6c4ef5;
+            --amber: #ffd6a6;
+            --dark: #0e0f1a;
+            --muted: #7b7f9a;
+            --cream: #faf8fb;
+        }
 
-    body {
-      font-family: 'Montserrat', sans-serif;
-      color: var(--dark);
-      overflow-x: hidden;
-      background: var(--white);
-    }
+        body {
+            font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+            color: var(--dark);
+            background: #fff
+        }
 
-    /* ===== NAVBAR ===== */
-    nav.ww-home-nav-wrap {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 60px;
-    }
+        /* ── NAV ── */
+        nav.site-nav-wrap {
+            position: absolute;
+            inset: 0 0 auto;
+            z-index: 120;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 48px;
+        }
 
-    .ww-home-logo {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--white);
-      letter-spacing: 1px;
-      text-decoration: none;
-    }
-    .ww-home-logo span { color: #7c5cfc; }
+        .site-logo {
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-decoration: none;
+            font-size: 1.2rem
+        }
 
-    .ww-home-nav-right {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
+        .site-logo span {
+            color: var(--purple-deep)
+        }
 
-    .ww-home-nav-login {
-      color: var(--white);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      letter-spacing: 0.5px;
-    }
+        .site-nav-right {
+            display: flex;
+            gap: 18px;
+            align-items: center
+        }
 
-    .ww-home-btn-post {
-      background: var(--purple-btn);
-      color: var(--white);
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 10px 22px;
-      border-radius: 6px;
-      text-decoration: none;
-      letter-spacing: 0.5px;
-      transition: background 0.2s;
-    }
-    .ww-home-btn-post:hover { background: #5a3de0; }
+        .site-nav-login {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .95rem
+        }
 
-    /* ===== HERO ===== */
-    .ww-home-hero {
-      background: var(--purple);
-      min-height: 420px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      padding: 100px 60px 60px 60px;
-    }
+        .site-btn-cta {
+            background: var(--purple-deep);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: .95rem;
+        }
 
-    .ww-home-hero-text {
-      flex: 1;
-      z-index: 2;
-    }
+        .site-mobile-nav {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            background: var(--purple);
+            position: relative;
+            z-index: 120;
+        }
 
-    .ww-home-hero-text h1 {
-      font-size: 3.6rem;
-      font-weight: 900;
-      color: var(--white);
-      line-height: 1.08;
-      text-transform: uppercase;
-      letter-spacing: -1px;
-      margin-bottom: 22px;
-    }
+        /* ── HERO ── */
+        .site-hero {
+            position: relative;
+            min-height: 580px;
+            overflow: hidden;
+            background: #1a0438;
+            display: flex;
+            align-items: center;
+        }
 
-    .ww-home-hero-text p {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--white);
-      margin-bottom: 36px;
-    }
-    .ww-home-hero-text p span { color: #a78bfa; }
+        /* Right side photo — placed via pseudo so gradient can overlay independently */
+        .site-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background-image: url('/assets/images/hero-image-2.png');
+            background-size: contain;
+            background-position: right center;
+            /* fade the left half to dark so text is readable */
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .05) 38%, black 62%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .05) 38%, black 62%);
+        }
 
-    .ww-home-hero-image {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      height: 100%;
-      max-height: 420px;
-      z-index: 1;
-      pointer-events: none;
-    }
-    .ww-home-hero-image svg {
-      height: 100%;
-      display: block;
-    }
+        /* dark purple wash over the whole thing */
+        .site-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(to right,
+                    rgba(26, 4, 56, .97) 0%,
+                    rgba(26, 4, 56, .93) 40%,
+                    rgba(26, 4, 56, .55) 65%,
+                    rgba(26, 4, 56, .15) 100%);
+        }
 
-    /* Search bar (visible on desktop by default) */
-    .ww-home-search-bar {
-      display: flex;
-      align-items: center;
-      background: var(--white);
-      border-radius: 50px;
-      overflow: hidden;
-      max-width: 580px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
-      margin-top: 20px;
-    }
+        .site-hero-inner {
+            position: relative;
+            z-index: 3;
+            padding: 130px 60px 80px;
+            max-width: 680px;
+            color: #fff;
+        }
 
-    /* Main purple search trigger button (hidden on desktop) */
-    .btn-search-trigger {
-      display: none;
-      background: #6c4ef5;
-      color: var(--white);
-      border: none;
-      padding: 16px 60px;
-      border-radius: 50px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      font-family: 'Montserrat', sans-serif;
-      cursor: pointer;
-      margin-top: 24px;
-      transition: background 0.2s, transform 0.1s;
-      box-shadow: 0 8px 20px rgba(108, 78, 245, 0.3);
-    }
-    .btn-search-trigger:hover { background: #5a3de0; transform: translateY(-2px); }
-    .btn-search-trigger:active { transform: translateY(0); }
+        .site-hero-inner h1 {
+            font-size: clamp(32px, 4.5vw, 52px);
+            line-height: 1.04;
+            font-weight: 900;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
 
-    .ww-home-search-bar input {
-      flex: 1;
-      border: none;
-      outline: none;
-      padding: 16px 24px;
-      font-size: 0.95rem;
-      font-family: 'Montserrat', sans-serif;
-      color: #555;
-      background: transparent;
-    }
+        .site-hero-inner h1 em {
+            font-style: normal;
+            color: var(--purple-deep)
+        }
 
-    .ww-home-search-divider {
-      width: 1px;
-      height: 28px;
-      background: #ddd;
-    }
+        .site-hero-inner p.lead {
+            font-size: 17px;
+            margin-bottom: 28px;
+            opacity: .92;
+            max-width: 500px;
+            line-height: 1.55
+        }
 
-    .ww-home-search-bar button {
-      background: var(--purple-btn);
-      color: var(--white);
-      border: none;
-      cursor: pointer;
-      padding: 16px 32px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      font-family: 'Montserrat', sans-serif;
-      letter-spacing: 1px;
-      border-radius: 50px;
-      margin: 4px;
-      transition: background 0.2s;
-    }
-    .ww-home-search-bar button:hover { background: #5a3de0; }
+        /* search card */
+        .site-search-card {
+            background: rgba(15, 5, 38, .7);
+            backdrop-filter: blur(6px);
+            border-radius: 16px;
+            padding: 18px 20px;
+            max-width: 640px;
+            border: 1px solid rgba(108, 78, 245, .3);
+        }
 
-    /* ===== FEATURED LOCATIONS ===== */
-    .ww-home-featured {
-      padding: 60px 60px 40px;
-      background: var(--white);
-    }
+        .site-search-card .card-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            font-weight: 700;
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-bottom: 12px;
+            opacity: .9;
+        }
 
-    .ww-home-featured h2 {
-      text-align: center;
-      font-size: 1.7rem;
-      font-weight: 800;
-      margin-bottom: 40px;
-      color: var(--dark);
-    }
+        .site-search-card .card-label svg {
+            color: var(--purple-deep)
+        }
 
-    .ww-home-locations-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+        .site-search-inputs {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
 
-    .ww-home-location-card {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      height: 180px;
-      text-decoration: none;
-      display: block;
-    }
+        .site-search-inputs .input-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 12px 16px;
+        }
 
-    .ww-home-location-card .overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0,0,0,0.3);
-      transition: background 0.3s ease;
-    }
-    .ww-home-location-card:hover .overlay { background: rgba(0,0,0,0.5); }
+        .site-search-inputs .input-wrap svg {
+            flex: none;
+            color: var(--muted)
+        }
 
-    .ww-home-location-name {
-      position: absolute;
-      bottom: 16px;
-      left: 18px;
-      color: var(--white);
-      font-size: 1.2rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
-      z-index: 2;
-    }
+        .site-search-inputs input {
+            border: none;
+            background: transparent;
+            font-size: .93rem;
+            color: #222;
+            width: 100%;
+            font-family: inherit;
+            outline: none;
+        }
 
-    .ww-home-see-more {
-      display: block;
-      text-align: center;
-      margin: 30px auto 0;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--dark);
-      text-decoration: underline;
-      cursor: pointer;
-    }
+        .site-search-inputs input::placeholder {
+            color: var(--muted)
+        }
 
-    /* ===== TOP SEARCHES ===== */
-    .ww-home-top-searches {
-      background: var(--gray-bg);
-      padding: 60px 60px;
-    }
+        .site-search-btn {
+            background: var(--purple-deep);
+            color: #fff;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: .95rem;
+            cursor: pointer;
+            white-space: nowrap;
+            letter-spacing: .04em;
+        }
 
-    .ww-home-top-searches h2 {
-      text-align: center;
-      font-size: 1.7rem;
-      font-weight: 800;
-      margin-bottom: 36px;
-      color: var(--dark);
-    }
+        /* trust badges */
+        .trust-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: 22px;
+            color: #fff;
+        }
 
-    .ww-home-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
+        .trust-row .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .82rem;
+            font-weight: 600;
+            opacity: .9;
+        }
 
-    .ww-home-tag {
-      background: var(--purple-tag);
-      color: var(--purple-tag-text);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-      font-family: 'Montserrat', sans-serif;
-      text-decoration: none;
-    }
-    .ww-home-tag:hover {
-      background: var(--purple-btn);
-      color: var(--white);
-    }
+        .trust-row .badge .ic {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, .35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            color: #fff;
+        }
 
-    /* ===== FOOTER ===== */
-    footer.ww-home-footer {
-      background: var(--dark2);
-      color: #aaa;
-      padding: 50px 60px 24px;
-    }
+        /* wave at hero bottom */
+        .site-hero-wave {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            z-index: 4;
+            line-height: 0;
+        }
 
-    .ww-home-footer-top {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
-      gap: 40px;
-      margin-bottom: 40px;
-    }
+        .site-hero-wave svg {
+            display: block;
+            width: 100%;
+            height: auto
+        }
 
-    .ww-home-footer-brand .ww-home-logo-footer {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--white);
-      letter-spacing: 1px;
-      display: block;
-      margin-bottom: 10px;
-    }
-    .ww-home-footer-brand .ww-home-logo-footer span { color: #7c5cfc; }
+        /* ── FEATURED ── */
+        .site-featured {
+            padding: 56px 60px;
+            background: var(--cream)
+        }
 
-    .ww-home-footer-brand p {
-      font-size: 0.82rem;
-      color: #aaa;
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
+        .section-head {
+            text-align: center;
+            margin-bottom: 30px
+        }
 
-    .ww-home-rta-badge {
-      background: var(--white);
-      color: #000;
-      font-size: 1rem;
-      font-weight: 900;
-      padding: 6px 12px;
-      display: inline-block;
-      margin-bottom: 12px;
-      border-radius: 2px;
-      letter-spacing: 2px;
-    }
-    .ww-home-rta-sub { font-size: 0.55rem; display: block; letter-spacing: 1px; font-weight: 700; }
+        .section-head h2 {
+            font-size: clamp(16px, 2vw, 22px);
+            font-weight: 800;
+            color: var(--dark)
+        }
 
-    .ww-home-payment-icons {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .ww-home-payment-icons .card {
-      background: var(--white);
-      border-radius: 6px;
-      padding: 6px 14px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: #1a1a6e;
-      letter-spacing: 0.5px;
-    }
-    .card.mc {
-      background: var(--white);
-      display: flex;
-      align-items: center;
-      gap: 2px;
-    }
-    .mc-circle {
-      width: 20px; height: 20px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-    .mc-red { background: #eb001b; }
-    .mc-orange { background: #f79e1b; margin-left: -8px; }
+        .section-head .crown {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 6px
+        }
 
-    .ww-home-footer-col h4 {
-      color: var(--white);
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-    .ww-home-footer-col ul { list-style: none; }
-    .ww-home-footer-col ul li { margin-bottom: 10px; }
-    .ww-home-footer-col ul li a {
-      color: #aaa;
-      text-decoration: none;
-      font-size: 0.85rem;
-      transition: color 0.2s;
-    }
-    .ww-home-footer-col ul li a:hover { color: var(--white); }
+        .section-head .crown::before,
+        .section-head .crown::after {
+            content: '';
+            flex: 1;
+            max-width: 80px;
+            height: 1.5px;
+            background: var(--purple-deep);
+            opacity: .35;
+        }
 
-    .ww-home-footer-bottom {
-      border-top: 1px solid #2d3748;
-      padding-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+        .section-head .crown svg {
+            color: var(--purple-deep)
+        }
 
-    .ww-home-footer-bottom p {
-      font-size: 0.78rem;
-      color: #6b7280;
-      line-height: 1.6;
-    }
+        .site-locations-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            max-width: 1100px;
+            margin: 0 auto
+        }
 
-    .ww-home-social-icons {
-      display: flex;
-      gap: 18px;
-    }
-    .ww-home-social-icons a {
-      color: #aaa;
-      font-size: 1rem;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .ww-home-social-icons a:hover { color: var(--white); }
+        .site-location-card {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            height: 160px;
+            display: block;
+            text-decoration: none;
+        }
 
-    /* SVG social icons */
-    .ww-home-social-icons svg { width: 18px; height: 18px; fill: currentColor; }
+        .site-location-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            transition: transform .4s ease;
+        }
 
-    /* ===== MOBILE NAV ===== */
-    .ww-home-mobile-nav {
-      display: none;
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 16px 20px;
-      align-items: center;
-      justify-content: space-between;
-    }
+        .site-location-card:hover img {
+            transform: scale(1.06)
+        }
 
-    .ww-home-hamburger { color: var(--white); cursor: pointer; }
-    .ww-home-hamburger svg { width: 28px; height: 28px; }
+        .site-location-card .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, .12), rgba(0, 0, 0, .52));
+            z-index: 2
+        }
 
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 900px) {
-      nav.ww-home-nav-wrap { display: none; }
-      .ww-home-mobile-nav { display: flex; }
+        .site-location-card .name {
+            position: absolute;
+            left: 14px;
+            bottom: 14px;
+            color: #fff;
+            font-weight: 800;
+            text-transform: uppercase;
+            z-index: 3;
+            font-size: .92rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
 
-      .ww-home-hero {
-        padding: 90px 20px 40px;
-        min-height: 520px;
-        align-items: flex-end;
-      }
+        .site-location-card .name svg {
+            width: 13px;
+            height: 13px;
+            opacity: .8
+        }
 
-      .ww-home-hero-text h1 { font-size: 2rem; }
-      .ww-home-hero-text p { font-size: 1rem; }
+        .site-see-more {
+            text-align: center;
+            display: block;
+            margin-top: 18px;
+            color: var(--muted);
+            text-decoration: underline;
+            font-size: .9rem;
+        }
 
-      .ww-home-hero-image {
-        height: 80%;
-        max-height: 380px;
-        right: -10px;
-        bottom: 0;
-        opacity: 0.6;
-      }
+        /* ── TAGS ── */
+        .site-top-searches {
+            padding: 42px 60px;
+            background: #fff
+        }
 
-      .ww-home-search-bar {
-        max-width: 100%;
-        display: none; /* Hidden on phone by default */
-      }
-      .ww-home-search-bar.active {
-        display: flex; /* Show when button clicked on phone */
-      }
-      .btn-search-trigger {
-        display: inline-block; /* Show only on phone */
-      }
-      .ww-home-search-bar input { padding: 12px 14px; font-size: 0.85rem; }
-      .ww-home-search-bar button { padding: 12px 20px; }
+        .site-top-searches h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 800;
+            font-size: clamp(16px, 2vw, 22px)
+        }
 
-      .ww-home-featured { padding: 40px 20px; }
-      .ww-home-locations-grid { grid-template-columns: 1fr; gap: 12px; }
-      .ww-home-location-card { height: 200px; }
+        .site-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center
+        }
 
-      .ww-home-top-searches { padding: 40px 20px; }
-      .ww-home-tags { gap: 8px; }
+        .site-tag {
+            background: #f3e8ff;
+            color: var(--purple-deep);
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: .88rem;
+        }
 
-      footer.ww-home-footer { padding: 40px 20px 20px; }
-      .ww-home-footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
-      .ww-home-footer-brand { grid-column: 1 / -1; }
-      .ww-home-footer-bottom { flex-direction: column; align-items: flex-start; }
-    }
+        /* ── CTA ── */
+        .site-cta {
+            padding: 0 60px 70px;
+            background: #fff
+        }
 
-    @media (max-width: 480px) {
-      .ww-home-hero-text h1 { font-size: 1.7rem; }
-      .ww-home-footer-top { grid-template-columns: 1fr 1fr; }
-    }
+        .site-cta .inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--purple);
+            border-radius: 18px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            color: #fff;
+        }
 
-    @media (min-width: 901px) {
-      .ww-home-search-bar {
-        display: flex !important;
-      }
-      .btn-search-trigger {
-        display: none !important;
-      }
-    }
-</style>
+        .site-cta .img-side {
+            min-height: 260px
+        }
 
-<!-- Desktop Nav -->
-<nav class="ww-home-nav-wrap">
-    <a href="{{ route('home') }}" class="ww-home-logo">DEEPESCORTS<span>|IN</span></a>
-    <div class="ww-home-nav-right">
-        <a href="{{ route('login') }}" class="ww-home-nav-login">LOG IN</a>
-        <a href="{{ route('ads.create') }}" class="ww-home-btn-post">POST YOUR AD</a>
+        .site-cta .img-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .site-cta .text-side {
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center
+        }
+
+        .site-cta h3 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 12px
+        }
+
+        .site-cta p {
+            opacity: .9;
+            margin-bottom: 24px;
+            max-width: 440px;
+            line-height: 1.6
+        }
+
+        .site-cta-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .site-cta-actions a {
+            padding: 12px 22px;
+            border-radius: 999px;
+            font-weight: 700;
+            text-decoration: none
+        }
+
+        .site-cta-primary {
+            background: var(--purple-deep);
+            color: #fff
+        }
+
+        .site-cta-ghost {
+            border: 1px solid rgba(255, 255, 255, .4);
+            color: #fff
+        }
+
+        /* ── FOOTER ── */
+        footer.site-footer {
+            background: #130921;
+            color: #bdbbd1;
+            padding: 48px 60px
+        }
+
+        .site-footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+
+        .site-footer-brand .site-logo-footer {
+            color: #fff;
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: block
+        }
+
+        .site-footer-brand p {
+            font-size: .9rem;
+            line-height: 1.6;
+            margin-top: 8px;
+            max-width: 260px
+        }
+
+        .site-footer-col h4 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: .92rem
+        }
+
+        .site-footer-col ul {
+            list-style: none
+        }
+
+        .site-footer-col li {
+            margin-bottom: 8px
+        }
+
+        .site-footer-col a {
+            color: #bdbbd1;
+            text-decoration: none;
+            font-size: .88rem
+        }
+
+        .site-footer-col a:hover {
+            color: #fff
+        }
+
+        .site-footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            padding-top: 18px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .site-social-icons {
+            display: flex;
+            gap: 14px
+        }
+
+        .site-social-icons a {
+            color: #bdbbd1;
+            text-decoration: none;
+            font-size: .85rem
+        }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:1000px) {
+            nav.site-nav-wrap {
+                display: none
+            }
+
+            .site-mobile-nav {
+                display: flex
+            }
+
+            .site-hero-inner {
+                padding: 100px 28px 80px;
+                max-width: 100%
+            }
+
+            .site-hero::before {
+                -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .03) 20%, black 55%);
+                mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .03) 20%, black 55%);
+            }
+
+            .site-locations-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .site-featured,
+            .site-top-searches,
+            .site-cta {
+                padding-left: 24px;
+                padding-right: 24px
+            }
+
+            .site-cta .inner {
+                grid-template-columns: 1fr
+            }
+
+            .site-cta .img-side {
+                order: -1;
+                min-height: 200px
+            }
+
+            .site-footer-top {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:640px) {
+            .site-hero-inner h1 {
+                font-size: 28px
+            }
+
+            .site-search-inputs {
+                flex-direction: column
+            }
+
+            .site-search-btn {
+                width: 100%
+            }
+
+            .site-locations-grid {
+                grid-template-columns: 1fr
+            }
+
+            .site-footer-top {
+                grid-template-columns: 1fr
+            }
+
+            .site-footer-bottom {
+                flex-direction: column;
+                align-items: flex-start
+            }
+        }
+    </style>
+
+    {{-- Desktop Nav --}}
+    {{-- <nav class="site-nav-wrap" aria-label="Main navigation">
+        <a href="{{ route('home') }}" class="site-logo">YOUR<span>BRAND</span></a>
+        <div class="site-nav-right">
+            <a href="{{ route('login') }}" class="site-nav-login">LOG IN</a>
+            <a href="{{ route('register') }}" class="site-btn-cta">GET STARTED</a>
+        </div>
+    </nav> --}}
+
+    {{-- Mobile Nav --}}
+    <div class="site-mobile-nav">
+        <a href="{{ route('home') }}" class="site-logo">YOUR<span>BRAND</span></a>
+        <div style="display:flex;gap:12px;align-items:center">
+            <a href="{{ route('login') }}" style="color:#fff;text-decoration:none;font-weight:600;font-size:.9rem">LOG
+                IN</a>
+            <a href="{{ route('register') }}" class="site-btn-cta" style="padding:8px 14px;font-size:.85rem">GET STARTED</a>
+        </div>
     </div>
-</nav>
 
-<!-- Mobile Nav -->
-<div class="ww-home-mobile-nav">
-    <a href="{{ route('home') }}" class="ww-home-logo">DEEPESCORTS<span>|IN</span></a>
-    <div style="display:flex;gap:18px;align-items:center;">
-        <span style="color:#fff;cursor:pointer;" onclick="openSidebar(event)">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="17" y1="17" x2="22" y2="22"/></svg>
-        </span>
-        <span class="ww-home-hamburger" onclick="openSidebar(event)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </span>
-    </div>
-</div>
+    {{-- HERO --}}
+    <section class="site-hero" role="banner">
+        <div class="site-hero-inner">
+            <h1>FIND WHAT YOU NEED<br><em>ACROSS MAJOR CITIES</em></h1>
+            <p class="lead">A short, clear sentence describing what your platform offers and who it's for. Replace this
+                with your own value proposition.</p>
 
-<!-- Hero -->
-<section class="ww-home-hero">
-    <div class="ww-home-hero-text">
-        <h1>SIMPLE,<br>RELIABLE,<br>VERIFIED</h1>
-        <p>Find <span>ESCORTS</span> in your city</p>
-
-        <button class="btn-search-trigger" id="searchTrigger">Search</button>
-
-        <form action="{{ route('search') }}" method="GET" class="ww-home-search-bar" id="searchForm">
-            <input type="text" name="q" placeholder="Looking for?" value="{{ request('q') }}" />
-            <div class="ww-home-search-divider"></div>
-            <input type="text" name="state" placeholder="Where?" autocomplete="off" list="stateOptions" value="{{ request('state') }}" />
-            <datalist id="stateOptions">
-                @foreach($states as $state)
-                    <option value="{{ $state->name }}">
-                @endforeach
-            </datalist>
-            <button type="submit">SEARCH</button>
-        </form>
-    </div>
-    <div class="ww-home-hero-image">
-        <svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" height="100%" style="opacity:0.18;">
-            <ellipse cx="150" cy="90" rx="55" ry="65" fill="white"/>
-            <path d="M60,420 Q80,260 150,240 Q220,260 240,420Z" fill="white"/>
-        </svg>
-    </div>
-</section>
-
-@push('scripts')
-<script>
-    document.getElementById('searchTrigger').addEventListener('click', function() {
-        this.style.display = 'none';
-        document.getElementById('searchForm').classList.add('active');
-    });
-</script>
-@endpush
-
-<!-- Featured Locations -->
-<section class="ww-home-featured">
-    <h2>Featured locations</h2>
-    <div class="ww-home-locations-grid">
-        @php
-            $featuredStates = $states->whereIn('name', ['Maharashtra', 'Delhi', 'Karnataka', 'Telangana', 'Gujarat', 'Tamil Nadu', 'West Bengal', 'Uttar Pradesh', 'Punjab'])->take(9);
-            $gradients = [
-                'linear-gradient(135deg,#1a1a2e,#2d2d4e)',
-                'linear-gradient(135deg,#0f2027,#203a43,#2c5364)',
-                'linear-gradient(135deg,#1a1a2e,#4a4e69)',
-                'linear-gradient(135deg,#7b1113,#c0392b)',
-                'linear-gradient(135deg,#1c2b3a,#3d5a73)',
-                'linear-gradient(135deg,#1a1a2e,#3d3d5c)',
-                'linear-gradient(135deg,#2d2d2d,#555)',
-                'linear-gradient(135deg,#c9b99a,#e5d5bb)',
-                'linear-gradient(135deg,#2a2a2a,#555)'
-            ];
-        @endphp
-
-        @foreach($featuredStates as $index => $state)
-            <a href="{{ route('search', ['state_id' => $state->id]) }}" class="ww-home-location-card" style="background: {{ $gradients[$index % count($gradients)] }};">
-                <div class="overlay"></div>
-                <span class="ww-home-location-name">{{ strtoupper($state->name) }}</span>
-            </a>
-        @endforeach
-    </div>
-    <a class="ww-home-see-more" href="{{ route('search') }}">See more cities</a>
-</section>
-
-<!-- Top Searches -->
-<section class="ww-home-top-searches">
-    <h2>Top Searches in India</h2>
-    <div class="ww-home-tags">
-        @foreach($serviceCategories as $category)
-            @foreach($category->services->take(3) as $service)
-                <a href="{{ route('search', ['service_id' => $service->id]) }}" class="ww-home-tag">{{ $service->name }} in India</a>
-            @endforeach
-        @endforeach
-    </div>
-</section>
-
-<!-- Footer -->
-<footer class="ww-home-footer">
-    <div class="ww-home-footer-top">
-        <div class="ww-home-footer-brand">
-            <span class="ww-home-logo-footer">DEEPESCORTS<span>|IN</span></span>
-            <p>The International Platform where escorts publish their own ads independently</p>
-            <div class="ww-home-rta-badge">RTA<span class="ww-home-rta-sub">RESTRICTED TO ADULTS</span></div>
-            <p style="margin-top:10px;font-size:0.8rem;">Ease of use, quality and reliability of content, thanks to AI and human review.<br>
-                DeepEscorts is not an escort agency and doesn't manage or facilitate meetings between users</p>
-            <div class="ww-home-payment-icons">
-                <div class="card">VISA</div>
-                <div class="card mc">
-                    <span class="mc-circle mc-red"></span>
-                    <span class="mc-circle mc-orange"></span>
+            <div class="site-search-card">
+                <div class="card-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2l2.09 6.26L21 9.27l-5 4.87 1.18 6.88L12 17.77l-5.18 3.25L8 14.14 3 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                    SEARCH
                 </div>
+                <form action="{{ route('search') }}" method="GET">
+                    <div class="site-search-inputs">
+                        <div class="input-wrap">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m21 21-4.35-4.35" />
+                            </svg>
+                            <input type="search" name="q" placeholder="Search by keyword..."
+                                value="{{ request('q') }}" aria-label="Search query">
+                        </div>
+                        <div class="input-wrap">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            <input type="text" name="state" placeholder="Enter city" list="stateOptions"
+                                value="{{ request('state') }}" aria-label="City">
+                            <datalist id="stateOptions">
+                                @foreach ($states as $state)
+                                    <option value="{{ $state->name }}">
+                                @endforeach
+                            </datalist>
+                        </div>
+                        <button type="submit" class="site-search-btn">SEARCH</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="trust-row">
+                <span class="badge">
+                    <span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg></span>
+                    Verified Listings
+                </span>
+                <span class="badge">
+                    <span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="11" width="16" height="9" rx="2" />
+                            <path d="M8 11V7a4 4 0 018 0v4" />
+                        </svg></span>
+                    Secure &amp; Private
+                </span>
+                <span class="badge">
+                    <span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4" />
+                            <circle cx="12" cy="12" r="9" />
+                        </svg></span>
+                    Fast &amp; Easy
+                </span>
+                <span class="badge">
+                    <span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                        </svg></span>
+                    24/7 Support
+                </span>
             </div>
         </div>
 
-        <div class="ww-home-footer-col">
-            <h4>Company</h4>
-            <ul>
-                <li><a href="#">About Us</a></li>
-                <li><a href="#">Partners</a></li>
-                <li><a href="#">Contact Us</a></li>
-            </ul>
+        {{-- Wave bottom --}}
+        <div class="site-hero-wave">
+            <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#ffffff" />
+            </svg>
         </div>
+    </section>
 
-        <div class="ww-home-footer-col">
-            <h4>Help</h4>
-            <ul>
-                <li><a href="#">Quick Answers</a></li>
-                <li><a href="#">Promote your ad</a></li>
-            </ul>
+    {{-- FEATURED LOCATIONS --}}
+    <section class="site-featured" aria-labelledby="featured-heading">
+        <div class="section-head">
+            <div class="crown">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm2.7 2a1 1 0 000 2h8.6a1 1 0 000-2H7.7z" />
+                </svg>
+            </div>
+            <h2 id="featured-heading">TOP CITIES</h2>
         </div>
+        <div class="site-locations-grid">
+            @php
+                $featuredStates = $states->take(8);
+                $gradients = [
+                    'linear-gradient(135deg,#6b2fb2,#9b5cff)',
+                    'linear-gradient(135deg,#7b4eff,#c06aff)',
+                    'linear-gradient(135deg,#3b1b6b,#7a4ef5)',
+                    'linear-gradient(135deg,#6b2fb2,#c04b6b)',
+                    'linear-gradient(135deg,#2d2b8a,#6b4ef5)',
+                    'linear-gradient(135deg,#3d1f63,#5c3de8)',
+                    'linear-gradient(135deg,#41245f,#7b3fe8)',
+                    'linear-gradient(135deg,#4a2b8d,#7b5cff)',
+                ];
+            @endphp
 
-        <div class="ww-home-footer-col">
-            <h4>Editorial</h4>
-            <ul>
-                <li><a href="#">DeepMEDIA</a></li>
-                <li><a href="#">Our experts</a></li>
-            </ul>
+            @foreach ($featuredStates as $i => $s)
+                <a href="{{ route('search', ['state_id' => $s->id]) }}" class="site-location-card"
+                    style="background:{{ $gradients[$i % count($gradients)] }}">
+                    <div class="overlay"></div>
+                    <div class="name">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                            <circle cx="12" cy="10" r="3" fill="white" opacity=".7" />
+                        </svg>
+                        {{ $s->name }}
+                    </div>
+                </a>
+            @endforeach
         </div>
+        <a class="site-see-more" href="{{ route('search') }}">View all cities</a>
+    </section>
 
-        <div class="ww-home-footer-col">
-            <h4>Legal</h4>
-            <ul>
-                <li><a href="#">Cookie</a></li>
-                <li><a href="#">Privacy Policy</a></li>
-                <li><a href="#">T&amp;C</a></li>
-                <li><a href="#">Legal Framework</a></li>
-            </ul>
+    {{-- POPULAR CATEGORIES --}}
+    <section class="site-top-searches">
+        <h2>POPULAR CATEGORIES</h2>
+        <div class="site-tags">
+            @foreach ($serviceCategories as $cat)
+                @foreach ($cat->services->take(3) as $service)
+                    <a href="{{ route('search', ['item_id' => $service->id]) }}"
+                        class="site-tag">{{ $service->name }}</a>
+                @endforeach
+            @endforeach
         </div>
-    </div>
+    </section>
 
-    <div class="ww-home-footer-bottom">
-        <p>
-            © 2026 - Deep Escorts - International Classifieds Platform
-        </p>
-        <div class="ww-home-social-icons">
-            <a href="#">
-                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a href="#">
-                <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="#">
-                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4" style="fill:none;stroke:#aaa;stroke-width:1.5"/><circle cx="17.5" cy="6.5" r="1.5" style="fill:#aaa"/></svg>
-            </a>
+    {{-- CTA BANNER --}}
+    <section class="site-cta">
+        <div class="inner">
+            <div class="img-side">
+                <img src="https://placehold.co/700x500/1b0632/ffffff?text=CTA+Image" alt="CTA artwork">
+            </div>
+            <div class="text-side">
+                <h3>Ready to get started?</h3>
+                <p>One or two sentences telling the visitor exactly what happens when they click. Customize this for your
+                    own offer.</p>
+                <div class="site-cta-actions">
+                    <a href="{{ route('register') }}" class="site-cta-primary">GET STARTED</a>
+                    <a href="#" class="site-cta-ghost">LEARN MORE →</a>
+                </div>
+            </div>
         </div>
-    </div>
-</footer>
+    </section>
+
+    {{-- FOOTER --}}
+    <footer class="site-footer">
+        <div class="site-footer-top">
+            <div class="site-footer-brand">
+                <span class="site-logo-footer">YOURBRAND<span style="color:var(--amber)">|CO</span></span>
+                <p>One short line about who you are and what you offer. Edit to match your business.</p>
+            </div>
+            <div class="site-footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Partners</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="site-footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Promote your listing</a></li>
+                </ul>
+            </div>
+            <div class="site-footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+            <div class="site-footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">support@yourbrand.com</a></li>
+                    <li><a href="#">+91 00000 00000</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="site-footer-bottom">
+            <p>&copy; 2026 Your Brand - All rights reserved</p>
+            <div class="site-social-icons">
+                <a href="#">Twitter</a>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    @push('scripts')
+        <script>
+            // Mobile nav toggle / extras here
+        </script>
+    @endpush
+
 @endsection

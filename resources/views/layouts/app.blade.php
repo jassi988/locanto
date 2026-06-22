@@ -39,37 +39,36 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* ── Header ── */
         .main-header {
-            height: 64px;
-            background: var(--orange);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 20px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            color: #fff;
-            box-shadow: 0 2px 10px rgba(61, 31, 189, 0.1);
-        }
+    height: 68px;
+    background: var(--white);               /* White background */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1.5px solid var(--border);
+    box-shadow: 0 2px 12px rgba(61, 31, 189, 0.06);
+}   
         .header-logo {
-            font-size: 1.1rem;
-            font-weight: 900;
-            color: #fff;
-            text-decoration: none;
-            letter-spacing: 0.5px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--brand-purple);
+    text-decoration: none;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
         .header-logo span { color: rgba(255,255,255,0.7); }
 
         .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
         .header-btn {
             background: none;
             border: none;
@@ -82,6 +81,49 @@
             border-radius: 8px;
             transition: background 0.2s;
         }
+
+
+        .btn-login {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1.5px solid var(--brand-purple);
+    border-radius: 8px;
+    color: var(--brand-purple);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, color 0.2s;
+    font-family: 'Nunito', sans-serif;
+}
+.btn-login:hover {
+    background: var(--purple-bg);
+}
+
+
+.btn-post {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--brand-purple);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+}
+.btn-post:hover {
+    background: var(--purple-dark);
+}
+
         .header-btn:hover { background: rgba(255,255,255,0.15); }
 
         .mobile-hamburger { display: none; }
@@ -212,31 +254,34 @@
 </head>
 <body class="{{ (request()->is('dashboard') || request()->is('private/*') || request()->is('ads/create') || request()->is('ads/*/edit')) && auth()->check() ? 'has-sidebar' : 'no-sidebar' }}">
 
-    <header class="main-header">
-        <div style="display: flex; align-items: center; gap: 12px;">
-            <button class="header-btn mobile-hamburger" onclick="openSidebar(event)">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-            </button>
-            <a href="{{ route('home') }}" class="header-logo desktop-logo">DEEPESCORTS<span>|IN</span></a>
-        </div>
+    <!-- Replace your existing <header> with this -->
+<header class="main-header">
+    <a href="{{ route('home') }}" class="header-logo">
+        <svg width="26" height="22" viewBox="0 0 26 22" fill="var(--brand-purple)" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 18L4 7L9 12L13 2L17 12L22 7L25 18H1Z"/>
+            <rect x="1" y="19" width="24" height="3" rx="1.5"/>
+        </svg>
+        DEEP
+    </a>
 
-        <a href="{{ route('home') }}" class="header-logo mobile-hamburger">DEEPESCORTS<span>|IN</span></a>
-
-        <div class="header-actions">
-            <button class="header-btn" onclick="openSearch(event)">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><line x1="17" y1="17" x2="22" y2="22"/></svg>
-            </button>
-            @auth
-                <a href="{{ url('/dashboard') }}" class="header-btn">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-                </a>
-            @else
-                <a href="{{ route('login') }}" class="header-btn">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-                </a>
-            @endauth
-        </div>
-    </header>
+    <div class="header-actions">
+        @auth
+            <a href="{{ url('/dashboard') }}" class="btn-login">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                DASHBOARD
+            </a>
+        @else
+            <a href="{{ route('login') }}" class="btn-login">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                LOGIN
+            </a>
+        @endauth
+        <a href="{{ route('ads.create') }}" class="btn-post">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            POST YOUR ADS
+        </a>
+    </div>
+</header>
 
     <div class="app-wrapper">
         <div class="sidebar-overlay" id="sidebarOverlay"></div>
