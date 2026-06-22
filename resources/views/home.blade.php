@@ -622,25 +622,6 @@
         }
     </style>
 
-    {{-- Desktop Nav --}}
-    {{-- <nav class="site-nav-wrap" aria-label="Main navigation">
-        <a href="{{ route('home') }}" class="site-logo">YOUR<span>BRAND</span></a>
-        <div class="site-nav-right">
-            <a href="{{ route('login') }}" class="site-nav-login">LOG IN</a>
-            <a href="{{ route('register') }}" class="site-btn-cta">GET STARTED</a>
-        </div>
-    </nav> --}}
-
-    {{-- Mobile Nav --}}
-    <div class="site-mobile-nav">
-        <a href="{{ route('home') }}" class="site-logo">YOUR<span>BRAND</span></a>
-        <div style="display:flex;gap:12px;align-items:center">
-            <a href="{{ route('login') }}" style="color:#fff;text-decoration:none;font-weight:600;font-size:.9rem">LOG
-                IN</a>
-            <a href="{{ route('register') }}" class="site-btn-cta" style="padding:8px 14px;font-size:.85rem">GET STARTED</a>
-        </div>
-    </div>
-
     {{-- HERO --}}
     <section class="site-hero" role="banner">
         <div class="site-hero-inner">
