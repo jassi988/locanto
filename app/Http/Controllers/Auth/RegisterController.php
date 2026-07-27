@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\Country;
 use App\Models\User;
+use App\Services\OtpService;
 use App\Services\Plans\PlanResolver;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,8 +14,10 @@ use Illuminate\Validation\Rules\Password;
 
 class RegisterController extends Controller
 {
-    public function __construct(private readonly PlanResolver $planResolver)
-    {
+    public function __construct(
+        private readonly PlanResolver $planResolver,
+        private readonly OtpService $otpService,
+    ) {
     }
 
     // ── Show register page ──────────────────────────
@@ -54,11 +57,11 @@ class RegisterController extends Controller
 
         Auth::login($user);
 
-        // TODO: send verification email/OTP
-        // if ($isPhone) sendOtp($user); else sendEmailVerification($user);
+        // Send email OTP so the user can verify their address
+        $this->otpService->generateAndSend($user);
 
-        return redirect()->route('dashboard')
-            ->with('success', 'Welcome to Deep Escorts, ' . $user->name . '!');
+        return redirect()->route('verify.email.form')
+            ->with('success', 'Welcome to Deep Escorts, ' . $user->name . '! Please verify your email to continue.');
     }
 
     private function detectCountry(Request $request, $countries): ?Country

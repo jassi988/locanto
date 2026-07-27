@@ -76,7 +76,7 @@
 @section('content')
 <div class="private-container">
     {{-- Sidebar --}}
-    <aside class="sidebar">
+    {{-- <aside class="sidebar">
         <div class="sidebar-header">
             <a href="{{ route('home') }}" class="sidebar-logo">DEEPESCORTS<span>|IN</span></a>
         </div>
@@ -102,48 +102,11 @@
                 </button>
             </form>
         </div>
-    </aside>
+    </aside> --}}
 
     {{-- Main Area --}}
     <main class="main-content">
-        {{-- Sticky Header --}}
-        <header class="sticky-header">
-            <div class="header-left">
-                <span class="icon-btn" onclick="openSidebar(event)" style="font-size: 20px; cursor: pointer;">☰</span>
-                <h1 style="font-size: 18px; font-weight: 800;">My Ads</h1>
-            </div>
-            <div class="header-right">
-                <a href="{{ route('ads.create') }}" class="btn-post-ad">
-                    <span>+</span> POST YOUR AD
-                </a>
-                <div class="icon-btn">
-                    🔔 <span class="badge">3</span>
-                </div>
-
-                {{-- Account Dropdown --}}
-                <div class="account-dropdown">
-                    <img src="{{ auth()->user()->profile_photo ? asset('storage/'.auth()->user()->profile_photo) : 'https://ui-avatars.com/api/?name='.urlencode(auth()->user()->name) }}" class="avatar">
-                    <span style="font-weight: 700; font-size: 14px;">My Account</span>
-                    <span>▼</span>
-
-                    <div class="dropdown-menu">
-                        <div class="dropdown-header">
-                            <div class="dropdown-user-name">{{ auth()->user()->name }}</div>
-                            <div class="dropdown-user-email">{{ auth()->user()->email }}</div>
-                        </div>
-                        <a href="{{ route('ads.index') }}" class="dropdown-item">📋 My Ads</a>
-                        <a href="{{ route('ads.create') }}" class="dropdown-item">➕ Post Ad</a>
-                        <a href="{{ route('profile.billing') }}" class="dropdown-item">🧾 Billing History</a>
-                        <div class="dropdown-divider"></div>
-                        <a href="#" class="dropdown-item">👤 Profile Settings</a>
-                        <form action="{{ route('logout') }}" method="POST">
-                            @csrf
-                            <button type="submit" class="dropdown-item" style="background:none; border:none; width:100%; text-align:left; cursor:pointer;">🚪 Logout</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </header>
+       
 
         <div class="content-wrapper">
             {{-- Tabs --}}

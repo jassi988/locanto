@@ -31,6 +31,9 @@ class SearchController extends Controller
             'district_id' => $request->query('district_id'),
             'service_category_id' => $request->query('service_category_id'),
             'service_id' => $request->query('service_id'),
+            'featured' => $request->boolean('featured'),
+            'age_min' => $request->query('age_min'),
+            'age_max' => $request->query('age_max'),
             'sort' => (string) $request->query('sort', $defaultSort),
         ];
 
@@ -38,7 +41,10 @@ class SearchController extends Controller
             && ! $filters['state_id']
             && ! $request->filled('district_id')
             && ! $request->filled('service_category_id')
-            && ! $request->filled('service_id');
+            && ! $request->filled('service_id')
+            && ! $filters['featured']
+            && ! $request->filled('age_min')
+            && ! $request->filled('age_max');
 
         $query = Ad::query()
             ->with(['district.state', 'coverImage', 'images', 'services.category'])
@@ -62,6 +68,15 @@ class SearchController extends Controller
             })
             ->when($request->filled('service_id'), function ($builder) use ($request) {
                 $builder->whereHas('services', fn ($query) => $query->whereKey($request->integer('service_id')));
+            })
+            ->when($filters['featured'], function ($builder) {
+                $builder->where('is_promoted', true);
+            })
+            ->when($request->filled('age_min'), function ($builder) use ($request) {
+                $builder->where('age', '>=', $request->integer('age_min'));
+            })
+            ->when($request->filled('age_max'), function ($builder) use ($request) {
+                $builder->where('age', '<=', $request->integer('age_max'));
             });
 
         if ($filters['sort'] === 'most_viewed') {
@@ -101,11 +116,14 @@ class SearchController extends Controller
                 ->get()),
         ];
 
-        if ($request->wantsJson()) {
-            return response()->json($payload);
+        if ($request->ajax()) {
+            return response()->json($payload)
+                ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+                ->header('Vary', 'X-Requested-With, Accept');
         }
 
         $props = $payload;
+        
 
         return view('app.search', compact('props'));
     }

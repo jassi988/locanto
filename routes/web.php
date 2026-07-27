@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Ad\AdController;
 use App\Http\Controllers\Ad\AdReportController;
 use App\Http\Controllers\Admin\AdAdminController;
@@ -28,18 +29,29 @@ Route::middleware('guest')->group(function () {
     Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('auth.google.callback');
 
     // Forgot Password - Laravel built-in flow
-    Route::get('/password/email', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
-    Route::post('/password/email', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
-    Route::get('/password/reset/{token}', [ForgotPasswordController::class, 'showResetForm'])->name('password.reset');
-    Route::post('/password/reset', [ForgotPasswordController::class, 'reset'])->name('password.update');
+    Route::get('/password/email',   [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
+    Route::post('/password/email',  [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+    Route::get('/password/otp',     [ForgotPasswordController::class, 'showOtpForm'])->name('password.otp.form');
+    Route::post('/password/otp',    [ForgotPasswordController::class, 'verifyOtp'])->name('password.otp.verify');
+    Route::get('/password/reset',   [ForgotPasswordController::class, 'showResetForm'])->name('password.reset.form');
+    Route::post('/password/reset',  [ForgotPasswordController::class, 'reset'])->name('password.update');
 
 });
 
 // ── Authenticated routes ────────────────────────────────
 Route::middleware(['auth', 'active.user'])->group(function () {
 
-    // Logout
+    // Logout (must stay accessible even if unverified)
     Route::post('/logout', [LogoutController::class, 'logout'])->name('logout');
+
+    // Email verification (OTP) — reachable while unverified
+    Route::get('/verify-email',         [EmailVerificationController::class, 'showOtpForm'])->name('verify.email.form');
+    Route::post('/verify-email',        [EmailVerificationController::class, 'verifyOtp'])->name('verify.email.verify');
+    Route::post('/verify-email/resend', [EmailVerificationController::class, 'resend'])->name('verify.email.resend');
+
+});
+
+Route::middleware(['auth', 'active.user', 'verified.email'])->group(function () {
 
     // Dashboard (placeholder)
     Route::get('/dashboard', function () {
@@ -57,9 +69,7 @@ Route::get('/search/results', [SearchController::class, 'index'])->name('search.
 // ─────────────────────────────────────────────────────────────────────────────
 // AUTHENTICATED USER — manage own ads
 // ─────────────────────────────────────────────────────────────────────────────
-Route::middleware(['auth', 'active.user'])->group(function () {
-
-    // Manage own ads (New URL structure)
+Route::middleware(['auth', 'active.user', 'verified.email'])->group(function () {
     Route::get('/private/my-ads', [AdController::class, 'index'])->name('ads.index');
 
     // Legacy redirect or keep resource

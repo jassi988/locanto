@@ -3,84 +3,141 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Services\OtpService;
+use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-use App\Models\User;
-use Illuminate\Validation\ValidationException;
 
 class ForgotPasswordController extends Controller
 {
-    /**
-     * Display the form to request a password reset link.
-     */
+    protected OtpService $otpService;
+
+    public function __construct(OtpService $otpService)
+    {
+        $this->otpService = $otpService;
+    }
+
+    // Show "Enter your email" form
     public function showLinkRequestForm()
     {
         return view('auth.passwords.email');
     }
 
-    /**
-     * Send a reset link to the given user.
-     */
+    // Send OTP to email
     public function sendResetLinkEmail(Request $request)
     {
-        $request->validate(['email' => 'required|email|exists:users,email']);
+        $validator = validator($request->all(), [
+            'email' => 'required|email|exists:users,email',
+        ], [
+            'email.exists' => 'We couldn\'t find an account with that email address.',
+        ]);
 
-        // Laravel's built-in password broker handles generating the token 
-        // in the password_reset_tokens table and sending the notification.
-        $status = Password::broker()->sendResetLink(
-            $request->only('email')
-        );
-
-        if ($status === Password::RESET_LINK_SENT) {
-            return back()->with('status', __($status));
+        if ($validator->fails()) {
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $validator->errors()->first('email'),
+                ], 422);
+            }
+            return back()->withErrors($validator)->withInput();
         }
 
-        throw ValidationException::withMessages([
-            'email' => [__($status)],
-        ]);
+        $user = User::where('email', $request->email)->first();
+
+        $this->otpService->generateAndSend($user);
+
+        // Store email in session to use on OTP verify page
+        session(['reset_email' => $request->email]);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success'  => true,
+                'message'  => 'OTP sent! Check your inbox.',
+                'redirect' => route('password.otp.form'),
+            ]);
+        }
+
+        return redirect()->route('password.otp.form')
+                         ->with('status', 'OTP sent to your email!');
     }
 
-    /**
-     * Display the password reset view for the given token.
-     */
-    public function showResetForm(Request $request, $token = null)
+    // Show OTP input form
+    public function showOtpForm()
     {
-        return view('auth.passwords.reset')->with(
-            ['token' => $token, 'email' => $request->email]
-        );
+        return view('auth.otp');
     }
 
-    /**
-     * Reset the given user's password.
-     */
-    public function reset(Request $request)
+    // Verify OTP
+    public function verifyOtp(Request $request)
     {
         $request->validate([
-            'token' => 'required',
-            'email' => 'required|email',
+            'otp' => 'required|digits:6'
+        ]);
+
+        $user = User::where('email', session('reset_email'))->first();
+
+        if (!$user) {
+            $message = 'Session expired. Please try again.';
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'message' => $message], 422);
+            }
+            return back()->withErrors(['otp' => $message]);
+        }
+
+        if (!$this->otpService->verify($user, $request->otp)) {
+            $message = 'Invalid or expired OTP.';
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'message' => $message], 422);
+            }
+            return back()->withErrors(['otp' => $message]);
+        }
+
+        // OTP verified — store token to allow password reset
+        session(['reset_verified' => true]);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success'  => true,
+                'redirect' => route('password.reset.form'),
+            ]);
+        }
+
+        return redirect()->route('password.reset.form');
+    }
+
+    // Show new password form
+    public function showResetForm()
+    {
+        if (!session('reset_verified')) {
+            return redirect()->route('password.request');
+        }
+        return view('auth.passwords.reset');
+    }
+
+    // Save new password
+    public function reset(Request $request)
+    {
+        if (!session('reset_verified')) {
+            return redirect()->route('password.request');
+        }
+
+        $request->validate([
             'password' => 'required|min:8|confirmed',
         ]);
 
-        $status = Password::broker()->reset(
-            $request->only('email', 'password', 'password_confirmation', 'token'),
-            function ($user, $password) {
-                $user->forceFill([
-                    'password' => Hash::make($password),
-                    'key' => $password
-                ])->setRememberToken(Str::random(60));
+        $user = User::where('email', session('reset_email'))->first();
 
-                $user->save();
-            }
-        );
+        $user->forceFill([
+            'password' => Hash::make($request->password),
+        ])->setRememberToken(Str::random(60));
 
-        if ($status === Password::PASSWORD_RESET) {
-            return redirect()->route('login')->with('success', __($status));
-        }
+        $user->save();
 
-        throw ValidationException::withMessages([
-            'email' => [__($status)],
-        ]);
+        // Clear session
+        session()->forget(['reset_email', 'reset_verified']);
+
+        return redirect()->route('login')
+                         ->with('success', 'Password reset successfully!');
     }
 }

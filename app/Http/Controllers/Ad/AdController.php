@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Ad;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Ad\StoreAdRequest;
 use App\Http\Requests\Ad\UpdateAdRequest;
+use App\Mail\AdPostedMail;
 use App\Models\Ad;
 use App\Models\AdImage;
 use App\Models\AdSetting;
@@ -13,6 +14,8 @@ use App\Models\State;
 use App\Services\Plans\PlanUsageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -112,6 +115,7 @@ class AdController extends Controller
 
         if ($publishedNow) {
             $this->planUsageService->recordPublishedAd(auth()->user());
+            $this->sendAdPostedMail($ad);
         }
 
         return redirect()->route('ads.show', $ad)
@@ -157,7 +161,9 @@ class AdController extends Controller
     {
         $this->authorizeAd($ad);
 
-        DB::transaction(function () use ($request, $ad) {
+        $publishedNow = false;
+
+        DB::transaction(function () use ($request, $ad, &$publishedNow) {
             $settings = AdSetting::get();
 
             $ad->update([
@@ -206,8 +212,13 @@ class AdController extends Controller
                 $this->planUsageService->ensureCanPostAd(auth()->user());
                 $ad->publish();
                 $this->planUsageService->recordPublishedAd(auth()->user());
+                $publishedNow = true;
             }
         });
+
+        if ($publishedNow) {
+            $this->sendAdPostedMail($ad);
+        }
 
         return redirect()->route('ads.show', $ad)->with('success', 'Ad updated successfully!');
     }
@@ -282,6 +293,15 @@ class AdController extends Controller
     private function authorizeAd(Ad $ad): void
     {
         abort_if($ad->user_id !== auth()->id() && !auth()->user()->isAdmin(), 403);
+    }
+
+    private function sendAdPostedMail(Ad $ad): void
+    {
+        try {
+            Mail::to($ad->user->email)->send(new AdPostedMail($ad));
+        } catch (\Exception $e) {
+            Log::error('Ad posted mail failed: ' . $e->getMessage());
+        }
     }
 
 }
