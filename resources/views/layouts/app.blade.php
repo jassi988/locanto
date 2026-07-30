@@ -16,7 +16,7 @@
     <link rel="icon" type="image/x-icon" href="{{ asset('assets/images/favicon.ico') }}">
     <link rel="manifest" href="{{ asset('assets/images/site.webmanifest') }}">
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
+    <meta name="google-site-verification" content="Ux3LQvIX_oZu6OCUBJQ_9JfljykyvAdVB-E9OaWGu68" />
     <style>
         *,
         *::before,
@@ -607,7 +607,7 @@
             </div>
         </aside>
 
-        <main class="main-area">
+        <main class="main-area" style="padding: 10px">
             @if (session('success'))
                 <div
                     style="position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:9999;min-width:280px;max-width:90vw">

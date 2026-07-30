@@ -12,7 +12,18 @@ use App\Http\Controllers\Ad\AdReportController;
 use App\Http\Controllers\Admin\AdAdminController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\HomeController;
+use Spatie\Sitemap\SitemapGenerator;
 
+
+
+
+
+Route::get('/generate-sitemap', function () {
+    SitemapGenerator::create(config('app.url'))
+        ->writeToFile(public_path('sitemap.xml'));
+
+    return 'Sitemap generated successfully!';
+});
 // ── Guest routes (redirect to dashboard if logged in) ──
 Route::middleware('guest')->group(function () {
 
@@ -35,6 +46,10 @@ Route::middleware('guest')->group(function () {
     Route::post('/password/otp',    [ForgotPasswordController::class, 'verifyOtp'])->name('password.otp.verify');
     Route::get('/password/reset',   [ForgotPasswordController::class, 'showResetForm'])->name('password.reset.form');
     Route::post('/password/reset',  [ForgotPasswordController::class, 'reset'])->name('password.update');
+    // Alias so the framework's default password-reset contract (used by
+    // User::sendPasswordResetNotification) resolves to a real route instead
+    // of throwing, even though this app's actual flow is OTP-based above.
+    Route::get('/password/reset-redirect', [ForgotPasswordController::class, 'showResetForm'])->name('password.reset');
 
 });
 

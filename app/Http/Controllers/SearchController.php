@@ -34,6 +34,7 @@ class SearchController extends Controller
             'featured' => $request->boolean('featured'),
             'age_min' => $request->query('age_min'),
             'age_max' => $request->query('age_max'),
+            'user_id' => $request->query('user_id'),
             'sort' => (string) $request->query('sort', $defaultSort),
         ];
 
@@ -44,7 +45,8 @@ class SearchController extends Controller
             && ! $request->filled('service_id')
             && ! $filters['featured']
             && ! $request->filled('age_min')
-            && ! $request->filled('age_max');
+            && ! $request->filled('age_max')
+            && ! $request->filled('user_id');
 
         $query = Ad::query()
             ->with(['district.state', 'coverImage', 'images', 'services.category'])
@@ -77,6 +79,9 @@ class SearchController extends Controller
             })
             ->when($request->filled('age_max'), function ($builder) use ($request) {
                 $builder->where('age', '<=', $request->integer('age_max'));
+            })
+            ->when($request->filled('user_id'), function ($builder) use ($request) {
+                $builder->where('user_id', $request->integer('user_id'));
             });
 
         if ($filters['sort'] === 'most_viewed') {
@@ -123,7 +128,6 @@ class SearchController extends Controller
         }
 
         $props = $payload;
-        
 
         return view('app.search', compact('props'));
     }
