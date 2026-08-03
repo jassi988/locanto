@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Your Brand – Find What You Need In Your City')
+@section('title', 'Deep Escorts – Find What You Need In Your City')
 
 @section('content')
     <style>
@@ -821,7 +821,7 @@
             </div>
         </div>
         <div class="site-footer-bottom">
-            <p>&copy; 2026 Your Brand - All rights reserved</p>
+            <p>&copy; 2026 Deep Escorts - All rights reserved</p>
             <div class="site-social-icons">
                 <a href="#">Twitter</a>
                 <a href="#">Facebook</a>

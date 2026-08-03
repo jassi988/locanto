@@ -3,6 +3,7 @@
 
 @push('styles')
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +32,7 @@
     }
     .pa-wrap * { box-sizing: border-box; }
     .pa-wrap img { max-width: 100%; display: block; }
-    .pa-wrap button { font: inherit; cursor: pointer; border: none; background: none; }
+    .pa-wrap button { font: inherit; cursor: pointer; border: none; }
     .pa-wrap input, .pa-wrap select, .pa-wrap textarea { font: inherit; }
     .pa-wrap a { text-decoration: none; color: inherit; }
     .pa-sr-only {
@@ -133,11 +134,30 @@
     }
     .pa-field textarea { resize: vertical; min-height: 110px; font-family: inherit; }
     .pa-char-count { text-align: right; font-size: 11.5px; color: var(--pa-muted); margin-top: 6px; }
+
+    /* ---- rich text editor (description) ---- */
+    .pa-editor-wrap { border: 1px solid var(--pa-border); border-radius: var(--pa-radius-sm); overflow: hidden; transition: var(--pa-transition); }
+    .pa-editor-wrap.pa-editor-focus { border-color: var(--pa-primary); box-shadow: 0 0 0 3px rgba(75,39,218,0.12); }
+    .pa-editor-wrap .ql-toolbar.ql-snow {
+        border: none; border-bottom: 1px solid var(--pa-border); background: #faf9fd;
+        padding: 8px 10px; font-family: inherit;
+    }
+    .pa-editor-wrap .ql-container.ql-snow { border: none; font-family: inherit; font-size: 13.5px; }
+    .pa-editor-wrap .ql-editor { min-height: 140px; padding: 12px 14px; color: var(--pa-text); line-height: 1.6; }
+    .pa-editor-wrap .ql-editor.ql-blank::before { color: #a29cba; font-style: normal; font-family: inherit; font-size: 13.5px; left: 14px; right: 14px; }
+    .pa-editor-wrap .ql-snow.ql-toolbar button:hover,
+    .pa-editor-wrap .ql-snow.ql-toolbar button.ql-active { color: var(--pa-primary); }
+    .pa-editor-wrap .ql-snow.ql-toolbar button:hover .ql-stroke,
+    .pa-editor-wrap .ql-snow.ql-toolbar button.ql-active .ql-stroke { stroke: var(--pa-primary); }
+    .pa-editor-wrap .ql-snow.ql-toolbar button:hover .ql-fill,
+    .pa-editor-wrap .ql-snow.ql-toolbar button.ql-active .ql-fill { fill: var(--pa-primary); }
+
     .pa-hint { font-size: 12px; color: var(--pa-muted); margin-top: -12px; margin-bottom: 18px; }
     .pa-invalid-feedback { font-size: 12px; color: var(--pa-red); margin-top: 6px; display: none; }
     .pa-field.pa-has-error input,
     .pa-field.pa-has-error select,
-    .pa-field.pa-has-error textarea { border-color: var(--pa-red); }
+    .pa-field.pa-has-error textarea,
+    .pa-field.pa-has-error .pa-editor-wrap { border-color: var(--pa-red); }
     .pa-field.pa-has-error .pa-invalid-feedback { display: block; }
 
     .pa-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -147,14 +167,14 @@
     .pa-step-panel { display: none; }
     .pa-step-panel.pa-panel-active { display: block; }
 
-    .pa-step-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 10px; }
+    .pa-step-actions { display: flex; justify-content: center; align-items: center; margin-top: 6px; gap: 10px; }
     .pa-btn {
         display: inline-flex; align-items: center; gap: 8px;
         font-weight: 700; font-size: 14px; padding: 13px 24px; border-radius: var(--pa-radius-sm);
         transition: var(--pa-transition);
     }
     .pa-btn svg { width: 16px; height: 16px; }
-    .pa-btn-primary { background: var(--pa-primary); color: #fff; margin-left: auto; }
+    .pa-btn-primary { background: var(--pa-primary) !important; color: #fff; margin-left: auto; }
     .pa-btn-primary:hover { background: var(--pa-primary-dark); transform: translateY(-1px); }
     .pa-btn-ghost { background: #f4f3fb; color: #4a4468; }
     .pa-btn-ghost:hover { background: #ece9f7; }
@@ -202,6 +222,21 @@
     .pa-service-pill:hover { border-color: var(--pa-primary); color: var(--pa-primary); }
     .pa-service-pill.pa-selected { background: var(--pa-primary); border-color: var(--pa-primary); color: #fff; }
     .pa-selected-count { font-size: 12.5px; color: var(--pa-primary); font-weight: 700; margin-top: 12px; }
+
+    /* ---- selected service tags (shown right under Category/Sub Category/City) ---- */
+    .pa-service-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+    .pa-service-tags:empty { display: none; }
+    .pa-tag-chip {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--pa-primary-light); color: var(--pa-primary-dark);
+        padding: 7px 8px 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    }
+    .pa-tag-chip .pa-tag-remove {
+        width: 18px; height: 18px; border-radius: 50%; background: rgba(75,39,218,0.14);
+        display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 1;
+        color: var(--pa-primary-dark); flex-shrink: 0;
+    }
+    .pa-tag-chip .pa-tag-remove:hover { background: var(--pa-primary); color: #fff; }
 
     /* ---- optional badge ---- */
     .pa-badge { background: var(--pa-primary-light); color: var(--pa-primary); font-size: 10.5px; padding: 3px 10px; border-radius: 20px; font-weight: 800; margin-left: 8px; vertical-align: middle; }
@@ -339,42 +374,29 @@
                             <div class="pa-invalid-feedback">@error('title'){{ $message }}@else Please enter a title (at least 5 characters). @enderror</div>
                         </div>
 
-                        <div class="pa-row-3">
-                            <div class="pa-field">
-                                <label for="paCategory">Category</label>
-                                <select id="paCategory">
-                                    <option value="">Select Category</option>
-                                    @foreach($categories as $category)
-                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="pa-field">
-                                <label for="paSubCategory">Sub Category</label>
-                                <select id="paSubCategory" disabled>
-                                    <option value="">Select Category First</option>
-                                </select>
-                            </div>
-                            <div class="pa-field" data-field="district_id">
-                                <label for="paCity">City <span class="pa-required">*</span></label>
-                                <select id="paCity" name="district_id" required>
-                                    <option value="">Select City</option>
-                                    @foreach($states as $state)
-                                        <optgroup label="{{ $state->name }}">
-                                            @foreach($state->districts as $district)
-                                                <option value="{{ $district->id }}" @selected(old('district_id') == $district->id)>{{ $district->name }}</option>
-                                            @endforeach
-                                        </optgroup>
-                                    @endforeach
-                                </select>
-                                <div class="pa-invalid-feedback">@error('district_id'){{ $message }}@else Please select a city. @enderror</div>
-                            </div>
+                        <div class="pa-field" data-field="district_id">
+                            <label for="paCity">City <span class="pa-required">*</span></label>
+                            <select id="paCity" name="district_id" required>
+                                <option value="">Select City</option>
+                                @foreach($states as $state)
+                                    <optgroup label="{{ $state->name }}">
+                                        @foreach($state->districts as $district)
+                                            <option value="{{ $district->id }}" @selected(old('district_id') == $district->id)>{{ $district->name }}</option>
+                                        @endforeach
+                                    </optgroup>
+                                @endforeach
+                            </select>
+                            <div class="pa-invalid-feedback">@error('district_id'){{ $message }}@else Please select a city. @enderror</div>
                         </div>
-                        <div class="pa-hint">Picking a Category/Sub Category here just pre-selects that service for you below — you can add more in the Additional step.</div>
+
+                        <div class="pa-service-tags" id="paCategoryTags"></div>
 
                         <div class="pa-field" data-field="description">
                             <label for="paDescription">Description <span class="pa-required">*</span></label>
-                            <textarea id="paDescription" name="description" placeholder="Describe your services in detail…" required minlength="20">{{ old('description') }}</textarea>
+                            <div class="pa-editor-wrap" id="paEditorWrap">
+                                <div id="paDescriptionEditor"></div>
+                            </div>
+                            <textarea id="paDescription" name="description" required style="display:none">{{ old('description') }}</textarea>
                             <div class="pa-char-count"><span id="paDescCount">0</span> characters</div>
                             <div class="pa-invalid-feedback">@error('description'){{ $message }}@else Please enter a description (at least 20 characters). @enderror</div>
                         </div>
@@ -662,7 +684,7 @@
             </div>
 
             {{-- ===== SIDEBAR ===== --}}
-            <div class="pa-sidebar">
+            <div class="pa-sidebar" style=" display:none">
                 <div class="pa-card">
                     <div class="pa-card-head" style="margin-bottom:16px;">
                         <span class="pa-card-head-icon">
@@ -737,6 +759,7 @@
 
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
 <script>
 (function () {
     // Declared first: several functions below (service pills, validation)
@@ -807,6 +830,18 @@
         });
 
         // Step-specific extra checks not covered by native validation
+        if (step === 1) {
+            const descWrap = panel.querySelector('[data-field="description"]');
+            const descErr = descWrap?.querySelector('.pa-invalid-feedback');
+            if (descriptionPlainLength() < 20) {
+                descWrap?.classList.add('pa-has-error');
+                if (descErr) descErr.textContent = 'Please enter a description (at least 20 characters).';
+                valid = false;
+            } else {
+                descWrap?.classList.remove('pa-has-error');
+            }
+        }
+
         if (step === 3) {
             const err = document.getElementById('paImagesError');
             if (imageFiles.length < MIN_IMAGES) {
@@ -865,38 +900,57 @@
         update();
     }
     bindCounter('paTitle', 'paTitleCount');
-    bindCounter('paDescription', 'paDescCount');
+
+    // ---- description rich text editor (Quill) ----
+    const descHidden = document.getElementById('paDescription');
+    const descCount = document.getElementById('paDescCount');
+    const descEditorWrap = document.getElementById('paEditorWrap');
+
+    const descQuill = new Quill('#paDescriptionEditor', {
+        theme: 'snow',
+        placeholder: 'Describe your services in detail…',
+        modules: {
+            toolbar: [
+                ['bold', 'italic', 'underline'],
+                [{ list: 'ordered' }, { list: 'bullet' }],
+                ['clean'],
+            ],
+        },
+    });
+
+    // Seed the editor from any previously submitted value (validation
+    // failure round-trip) or from an existing ad's saved description.
+    if (descHidden.value.trim()) {
+        descQuill.clipboard.dangerouslyPasteHTML(descHidden.value);
+    }
+
+    function syncDescription() {
+        const html = descQuill.getSemanticHTML().trim();
+        descHidden.value = html === '<p></p>' ? '' : html;
+        if (descCount) descCount.textContent = Math.max(descQuill.getLength() - 1, 0);
+    }
+
+    descQuill.on('text-change', syncDescription);
+    descQuill.on('selection-change', (range) => {
+        descEditorWrap.classList.toggle('pa-editor-focus', Boolean(range));
+    });
+    syncDescription();
+
+    function descriptionPlainLength() {
+        return descQuill.getText().trim().length;
+    }
 
     // ---- city (flat, searchable, grouped by state via optgroup already in the HTML) ----
     const tsCity = new TomSelect('#paCity', { placeholder: 'Search city…', allowEmptyOption: true });
     tsCity.on('change', () => { updatePreview(); });
 
-    // ---- category -> sub category (real Service Category / Service data) ----
-    // Picking a Sub Category here just pre-selects that one service — the
-    // full multi-select list lives in the Additional step below.
+    // ---- services (real Service Category / Service data) ----
     const categoriesData = @json($categoriesForJs);
 
-    const tsCategory = new TomSelect('#paCategory', { placeholder: 'Search category…', allowEmptyOption: true });
-    const tsSubCategory = new TomSelect('#paSubCategory', { placeholder: 'Select category first…', allowEmptyOption: true });
-    tsSubCategory.disable();
-
-    tsCategory.on('change', (categoryId) => {
-        tsSubCategory.clear(true);
-        tsSubCategory.clearOptions();
-        tsSubCategory.disable();
-
-        if (!categoryId) return;
-        const category = categoriesData.find((c) => String(c.id) === String(categoryId));
-        if (!category) return;
-
-        category.services.forEach((s) => tsSubCategory.addOption({ value: s.id, text: s.name }));
-        tsSubCategory.enable();
-    });
-
-    tsSubCategory.on('change', (serviceId) => {
-        if (!serviceId) return;
-        selectServiceById(Number(serviceId));
-    });
+    // Flat id -> name lookup, used to render the selected-service tags shown
+    // in Step 1 as a live summary of whatever is picked in the Additional step.
+    const serviceNameById = {};
+    categoriesData.forEach((c) => c.services.forEach((s) => { serviceNameById[s.id] = s.name; }));
 
     // ---- services ----
     const oldServices = @json(old('services', []));
@@ -914,16 +968,6 @@
         syncServiceInputs();
     }
 
-    // Called from the Step 1 "Sub Category" quick-pick — adds the service
-    // and highlights its pill in the Additional step, without requiring the
-    // user to visit that step first.
-    function selectServiceById(id) {
-        selectedServices.add(id);
-        const pill = document.querySelector(`.pa-service-pill[data-id="${id}"]`);
-        if (pill) pill.classList.add('pa-selected');
-        syncServiceInputs();
-    }
-
     function syncServiceInputs() {
         const container = document.getElementById('paServiceInputs');
         container.innerHTML = '';
@@ -936,7 +980,31 @@
         });
         const n = selectedServices.size;
         document.getElementById('paServiceCount').textContent = n === 0 ? '0 services selected' : `${n} service${n !== 1 ? 's' : ''} selected`;
+        renderCategoryTags();
         updatePreview();
+    }
+
+    function removeSelectedService(id) {
+        selectedServices.delete(id);
+        const pill = document.querySelector(`.pa-service-pill[data-id="${id}"]`);
+        if (pill) pill.classList.remove('pa-selected');
+        syncServiceInputs();
+    }
+
+    function renderCategoryTags() {
+        const wrap = document.getElementById('paCategoryTags');
+        if (!wrap) return;
+        wrap.innerHTML = Array.from(selectedServices)
+            .map((id) => {
+                const name = serviceNameById[id];
+                if (!name) return '';
+                return `<span class="pa-tag-chip">${name}<span class="pa-tag-remove" data-remove-service="${id}">×</span></span>`;
+            })
+            .join('');
+
+        wrap.querySelectorAll('[data-remove-service]').forEach((btn) => {
+            btn.addEventListener('click', () => removeSelectedService(Number(btn.dataset.removeService)));
+        });
     }
 
     document.querySelectorAll('.pa-service-pill').forEach((pill) => {
@@ -1001,7 +1069,7 @@
     // ---- live preview (sidebar) ----
     function updatePreview() {
         const title = document.getElementById('paTitle')?.value.trim();
-        const desc = document.getElementById('paDescription')?.value.trim();
+        const desc = descQuill.getText().trim();
         const cityText = tsCity.getValue() ? tsCity.options[tsCity.getValue()]?.text : '';
         const location = cityText || '';
 
@@ -1019,13 +1087,13 @@
     }
 
     document.getElementById('paTitle')?.addEventListener('input', updatePreview);
-    document.getElementById('paDescription')?.addEventListener('input', updatePreview);
+    descQuill.on('text-change', updatePreview);
     updatePreview();
 
     // ---- review step ----
     function updateReview() {
         const title = document.getElementById('paTitle')?.value.trim() || '—';
-        const desc = document.getElementById('paDescription')?.value.trim() || '—';
+        const desc = descQuill.getText().trim() || '—';
         const cityText = tsCity.getValue() ? tsCity.options[tsCity.getValue()]?.text : '';
         const location = cityText || '—';
 

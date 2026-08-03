@@ -38,7 +38,7 @@
     /* ----- GALLERY ----- */
     .pd-gallery { display: flex; flex-direction: column; gap: 18px; }
     .pd-hero-wrap { position: relative; border-radius: 16px; overflow: hidden; background: #E5E7EB; box-shadow: 0 8px 24px rgba(15,23,42,.06); }
-    .pd-hero-wrap img { width: 100%; height: 460px; object-fit: cover; display: block; transition: transform .3s ease; }
+    .pd-hero-wrap img { width: 100%; height: 460px; object-fit: contain; display: block; transition: transform .3s ease; }
     .pd-gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; display: flex; justify-content: space-between; padding: 0 14px; pointer-events: none; }
     .pd-gallery-nav button { pointer-events: auto; background: #fff; border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0,0,0,.08); transition: .2s; border: 1px solid #F1F5F9; }
     .pd-gallery-nav button:hover { background: #F8FAFC; transform: scale(1.05); }
@@ -72,7 +72,7 @@
     .pd-divider { border-top: 1px solid var(--pd-border); margin: 4px 0 8px; }
     .pd-short-desc { color: #444; font-size: .95rem; line-height: 1.7; }
 
-    .pd-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; background: #fff; padding: 12px 0 16px; border-bottom: 1px solid var(--pd-border); }
+    .pd-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; background: #fff; padding: 12px 0 16px; border-bottom: 1px solid var(--pd-border); border-radius: 10px }
     .pd-detail-item { display: flex; align-items: center; gap: 12px; }
     .pd-detail-item svg { color: var(--pd-primary); width: 22px; flex-shrink: 0; }
     .pd-detail-item div { display: flex; flex-direction: column; }
@@ -98,6 +98,14 @@
     .pd-desc-list { list-style: none; margin-top: 6px; }
     .pd-desc-list li { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: .95rem; color: #333; }
     .pd-desc-list svg { color: var(--pd-primary); flex-shrink: 0; }
+
+    .pd-desc-html { color: #444; font-size: .95rem; line-height: 1.75; }
+    .pd-desc-html p { margin: 0 0 12px; }
+    .pd-desc-html p:last-child { margin-bottom: 0; }
+    .pd-desc-html strong, .pd-desc-html b { font-weight: 700; color: #222; }
+    .pd-desc-html ul, .pd-desc-html ol { margin: 0 0 12px; padding-left: 22px; }
+    .pd-desc-html li { margin-bottom: 4px; }
+    .pd-desc-html br { line-height: 1.75; }
 
     .pd-services-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .pd-service-pill {
@@ -170,7 +178,7 @@
 
     /* ----- STICKY BOTTOM (mobile) ----- */
     .pd-sticky-bottom {
-        display: none; position: fixed; bottom: 9%; left: 0; right: 0;
+        display: none; position: fixed; bottom: 10%; left: 0; right: 0;
         background: rgba(255,255,255,.96); padding: 14px 20px; box-shadow: 0 -4px 20px rgba(0,0,0,.04);
         border-top: 1px solid var(--pd-border); gap: 12px; z-index: 999; backdrop-filter: blur(8px);
     }
@@ -192,7 +200,7 @@
         .pd-cta-gradient { flex-direction: column; align-items: flex-start; padding: 20px; margin: 24px 0 12px; gap: 16px; }
         .pd-cta-left { width: 100%; gap: 14px; }
         .pd-title-large { font-size: 1.5rem; }
-        .pd-detail-grid { grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 0 10px; }
+        .pd-detail-grid { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px;}
         .pd-hero-wrap img, .pd-noimg { height: 280px; }
         .pd-gallery { gap: 12px; }
         .pd-info-panel { gap: 12px; }
@@ -209,7 +217,7 @@
         .pd-thumbs img, .pd-thumb-overlay img { width: 56px; height: 56px; }
         .pd-card { padding: 14px; }
         .pd-title-large { font-size: 1.3rem; }
-        .pd-container { padding: 0; }
+        .pd-container { padding: 0 14px; }
     }
     @media (max-width: 390px) { .pd-hero-wrap img, .pd-noimg { height: 180px; } }
     @media (max-width: 360px) {
@@ -231,6 +239,14 @@
     $imagesForJs = $ad->images->map(function ($img) {
         return ['url' => $img->url, 'thumb' => $img->thumbnail_url];
     })->values();
+
+    // Description is stored as sanitized HTML (see AdController::sanitizeDescription),
+    // but this second pass is cheap insurance — it re-applies the exact same
+    // whitelist before ever echoing it raw, in case older rows were saved
+    // before sanitization existed.
+    $safeDescriptionHtml = strip_tags((string) $ad->description, '<p><br><strong><b><em><i><u><ul><ol><li>');
+    $safeDescriptionHtml = preg_replace('/<([a-z]+)\b[^>]*>/i', '<$1>', $safeDescriptionHtml);
+    $safeDescriptionHtml = trim($safeDescriptionHtml);
 @endphp
 
 <div class="pd-wrap">
@@ -315,7 +331,7 @@
 
                 <h1 class="pd-title-large">{{ $ad->title }}</h1>
 
-                <p class="pd-short-desc">{{ \Illuminate\Support\Str::limit($ad->description, 220) }}</p>
+                <p class="pd-short-desc" style="display: none">{{ \Illuminate\Support\Str::limit(strip_tags($ad->description), 220) }}</p>
 
                 <div class="pd-meta-pills">
                     @if($locationLabel)
@@ -334,7 +350,7 @@
                     </button>
                 </div>
                 @if($postedDate)
-                <div class="pd-posted-date">Posted {{ $postedDate }}</div>
+                <div class="pd-posted-date" style="display: none">Posted {{ $postedDate }}</div>
                 @endif
 
                 <div class="pd-divider"></div>
@@ -422,7 +438,7 @@
             {{-- DESCRIPTION CARD --}}
             <div class="pd-card">
                 <h3>Description</h3>
-                {{-- <p style="color:#444;font-size:.95rem;line-height:1.7;">{{ $ad->description }}</p> --}}
+                <div class="pd-desc-html">{!! $safeDescriptionHtml !!}</div>
 
                 @if($bodyDetailRows->isNotEmpty())
                 <div style="margin-top:14px;border-top:1px solid #ECECEC;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;">

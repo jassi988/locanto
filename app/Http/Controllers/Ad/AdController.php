@@ -73,7 +73,7 @@ class AdController extends Controller
                 'user_id'         => auth()->id(),
                 'district_id'     => $request->integer('district_id'),
                 'title'           => $request->title,
-                'description'     => $request->description,
+                'description'     => $this->sanitizeDescription($request->description),
                 'name'            => $request->name,
                 'gender'          => $request->gender,
                 'nationality'     => $request->nationality,
@@ -167,7 +167,7 @@ class AdController extends Controller
             $ad->update([
                 'district_id'     => $request->integer('district_id'),
                 'title'           => $request->title,
-                'description'     => $request->description,
+                'description'     => $this->sanitizeDescription($request->description),
                 'name'            => $request->name,
                 'gender'          => $request->gender,
                 'nationality'     => $request->nationality,
@@ -289,6 +289,28 @@ class AdController extends Controller
     private function authorizeAd(Ad $ad): void
     {
         abort_if($ad->user_id !== auth()->id() && !auth()->user()->isAdmin(), 403);
+    }
+
+    /**
+     * The description field now stores rich-text HTML from the ad wizard's
+     * editor. Since this is user-submitted content (and the endpoint can be
+     * hit directly, bypassing the client-side editor), it must be sanitized
+     * before it's ever saved — never trust HTML from the request.
+     *
+     * Only a small whitelist of pure formatting tags is allowed, and no tag
+     * is permitted to carry any attributes at all (this also removes the
+     * javascript: URL / onclick-handler vectors without needing a full HTML
+     * purifier library).
+     */
+    private function sanitizeDescription(?string $html): string
+    {
+        $allowedTags = '<p><br><strong><b><em><i><u><ul><ol><li>';
+        $clean = strip_tags((string) $html, $allowedTags);
+
+        // Strip every attribute from the remaining allowed tags.
+        $clean = preg_replace('/<([a-z]+)\b[^>]*>/i', '<$1>', $clean);
+
+        return trim($clean);
     }
 
 }

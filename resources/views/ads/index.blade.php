@@ -46,7 +46,7 @@
     .content-wrapper { padding: 32px; flex: 1; }
     .ads-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
     .tab-nav { display: flex; gap: 32px; border-bottom: 2px solid #e0e0e0; padding-bottom: 0; }
-    .tab-link { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 15px; padding-bottom: 12px; position: relative; }
+    .tab-link { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 15px; padding-bottom: 12px; position: relative; white-space: nowrap; }
     .tab-link.active { color: var(--purple); }
     .tab-link.active::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 3px; background: var(--purple); }
     .count { font-size: 11px; background: #eee; padding: 2px 8px; border-radius: 10px; color: #666; margin-left: 4px; font-weight: 900; }
@@ -55,20 +55,83 @@
     /* Ad Cards */
     .ad-list { display: grid; gap: 16px; }
     .ad-card-p { background: #fff; border-radius: 12px; border: 1px solid #eef0f5; padding: 16px; display: flex; gap: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
-    .ad-img-p { width: 120px; height: 120px; border-radius: 8px; background: #f9f9fc; object-fit: cover; }
-    .ad-body-p { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .ad-img-p { width: 120px; height: 120px; border-radius: 8px; background: #f9f9fc; object-fit: cover; flex-shrink: 0; }
+    .ad-body-p { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
     .ad-title-p { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
     .ad-loc-p { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-    .ad-meta-p { display: flex; gap: 15px; font-size: 12px; color: var(--muted); }
+    .ad-meta-p { display: flex; gap: 15px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
     .ad-actions-p { display: flex; gap: 10px; }
     .btn-action { padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; border: 1.5px solid var(--border); background: #fff; color: var(--text); text-decoration: none; cursor: pointer; transition: 0.2s;}
     .btn-action:hover { border-color: var(--purple); color: var(--purple); background: var(--purple-bg); }
     .btn-action.primary { background: var(--purple); border-color: var(--purple); color: #fff; }
     .btn-action.primary:hover { background: var(--purple-dark); color: #fff; border-color: var(--purple-dark); }
 
+    /* ============================================================ */
+    /* RESPONSIVE / COMPACT MOBILE                                   */
+    /* ============================================================ */
     @media (max-width: 900px) {
         .sidebar { display: none; }
         .sticky-header { padding: 12px 16px; }
+    }
+
+    @media (max-width: 640px) {
+        .content-wrapper { padding: 14px 12px 24px; }
+
+        /* Header row: title left, "post ad" compact on right, stacked tighter */
+        .ads-header { margin-bottom: 14px; align-items: center; }
+
+        /* Tabs: horizontally scrollable pill strip instead of wide spaced links */
+        .tab-nav {
+            gap: 6px;
+            border-bottom: none;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 2px 2px 8px;
+            margin: 0 -12px 10px;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+        .tab-nav::-webkit-scrollbar { display: none; }
+        .tab-link {
+            font-size: 12.5px;
+            padding: 7px 12px;
+            background: #fff;
+            border: 1px solid #e6e6f0;
+            border-radius: 20px;
+            flex-shrink: 0;
+        }
+        .tab-link.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+        .tab-link.active::after { display: none; }
+        .count { background: rgba(0,0,0,0.06); color: inherit; margin-left: 5px; }
+        .tab-link.active .count { background: rgba(255,255,255,0.25); color: #fff; }
+
+        .ad-list { gap: 10px; }
+
+        /* Compact card: smaller square thumb, tighter type, actions wrap full-width */
+        .ad-card-p {
+            padding: 10px;
+            gap: 12px;
+            border-radius: 10px;
+            align-items: flex-start;
+        }
+        .ad-img-p { width: 72px; height: 72px; border-radius: 8px; }
+        .ad-title-p { font-size: 14px; line-height: 1.3; margin-bottom: 2px; }
+        .ad-loc-p { font-size: 11.5px; margin-bottom: 4px; }
+        .ad-meta-p { gap: 8px 10px; font-size: 10.5px; }
+        .ad-body-p { gap: 6px; }
+
+        .ad-actions-p { gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+        .btn-action { padding: 6px 10px; font-size: 11px; flex: 1; text-align: center; min-width: 0; }
+
+        .btn-post-ad { padding: 7px 12px; font-size: 12px; }
+    }
+
+    @media (max-width: 380px) {
+        .ad-img-p { width: 60px; height: 60px; }
+        .ad-title-p { font-size: 13px; }
+        .ad-meta-p { font-size: 10px; gap: 6px 8px; }
+        .btn-action { font-size: 10.5px; padding: 6px 8px; }
     }
 </style>
 @endpush

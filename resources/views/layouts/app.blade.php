@@ -367,10 +367,23 @@
             z-index: 10000;
             grid-template-columns: repeat(5, 1fr);
             align-items: end;
-            padding: 6px 8px 10px;
+            padding: 6px 8px calc(10px + env(safe-area-inset-bottom, 0px));
             background: #fff;
             border-top: 1px solid #ede8f8;
             box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+            /* Fix: keep the bar truly pinned to the visual bottom edge and
+               allow it to be hidden smoothly instead of getting shoved up
+               by the browser when the soft keyboard opens. */
+            transform: translateY(0);
+            transition: transform 0.25s ease;
+            will-change: transform;
+        }
+
+        /* Applied via JS while an input/textarea has focus (keyboard open),
+           or when the visual viewport shrinks noticeably on mobile. Slides
+           the bar fully off-screen instead of letting it float mid-page. */
+        .sv-bottom-nav.sv-nav-hidden {
+            transform: translateY(110%);
         }
 
         .sv-bottom-nav.sv-nav-guest {
@@ -607,7 +620,7 @@
             </div>
         </aside>
 
-        <main class="main-area" style="padding: 10px">
+        <main class="main-area">
             @if (session('success'))
                 <div
                     style="position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:9999;min-width:280px;max-width:90vw">
@@ -623,7 +636,7 @@
     </div>
 
     {{-- ===== BOTTOM NAVIGATION (Mobile) ===== --}}
-    <nav class="sv-bottom-nav {{ auth()->check() ? '' : 'sv-nav-guest' }}" aria-label="Bottom mobile navigation">
+    <nav class="sv-bottom-nav {{ auth()->check() ? '' : 'sv-nav-guest' }}" id="svBottomNav" aria-label="Bottom mobile navigation">
         <a class="sv-nav-item {{ request()->routeIs('home') ? 'active sv-nav-item-elevated' : '' }}"
             href="{{ route('home') }}">
             @if (request()->routeIs('home'))
@@ -820,6 +833,66 @@
 
             const closeSidebarBtn = document.getElementById('closeSidebar');
             if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
+
+            // ===== FIX: bottom nav floating up when mobile keyboard opens =====
+            // position:fixed is anchored to the layout viewport, which mobile
+            // browsers resize/shift when the on-screen keyboard appears — that's
+            // what makes the bar look like it "jumps" instead of staying put.
+            // We hide it completely while any text field has focus, and bring
+            // it back once focus leaves / the viewport returns to full height.
+            const bottomNav = document.getElementById('svBottomNav');
+
+            function isTextInput(el) {
+                if (!el) return false;
+                const tag = el.tagName;
+                if (tag === 'TEXTAREA') return true;
+                if (el.isContentEditable) return true;
+                if (tag === 'INPUT') {
+                    const type = (el.getAttribute('type') || 'text').toLowerCase();
+                    return !['button', 'submit', 'checkbox', 'radio', 'range', 'file', 'color', 'reset'].includes(type);
+                }
+                return false;
+            }
+
+            if (bottomNav) {
+                document.addEventListener('focusin', function(e) {
+                    if (isTextInput(e.target)) {
+                        bottomNav.classList.add('sv-nav-hidden');
+                    }
+                });
+
+                document.addEventListener('focusout', function(e) {
+                    if (isTextInput(e.target)) {
+                        // Small delay avoids a flicker when focus moves
+                        // straight from one field to another.
+                        setTimeout(() => {
+                            const active = document.activeElement;
+                            if (!isTextInput(active)) {
+                                bottomNav.classList.remove('sv-nav-hidden');
+                            }
+                        }, 50);
+                    }
+                });
+
+                // Backup: some mobile browsers (esp. Android Chrome / in-app
+                // webviews) don't reliably fire focus/blur in all cases, but
+                // do shrink window.visualViewport when the keyboard opens.
+                if (window.visualViewport) {
+                    let baseHeight = window.visualViewport.height;
+                    window.visualViewport.addEventListener('resize', function() {
+                        const shrink = baseHeight - window.visualViewport.height;
+                        // Keyboard opening typically shrinks the visual
+                        // viewport by 150px+; anything less is likely just
+                        // address-bar show/hide, not a keyboard.
+                        if (shrink > 150) {
+                            bottomNav.classList.add('sv-nav-hidden');
+                        } else if (!isTextInput(document.activeElement)) {
+                            bottomNav.classList.remove('sv-nav-hidden');
+                            baseHeight = window.visualViewport.height;
+                        }
+                    });
+                }
+            }
         });
     </script>
     @stack('scripts')

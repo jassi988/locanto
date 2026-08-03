@@ -3,9 +3,7 @@
 namespace App\Http\Requests\Ad;
 
 use App\Models\AdSetting;
-use App\Models\District;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Validator;
 
 class StoreAdRequest extends FormRequest
 {
@@ -21,8 +19,16 @@ class StoreAdRequest extends FormRequest
         return [
             // Post info
             'title'            => ['required', 'string', 'min:5', 'max:150'],
-            'description'      => ['required', 'string', 'min:20'],
-            'state_id'         => ['required', 'exists:states,id'],
+            'description'      => [
+                'required',
+                'string',
+                'max:10000',
+                function ($attribute, $value, $fail) {
+                    if (mb_strlen(trim(strip_tags($value))) < 20) {
+                        $fail('The description must have at least 20 characters of actual text.');
+                    }
+                },
+            ],
             'district_id'      => ['required', 'exists:districts,id'],
 
             // Mandatory personal info
@@ -70,23 +76,5 @@ class StoreAdRequest extends FormRequest
             'age.min'               => 'Age must be 18 or older.',
             'whatsapp_number.regex' => 'Please enter a valid WhatsApp number.',
         ];
-    }
-
-    public function withValidator(Validator $validator): void
-    {
-        $validator->after(function (Validator $validator) {
-            $districtId = $this->input('district_id');
-            $stateId = $this->input('state_id');
-
-            if (! $districtId || ! $stateId) {
-                return;
-            }
-
-            $district = District::query()->find($districtId);
-
-            if (! $district || (int) $district->state_id !== (int) $stateId) {
-                $validator->errors()->add('district_id', 'Please select a district that belongs to the selected state.');
-            }
-        });
     }
 }
