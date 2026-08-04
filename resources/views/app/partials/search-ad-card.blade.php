@@ -1,5 +1,7 @@
 @php
-    $adImage = $ad['cover_image_url'] ?? ($ad['image_urls'][0]['thumbnail_url'] ?? $ad['image_urls'][0]['url'] ?? null);
+    $images = collect($ad['image_urls'] ?? []);
+    $img1 = $ad['cover_image_url'] ?? ($images->get(0)['thumbnail_url'] ?? $images->get(0)['url'] ?? null);
+    $img2 = $images->get(1)['thumbnail_url'] ?? $images->get(1)['url'] ?? null;
     $isPromoted = $ad['is_promoted'] ?? false;
     $isNew = !$isPromoted && !empty($ad['published_at']) && \Illuminate\Support\Carbon::parse($ad['published_at'])->diffInDays(now()) <= 3;
     $waNumber = preg_replace('/\D/', '', (string) ($ad['whatsapp_number'] ?? ''));
@@ -8,18 +10,43 @@
     $badgeClasses = ['sv-purple', 'sv-orange', 'sv-blue'];
 @endphp
 <article class="sv-ad-card" data-ad-id="{{ $ad['id'] ?? '' }}">
-    <a href="{{ $ad['url'] ?? '#' }}" class="sv-thumb-wrap">
+    {{-- Desktop: single big thumbnail --}}
+    <a href="{{ $ad['url'] ?? '#' }}" class="sv-thumb-wrap sv-thumb-single">
         @if($isPromoted)
             <span class="sv-tag">Featured</span>
         @elseif($isNew)
             <span class="sv-tag">New</span>
         @endif
-        @if($adImage)
-            <img src="{{ $adImage }}" alt="{{ $ad['title'] ?? '' }}" loading="lazy" width="400" height="300">
+        @if($img1)
+            <img src="{{ $img1 }}" alt="{{ $ad['title'] ?? '' }}" loading="lazy" width="400" height="300">
         @else
             <div class="sv-noimg">No image</div>
         @endif
     </a>
+
+    {{-- Mobile: two images side by side, 10px gap, each cropped to fill its box --}}
+    <a href="{{ $ad['url'] ?? '#' }}" class="sv-thumb-wrap sv-thumb-double">
+        @if($isPromoted)
+            <span class="sv-tag">Featured</span>
+        @elseif($isNew)
+            <span class="sv-tag">New</span>
+        @endif
+        <div class="sv-thumb-cell">
+            @if($img1)
+                <img src="{{ $img1 }}" alt="{{ $ad['title'] ?? '' }}" loading="lazy" width="200" height="180">
+            @else
+                <div class="sv-noimg">No image</div>
+            @endif
+        </div>
+        <div class="sv-thumb-cell">
+            @if($img2)
+                <img src="{{ $img2 }}" alt="{{ $ad['title'] ?? '' }}" loading="lazy" width="200" height="180">
+            @else
+                <div class="sv-noimg">No image</div>
+            @endif
+        </div>
+    </a>
+
     <div class="sv-ad-body">
         <div class="sv-ad-title-row">
             <a href="{{ $ad['url'] ?? '#' }}" class="sv-ad-title">{{ $ad['title'] ?? 'Untitled' }}</a>

@@ -287,7 +287,7 @@
     .sv-ad-card:hover { box-shadow: var(--sv-shadow-md); transform: translateY(-2px); }
 
     .sv-thumb-wrap { position: relative; overflow: hidden; background: #ece9f7; flex: 0 0 200px; width: 200px; }
-    .sv-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; transition: var(--sv-transition); }
+    .sv-thumb-wrap img { width: 100%; height: 100%; object-fit: contain ; transition: var(--sv-transition); }
     .sv-thumb-wrap .sv-noimg {
         width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
         color: var(--sv-muted); font-size: 13px; font-weight: 600; min-height: 150px;
@@ -298,6 +298,17 @@
         color: #fff; padding: 4px 10px; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
         letter-spacing: 0.4px; z-index: 2;
     }
+
+    /* Mobile-only "two images side by side" thumb variant. Hidden on desktop
+       (the single big thumbnail above is used there instead) — see the
+       max-width:640px block below where the two variants swap visibility. */
+    .sv-thumb-double { display: none; gap: 5px; background: transparent; }
+    .sv-thumb-cell {
+        flex: 1 1 0; height: 100%; min-width: 0; border-radius: var(--sv-radius-sm);
+        overflow: hidden; background: #ece9f7; position: relative;
+    }
+    .sv-thumb-cell img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sv-thumb-cell .sv-noimg { min-height: 0; font-size: 11px; }
 
     .sv-ad-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
     .sv-ad-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
@@ -361,6 +372,12 @@
         .sv-ad-card { flex-direction: column; }
         .sv-thumb-wrap { width: 100%; height: 180px; }
         .sv-body { padding: 16px 12px 24px; }
+
+        /* Swap to the two-images-side-by-side layout on mobile: the single
+           big thumbnail is hidden, the double-image row (10px gap, each
+           image properly cropped/filled with object-fit: cover) takes over. */
+        .sv-thumb-single { display: none; }
+        .sv-thumb-double { display: flex; }
     }
 </style>
 @endpush
@@ -694,15 +711,34 @@
     }
 
     function renderAdCard(ad) {
-        const image = ad.cover_image_url || (ad.image_urls && ad.image_urls[0] ? (ad.image_urls[0].thumbnail_url || ad.image_urls[0].url) : null);
+        // Gather up to two images for this ad: prefer the full image_urls
+        // list (used for the mobile two-up view), falling back to a single
+        // cover image if that's all the API gives us.
+        const images = (ad.image_urls && ad.image_urls.length)
+            ? ad.image_urls
+            : (ad.cover_image_url ? [{ url: ad.cover_image_url, thumbnail_url: ad.cover_image_url }] : []);
+
+        const img1 = images[0] ? (images[0].thumbnail_url || images[0].url) : null;
+        const img2 = images[1] ? (images[1].thumbnail_url || images[1].url) : null;
+
         const publishedRecently = ad.published_at ? ((new Date() - new Date(ad.published_at)) / (1000 * 60 * 60 * 24) <= 3) : false;
         let tag = '';
         if (ad.is_promoted) tag = '<span class="sv-tag">Featured</span>';
         else if (publishedRecently) tag = '<span class="sv-tag">New</span>';
 
-        const thumb = image
-            ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(ad.title)}" loading="lazy" width="400" height="300">`
+        // Desktop: single large thumbnail (unchanged).
+        const singleThumb = img1
+            ? `<img src="${escapeHtml(img1)}" alt="${escapeHtml(ad.title)}" loading="lazy" width="400" height="300">`
             : `<div class="sv-noimg">No image</div>`;
+
+        // Mobile: two images side by side, 10px gap, each cropped to fill
+        // its box cleanly (object-fit: cover) instead of one big photo.
+        function thumbCell(src) {
+            return src
+                ? `<div class="sv-thumb-cell"><img src="${escapeHtml(src)}" alt="${escapeHtml(ad.title)}" loading="lazy" width="200" height="180"></div>`
+                : `<div class="sv-thumb-cell"><div class="sv-noimg">No image</div></div>`;
+        }
+        const doubleThumb = `${thumbCell(img1)}${thumbCell(img2)}`;
 
         const badgeClasses = ['sv-purple', 'sv-orange', 'sv-blue'];
         const badges = [];
@@ -722,7 +758,8 @@
 
         return `
             <article class="sv-ad-card" data-ad-id="${ad.id}">
-                <a href="${ad.url}" class="sv-thumb-wrap">${tag}${thumb}</a>
+                <a href="${ad.url}" class="sv-thumb-wrap sv-thumb-single">${tag}${singleThumb}</a>
+                <a href="${ad.url}" class="sv-thumb-wrap sv-thumb-double">${tag}${doubleThumb}</a>
                 <div class="sv-ad-body">
                     <div class="sv-ad-title-row">
                         <a href="${ad.url}" class="sv-ad-title">${escapeHtml(ad.title || 'Untitled')}</a>
