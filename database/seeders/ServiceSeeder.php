@@ -11,33 +11,35 @@ class ServiceSeeder extends Seeder
     public function run(): void
     {
         $servicesByCategory = [
-            'Companionship' => [
-                'GFE',
-                'Dinner Date',
-                'Travel Companion',
-                'Party Companion',
-                'Overnight',
-            ],
-            'Massage' => [
-                'Relaxing Massage',
-                'Deep Tissue Massage',
-                'Body to Body Massage',
-                'Aromatherapy Massage',
-            ],
-            'Wellness' => [
-                'Yoga Session',
-                'Fitness Session',
-                'Stress Relief Session',
-            ],
-            'Events' => [
-                'Weekend Booking',
-                'Outstation Booking',
-                'Corporate Event Companion',
+
+            'Services' => [
+                '69',
+                'BDSM',
+                'BLOW JOB',
+                'COW GIRL STYLE',
+                'DOMINATRIX',
+                'FANTASY FUCKING',
+                'FETISH',
+                'FULL NUDE VIDEO CALL SERVICE',
+                'GIRL FRIEND EXPERIENCE',
+                'HAND JOB',
+                'KISSING',
+                'LAP DANCE',
+                'MASSAGE',
+                'MISSIONARY FUCKING',
+                'PUSSY LICKING',
+                'ROLE PLAYING',
+                'STRIP TEASE',
+                'THREESOME',
+                'TIT FUCK',
+                'VIDEO SERVICE',
             ],
         ];
 
         foreach ($servicesByCategory as $categoryName => $services) {
-            $category = ServiceCategory::query()->where('name', $categoryName)->first();
+            $category = ServiceCategory::query()
+                ->where('name', $categoryName)
+                ->first();
 
             if (! $category) {
                 continue;

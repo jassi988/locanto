@@ -10,10 +10,7 @@ class ServiceCategorySeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            ['name' => 'Companionship', 'sort_order' => 1],
-            ['name' => 'Massage', 'sort_order' => 2],
-            ['name' => 'Wellness', 'sort_order' => 3],
-            ['name' => 'Events', 'sort_order' => 4],
+            ['name' => 'Services', 'sort_order' => 1],
         ];
 
         foreach ($categories as $category) {
