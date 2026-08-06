@@ -766,7 +766,7 @@
                         ${fav}
                     </div>
                     ${meta}
-                    <div class="sv-desc">${escapeHtml(ad.description || 'No description available.')}</div>
+                    <div class="sv-desc" style="display:none">${escapeHtml(ad.description || 'No description available.')}</div>
                     <div class="sv-badges">${badges.join('')}</div>
                     <div class="sv-card-foot">
                         <span class="sv-views">
