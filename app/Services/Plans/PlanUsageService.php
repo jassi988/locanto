@@ -2,12 +2,16 @@
 
 namespace App\Services\Plans;
 
+use App\Models\Ad;
 use App\Models\PlanUsageCycle;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class PlanUsageService
 {
+    protected int $windowHours = 24;
+
     public function currentCycleFor(User $user): PlanUsageCycle
     {
         $plan = $user->currentPlan;
@@ -31,6 +35,29 @@ class PlanUsageService
         );
     }
 
+    /**
+     * Number of ads this user has published in the last 24 hours
+     * (rolling window, not calendar day).
+     */
+    public function adsPostedInWindow(User $user): int
+    {
+        return Ad::where('user_id', $user->id)
+            ->whereNotIn('status', ['draft'])
+            ->where('created_at', '>=', now()->subHours($this->windowHours))
+            ->count();
+    }
+
+    public function nextSlotAvailableAt(User $user): ?Carbon
+    {
+        $oldest = Ad::where('user_id', $user->id)
+            ->whereNotIn('status', ['draft'])
+            ->where('created_at', '>=', now()->subHours($this->windowHours))
+            ->orderBy('created_at', 'asc')
+            ->first();
+
+        return $oldest?->created_at->addHours($this->windowHours);
+    }
+
     public function canPostAd(User $user): bool
     {
         $plan = $user->currentPlan;
@@ -39,9 +66,7 @@ class PlanUsageService
             return false;
         }
 
-        $cycle = $this->currentCycleFor($user);
-
-        return $cycle->ads_posted_count < $plan->max_ads_per_month;
+        return $this->adsPostedInWindow($user) < $plan->max_ads_per_day;
     }
 
     public function remainingAds(User $user): int
@@ -52,9 +77,7 @@ class PlanUsageService
             return 0;
         }
 
-        $cycle = $this->currentCycleFor($user);
-
-        return max(0, $plan->max_ads_per_month - $cycle->ads_posted_count);
+        return max(0, $plan->max_ads_per_day - $this->adsPostedInWindow($user));
     }
 
     public function recordPublishedAd(User $user): PlanUsageCycle
@@ -70,6 +93,17 @@ class PlanUsageService
 
     public function ensureCanPostAd(User $user): void
     {
-        abort_unless($this->canPostAd($user), 422, 'Your current plan has reached its monthly ad limit.');
+        if ($this->canPostAd($user)) {
+            return;
+        }
+
+        $plan = $user->currentPlan;
+        $nextSlot = $this->nextSlotAvailableAt($user);
+
+        $message = $nextSlot
+            ? "You've reached your {$plan->name} plan limit of {$plan->max_ads_per_day} ads per day. You can post again after {$nextSlot->format('d M, h:i A')}."
+            : "You've reached your {$plan->name} plan limit of {$plan->max_ads_per_day} ads per day.";
+
+        abort(422, $message);
     }
 }

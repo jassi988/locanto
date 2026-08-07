@@ -77,4 +77,4 @@ class StoreAdRequest extends FormRequest
             'whatsapp_number.regex' => 'Please enter a valid WhatsApp number.',
         ];
     }
-}
+}ad
