@@ -17,6 +17,7 @@ class PlanSeeder extends Seeder
                 'max_ads_per_day' => 3,
                 'ad_duration_days' => 30,
                 'is_active' => true,
+                'is_default' => true,
             ],
             [
                 'name' => 'Standard',
@@ -30,7 +31,7 @@ class PlanSeeder extends Seeder
                 'name' => 'Premium',
                 'slug' => 'premium',
                 'price' => 799,
-                'max_ads_per_day' => 15,
+                'max_ads_per_day' => 10,
                 'ad_duration_days' => 7,
                 'is_active' => true,
             ],
