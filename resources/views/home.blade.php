@@ -787,14 +787,14 @@
     <footer class="site-footer">
         <div class="site-footer-top">
             <div class="site-footer-brand">
-                <span class="site-logo-footer">YOURBRAND<span style="color:var(--amber)">|CO</span></span>
-                <p>One short line about who you are and what you offer. Edit to match your business.</p>
+                <span class="site-logo-footer">DEEP ESCORTS<span style="color:var(--amber)">|IN</span></span>
+                {{-- <p>One short line about who you are and what you offer. Edit to match your business.</p> --}}
             </div>
             <div class="site-footer-col">
                 <h4>Company</h4>
                 <ul>
                     <li><a href="#">About Us</a></li>
-                    <li><a href="#">Partners</a></li>
+                    {{-- <li><a href="#">Partners</a></li> --}}
                     <li><a href="#">Contact</a></li>
                 </ul>
             </div>

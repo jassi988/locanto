@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             AdSettingSeeder::class,
             ServiceCategorySeeder::class,
             ServiceSeeder::class,
+            AdSeeder::class,
             CountrySeeder::class,
         ]);
 

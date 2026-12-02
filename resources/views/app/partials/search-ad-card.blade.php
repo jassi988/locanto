@@ -61,8 +61,6 @@
             <div class="sv-meta">📍 {{ $ad['location_label'] }}</div>
         @endif
 
-        <div class="sv-desc" style="display: none">{{ $ad['description'] ?? 'No description available.' }}</div>
-
         <div class="sv-badges">
             @if($isPromoted)
                 <span class="sv-badge sv-purple">Featured</span>

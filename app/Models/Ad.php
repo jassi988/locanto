@@ -119,13 +119,10 @@ class Ad extends Model
     {
         return $q->where('is_promoted', true)->where('promoted_until', '>', now());
     }
-    public function scopeSearchable(Builder $q)
+    public function scopeSearchableWithExpired(Builder $q)
     {
-        return $q->where('status', 'active')
-            ->whereNotNull('published_at')
-            ->where(function (Builder $query) {
-                $query->whereNull('expires_at')->orWhere('expires_at', '>', now());
-            });
+        return $q->whereIn('status', ['active', 'expired'])
+            ->whereNotNull('published_at');
     }
     public function scopePromotedFirst(Builder $q)
     {

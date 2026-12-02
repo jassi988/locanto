@@ -104,6 +104,6 @@ class PlanUsageService
             ? "You've reached your {$plan->name} plan limit of {$plan->max_ads_per_day} ads per day. You can post again after {$nextSlot->format('d M, h:i A')}."
             : "You've reached your {$plan->name} plan limit of {$plan->max_ads_per_day} ads per day.";
 
-        abort(422, $message);
+        abort(422, json_encode(['message' => $message, 'upgrade_required' => true]));
     }
 }

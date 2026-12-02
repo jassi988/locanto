@@ -5,1088 +5,1008 @@
 @push('styles')
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-    .sv-wrap {
-        --sv-primary: #3d1fbd;
-        --sv-primary-dark: #2a168a;
-        --sv-primary-soft: #bba5ff;
-        --sv-primary-light: #ece9ff;
-        --sv-muted: #766f8f;
-        --sv-surface: #ffffff;
-        --sv-border: #ece9f5;
-        --sv-shadow-sm: 0 8px 20px rgba(38, 21, 110, 0.06);
-        --sv-shadow-md: 0 18px 45px rgba(38, 21, 110, 0.12);
-        --sv-radius-sm: 10px;
-        --sv-radius-md: 14px;
-        --sv-radius-lg: 20px;
-        --sv-transition: all 0.2s ease;
-        font-family: 'Inter', sans-serif;
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 14px;
-        color: #1e1835;
-    }
+    /* this page has its own header, so hide the layout's .main-header here only */
+    .main-header { display: none !important; }
 
-    .sv-wrap img { max-width: 100%; display: block; height: auto; }
-    .sv-wrap a { text-decoration: none; color: inherit; }
-    .sv-wrap button { font: inherit; cursor: pointer; border: none; }
-    .sv-wrap input, .sv-wrap select { font: inherit; }
-    .sv-sr-only {
-        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-        overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    .sv-root {
+        --p: #5a3df0;
+        --p-dark: #4929d8;
+        --navy: #27187e;
+        --ink: #1c1650;
+        --indigo: #2f1f86;
+        --muted: #6a6590;
+        --card: #efebff;
+        --chip: #e2dbfd;
+        --field: #f1f4f9;
+        --line: #e7e3f5;
+        --ok: #25a85a;
+        --sv-offset: 0px;
+        font-family: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color: var(--ink);
+        overflow-x: clip;
+        -webkit-text-size-adjust: 100%;
     }
+    :where(.sv-root) *, :where(.sv-root) *::before, :where(.sv-root) *::after { box-sizing: border-box; }
+    :where(.sv-root) img { max-width: 100%; display: block; }
+    :where(.sv-root) a { color: inherit; text-decoration: none; }
+    :where(.sv-root) button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+    :where(.sv-root) input, :where(.sv-root) select { font: inherit; color: inherit; }
+    .sv-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; padding: 0; }
 
-    .sv-shell {
-        background: var(--sv-surface);
-        border-radius: var(--sv-radius-lg);
-        overflow: hidden;
-        border: 1px solid var(--sv-border);
-        box-shadow: var(--sv-shadow-md);
+    /* ═════════ HEADER ═════════ */
+    .sv-head {
+        position: sticky; top: var(--sv-offset); z-index: 90; background: #fff;
+        margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+        box-shadow: 0 1px 0 var(--line);
     }
+    .sv-head-in { max-width: 1500px; margin: 0 auto; padding: 0 24px; }
+    .sv-head-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; height: 92px; }
+    .sv-logo { justify-self: start; font-size: 32px; font-weight: 500; letter-spacing: .02em; color: var(--navy); text-transform: uppercase; line-height: 1; white-space: nowrap; }
+    .sv-logo b { font-weight: 500; color: var(--p); }
+    .sv-logo i { font-style: normal; margin-left: 10px; padding-left: 10px; border-left: 1px solid #bdb7de; }
 
-    /* ===== HERO ===== */
-    .sv-hero {
-        position: relative;
-        overflow: hidden;
-        padding: 20px 20px;
-        color: #fff;
-        background: linear-gradient(100deg, #241079 0%, #4b27da 62%, #6c49ff 100%);
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        align-items: center;
-        gap: 20px;
-        min-height: 300px;
-    }
-    .sv-hero-content { position: relative; z-index: 2; }
-    .sv-hero-image {
-        position: relative; z-index: 1; justify-self: end; align-self: stretch;
-        width: 100%; max-width: 380px; border-radius: var(--sv-radius-md); overflow: hidden;
-        height: 100%; max-height: 260px;
-    }
-    .sv-hero-image img { width: 100%; height: 100%; object-fit: cover; }
+    .sv-mini { display: flex; align-items: center; gap: 16px; }
+    .sv-mini-pill { display: flex; align-items: center; justify-content: space-between; width: 500px; max-width: 100%; height: 74px; padding: 6px; background: var(--field); border-radius: 999px; text-align: center; transition: background .15s; }
+    .sv-mini-pill:hover { background: #e8ecf5; }
+    .sv-mini-t { flex: 1; min-width: 0; padding: 0 10px; font-size: 17px; font-weight: 500; color: #5b5880; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sv-mini-go { flex-shrink: 0; height: 62px; padding: 0 38px; border-radius: 999px; background: var(--p); color: #fff; font-weight: 800; font-size: 16px; text-transform: uppercase; display: grid; place-items: center; }
+    .sv-roundf { position: relative; width: 74px; height: 74px; border-radius: 50%; background: var(--field); display: grid; place-items: center; color: var(--p); flex-shrink: 0; transition: background .15s; }
+    .sv-roundf:hover { background: #e8ecf5; }
 
-    .sv-hero h1 {
-        margin: 0 0 10px;
-        font-size: clamp(1.7rem, 3.2vw, 2.5rem);
-        line-height: 1.15;
-        letter-spacing: -0.02em;
-        font-weight: 800;
-    }
-    .sv-hero p { margin: 0 0 22px; color: rgba(255,255,255,0.85); font-size: 15px; }
+    .sv-nav { justify-self: end; display: flex; align-items: center; gap: 26px; }
+    .sv-nav a.sv-login { font-size: 18px; font-weight: 700; text-transform: uppercase; color: var(--navy); }
+    .sv-post { height: 50px; padding: 0 24px; border-radius: 12px; background: var(--p); color: #fff !important; display: inline-flex; align-items: center; font-size: 16px; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
+    .sv-post:hover { background: var(--p-dark); }
 
-    .sv-search-wrap {
-        display: grid;
-        grid-template-columns: 1.3fr 1fr auto;
-        gap: 10px;
-        padding: 10px;
-        background: rgba(255,255,255,0.98);
-        border-radius: var(--sv-radius-sm);
-        box-shadow: 0 14px 30px rgba(18,10,69,0.2);
-        max-width: 640px;
-    }
-    .sv-field {
-        height: 50px;
-        border: 1px solid #ece9f7;
-        border-radius: 8px;
-        background: #fff;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 0 14px;
-        transition: var(--sv-transition);
-    }
-    .sv-field:focus-within { border-color: var(--sv-primary); box-shadow: 0 0 0 3px rgba(75,39,218,0.12); }
-    .sv-field input, .sv-field select {
-        width: 100%; border: 0; outline: 0; background: transparent; color: #1e1835; font-size: 13.5px;
-    }
-    .sv-field select {
-        cursor: pointer;
-        appearance: none;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23766f8f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 6px center;
-        padding-right: 24px;
-    }
-    .sv-search-btn {
-        height: 50px;
-        min-width: 130px;
-        border: 0;
-        border-radius: 8px;
-        background: linear-gradient(135deg, #5f3bfb, #4b27da);
-        color: #fff;
-        font-weight: 700;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        transition: var(--sv-transition);
-        font-size: 14px;
-    }
-    .sv-search-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(71,32,212,0.3); }
-    .sv-search-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    /* expanded search (desktop) */
+    .sv-exp { display: none; padding: 0 0 28px; }
+    .sv-head.open .sv-mini { visibility: hidden; }
+    .sv-head.open .sv-head-row { height: 80px; }
+    .sv-head.open .sv-exp { display: block; }
+    .sv-exp-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 22px; }
+    .sv-bar { display: flex; align-items: center; flex: 0 1 860px; min-width: 0; height: 76px; padding: 6px; background: var(--field); border-radius: 999px; }
+    .sv-bar-f { flex: 1; min-width: 0; padding: 0 24px; }
+    .sv-bar-f input { width: 100%; height: 44px; border: 0; outline: 0; background: transparent; text-align: center; font-size: 18px; font-weight: 500; }
+    .sv-bar-f input::placeholder { color: #67648a; }
+    .sv-bar-sep { width: 1px; height: 34px; background: #d3d8e6; flex-shrink: 0; }
+    .sv-go { height: 64px; padding: 0 44px; border-radius: 999px; background: var(--p); color: #fff !important; font-weight: 800; font-size: 17px; letter-spacing: .02em; text-transform: uppercase; flex-shrink: 0; }
+    .sv-go:hover { background: var(--p-dark); }
+    .sv-fbtn { position: relative; display: inline-flex; align-items: center; gap: 12px; height: 76px; padding: 0 32px; border-radius: 999px; background: var(--field); font-size: 18px; font-weight: 600; flex-shrink: 0; color: var(--navy); }
+    .sv-fbtn:hover { background: #e8ecf5; }
+    .sv-fcount { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--p); color: #fff; font-size: 12px; font-weight: 700; display: none; align-items: center; justify-content: center; }
+    .sv-fcount.on { display: inline-flex; }
+    .sv-roundf .sv-fcount { position: absolute; top: 4px; right: 4px; }
 
-    /* ===== CITY AUTOCOMPLETE ===== */
-    .sv-city-suggestions {
-        position: absolute; top: calc(100% + 8px); left: 0; right: 0;
-        background: #fff; border: 1px solid var(--sv-border); border-radius: 12px;
-        box-shadow: 0 20px 45px rgba(38, 21, 110, 0.16), 0 2px 8px rgba(38, 21, 110, 0.06);
-        max-height: 280px; overflow-y: auto;
-        z-index: 50; display: none; padding: 6px;
-        opacity: 0; transform: translateY(-6px);
-        transition: opacity 0.15s ease, transform 0.15s ease;
-    }
-    .sv-city-suggestions.sv-open { display: block; opacity: 1; transform: translateY(0); }
+    .sv-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 900px; margin: 0 auto; }
+    .sv-cchip { padding: 13px 24px; border-radius: 12px; background: var(--field); color: var(--p); font-weight: 600; font-size: 18px; box-shadow: 0 3px 8px rgba(60, 40, 160, .08); transition: background .15s; }
+    .sv-cchip:hover { background: var(--chip); }
 
-    .sv-city-suggestions::-webkit-scrollbar { width: 6px; }
-    .sv-city-suggestions::-webkit-scrollbar-track { background: transparent; }
-    .sv-city-suggestions::-webkit-scrollbar-thumb { background: var(--sv-border); border-radius: 6px; }
-    .sv-city-suggestions::-webkit-scrollbar-thumb:hover { background: var(--sv-primary-soft); }
+    .sv-overlay { position: fixed; inset: 0; z-index: 80; background: rgba(30, 20, 80, .42); display: none; }
+    .sv-overlay.open { display: block; }
 
-    .sv-city-suggestion-item {
-        padding: 10px 12px; font-size: 13.5px; font-weight: 600; cursor: pointer;
-        display: flex; align-items: center; gap: 10px;
-        border-radius: 8px; position: relative;
-        transition: background 0.12s ease, color 0.12s ease;
-    }
-    .sv-city-suggestion-item + .sv-city-suggestion-item { margin-top: 1px; }
-    .sv-city-suggestion-item:hover,
-    .sv-city-suggestion-item.sv-active { background: var(--sv-primary-light); color: var(--sv-primary-dark); }
-    .sv-city-suggestion-item.sv-active { box-shadow: inset 3px 0 0 var(--sv-primary); }
+    .sv-sugg { display: none; max-width: 760px; margin: 0 auto; }
+    .sv-sugg.open { display: block; }
+    .sv-sugg-wrap { position: relative; }
+    .sv-sugg-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; cursor: pointer; }
+    .sv-sugg-item:hover, .sv-sugg-item.act { background: #f1eeff; }
+    .sv-sugg-ic { width: 34px; height: 34px; border-radius: 10px; background: #ece8ff; color: var(--p); display: grid; place-items: center; flex-shrink: 0; }
+    .sv-sugg-name { display: block; font-weight: 600; font-size: 16px; }
+    .sv-sugg-name mark { background: none; color: var(--p); font-weight: 800; }
+    .sv-sugg-sub { display: block; font-size: 12.5px; color: var(--muted); }
+    .sv-sugg-none { padding: 18px; text-align: center; color: var(--muted); }
 
-    .sv-city-suggestion-icon {
-        flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px;
-        background: var(--sv-primary-light); color: var(--sv-primary);
-        display: flex; align-items: center; justify-content: center;
-        transition: var(--sv-transition);
-    }
-    .sv-city-suggestion-item:hover .sv-city-suggestion-icon,
-    .sv-city-suggestion-item.sv-active .sv-city-suggestion-icon {
-        background: var(--sv-primary); color: #fff;
-    }
-    .sv-city-suggestion-icon svg { width: 15px; height: 15px; }
+    /* ═════════ PAGE ═════════ */
+    .sv-wrap { max-width: 1380px; margin: 0 auto; padding: 0 24px 70px; }
+    .sv-crumb { display: flex; align-items: center; gap: 12px; padding: 22px 4px 20px; font-size: 16px; font-weight: 600; color: var(--navy); }
+    .sv-crumb svg { color: var(--muted); }
 
-    .sv-city-suggestion-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-    .sv-city-suggestion-name { color: #1e1835; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sv-city-suggestion-item:hover .sv-city-suggestion-name,
-    .sv-city-suggestion-item.sv-active .sv-city-suggestion-name { color: var(--sv-primary-dark); }
-    .sv-city-suggestion-name mark {
-        background: none; color: var(--sv-primary); font-weight: 800;
-    }
-    .sv-city-suggestion-state {
-        font-size: 11px; color: var(--sv-muted); font-weight: 500;
-        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
+    .sv-main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 30px; align-items: start; }
+    .sv-main > *, .sv-ad, .sv-ad-body, .sv-rbar { min-width: 0; }
+    .sv-wrap { overflow-x: clip; }
 
-    .sv-city-suggestion-chevron {
-        flex-shrink: 0; opacity: 0; transform: translateX(-4px);
-        transition: var(--sv-transition); color: var(--sv-primary);
-    }
-    .sv-city-suggestion-item:hover .sv-city-suggestion-chevron,
-    .sv-city-suggestion-item.sv-active .sv-city-suggestion-chevron {
-        opacity: 1; transform: translateX(0);
-    }
-
-    .sv-city-suggestions-empty {
-        padding: 22px 14px; font-size: 13px; color: var(--sv-muted); text-align: center;
-        display: flex; flex-direction: column; align-items: center; gap: 8px;
-    }
-    .sv-city-suggestions-empty svg { color: var(--sv-primary-soft); }
-
-    /* ===== CHIPS ===== */
-    .sv-chips-bar { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .sv-chip {
-        border-radius: 8px; padding: 8px 14px; font-size: 12.5px; font-weight: 600;
-        background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.14);
-        color: #fff; transition: var(--sv-transition); cursor: pointer;
-    }
-    .sv-chip:hover { background: rgba(255,255,255,0.24); }
-    .sv-chip.active { background: #fff; color: var(--sv-primary-dark); }
-    .sv-chip-extra { display: none; }
-    .sv-chips-bar.sv-expanded .sv-chip-extra { display: inline-flex; }
-    .sv-more-cities {
-        background: rgba(255,255,255,0.9); color: var(--sv-primary-dark); padding: 8px 14px;
-        border-radius: 8px; font-size: 12.5px; font-weight: 700;
-        display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: var(--sv-transition);
-    }
-    .sv-more-cities:hover { background: #fff; }
-
-    /* ===== BODY LAYOUT: SIDEBAR + RESULTS ===== */
-    .sv-body {
-        display: grid;
-        grid-template-columns: 260px 1fr;
-        gap: 24px;
-        align-items: start;
-        padding: 24px 28px 36px;
-        background: linear-gradient(180deg, #fcfcff, #f8f8fd);
-    }
-
-    /* ===== SIDEBAR FILTERS ===== */
-    .sv-sidebar {
-        position: sticky;
-        top: 84px;
-        background: #fff;
-        border: 1px solid var(--sv-border);
-        border-radius: var(--sv-radius-md);
-        padding: 20px;
-        box-shadow: var(--sv-shadow-sm);
-    }
-    .sv-sidebar-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .sv-sidebar-head h3 { font-size: 17px; font-weight: 800; margin: 0; }
-    .sv-sidebar-reset { background: none; color: var(--sv-primary); font-size: 13px; font-weight: 700; }
-    .sv-sidebar-reset:hover { color: var(--sv-primary-dark); }
-
-    .sv-filter-group { margin-bottom: 20px; }
-    .sv-filter-group:last-child { margin-bottom: 0; }
-    .sv-filter-label { display: block; font-size: 12.5px; font-weight: 700; color: #4a4468; margin-bottom: 8px; }
-    .sv-filter-group select {
-        width: 100%; height: 42px; border: 1px solid var(--sv-border); border-radius: 8px;
-        padding: 0 12px; font-size: 13.5px; color: #1e1835; background: #fff;
-        cursor: pointer; appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23766f8f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-        background-repeat: no-repeat; background-position: right 12px center; padding-right: 30px;
-    }
-    .sv-filter-group select:focus { outline: none; border-color: var(--sv-primary); box-shadow: 0 0 0 3px rgba(75,39,218,0.12); }
-    .sv-filter-group select:disabled { background-color: #f7f6fb; color: var(--sv-muted); cursor: not-allowed; }
-
-    .sv-check-row {
-        display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600;
-        color: #302a4d; cursor: pointer; user-select: none;
-    }
-    .sv-check-row input[type="checkbox"] {
-        width: 18px; height: 18px; accent-color: var(--sv-primary); cursor: pointer; flex-shrink: 0;
-    }
-
-    .sv-age-range { display: flex; align-items: center; gap: 8px; }
-    .sv-age-range input[type="number"] {
-        width: 100%; height: 38px; border: 1px solid var(--sv-border); border-radius: 8px;
-        padding: 0 10px; font-size: 13px; text-align: center;
-    }
-    .sv-age-range input[type="number"]:focus { outline: none; border-color: var(--sv-primary); }
-    .sv-age-range span { color: var(--sv-muted); font-size: 12px; flex-shrink: 0; }
-
-    /* ===== RESULTS ===== */
-    .sv-results-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
-    .sv-results-count { font-size: 15px; font-weight: 700; color: #1e1835; }
-    .sv-results-count span { color: var(--sv-muted); font-weight: 500; }
-    .sv-sort-wrap { display: flex; align-items: center; gap: 8px; }
-    .sv-sort-wrap label { font-size: 13px; color: var(--sv-muted); font-weight: 600; white-space: nowrap; }
-    .sv-sort-wrap select {
-        height: 38px; border: 1px solid var(--sv-border); border-radius: 8px; padding: 0 30px 0 12px;
-        font-size: 13px; font-weight: 600; color: #1e1835; background: #fff; cursor: pointer; appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23766f8f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    .sv-rbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 16px 28px; margin-bottom: 22px; }
+    .sv-count { display: flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 500; }
+    .sv-count i { width: 36px; height: 36px; border-radius: 11px; background: #ece8ff; color: var(--p); display: grid; place-items: center; }
+    .sv-count b { font-weight: 800; }
+    .sv-sort { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .sv-select {
+        height: 42px; border: 1px solid var(--line); border-radius: 12px; padding: 0 34px 0 14px; background-color: #fff; outline: 0; cursor: pointer;
+        font-size: 14.5px; font-weight: 600; color: var(--ink); appearance: none; -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236a6590' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
         background-repeat: no-repeat; background-position: right 12px center;
     }
-    .sv-sort-wrap select:focus { outline: none; border-color: var(--sv-primary); }
+    .sv-select:focus { border-color: var(--p); box-shadow: 0 0 0 3px rgba(90, 61, 240, .14); }
+    .sv-select:disabled { background-color: #f4f3fa; color: var(--muted); cursor: not-allowed; }
 
-    /* ===== AD LIST ===== */
-    .sv-ads-list { display: flex; flex-direction: column; gap: 16px; }
-    .sv-ad-card {
-        background: #fff; border: 1px solid var(--sv-border); border-radius: var(--sv-radius-md);
-        overflow: hidden; display: flex; box-shadow: var(--sv-shadow-sm); transition: var(--sv-transition);
-        position: relative;
+    .sv-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .sv-pills:empty { display: none; }
+    .sv-pill { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 14px; border-radius: 999px; background: var(--card); color: var(--indigo); font-size: 13.5px; font-weight: 700; }
+    .sv-pill button { width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--p); font-size: 11px; display: grid; place-items: center; }
+    .sv-pill button:hover { background: var(--p); color: #fff; }
+    .sv-pill-clear { height: 36px; padding: 0 6px; font-size: 13.5px; font-weight: 700; color: var(--p); text-decoration: underline; }
+
+    /* ═════════ AD CARDS ═════════ */
+    .sv-list { display: flex; flex-direction: column; gap: 26px; transition: opacity .2s; }
+    .sv-list.loading { opacity: .45; pointer-events: none; }
+
+    /* normal card: white */
+    .sv-ad { position: relative; display: flex; min-height: 356px; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 6px 26px rgba(60, 40, 160, .09); transition: transform .18s, box-shadow .18s; }
+    .sv-ad:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(60, 40, 160, .17); }
+    .sv-ad-img { position: relative; flex: 0 0 240px; background: linear-gradient(160deg, #ddd5fb, #cfc6f6); }
+    .sv-ad-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .sv-ad-none { position: absolute; inset: 0; display: grid; place-items: center; color: #8f84c9; font-weight: 600; }
+    .sv-ad-badge { position: absolute; left: 14px; bottom: 14px; z-index: 2; padding: 12px 20px; border-radius: 12px; background: var(--p); color: #fff; font-size: 20px; font-weight: 700; text-transform: uppercase; }
+
+    .sv-ad-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 28px 30px 26px 26px; }
+    .sv-ad-title { margin: 0; font-size: 23px; line-height: 1.5; font-weight: 600; color: var(--indigo); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+    .sv-ad-title::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+    .sv-ad-line { width: 60px; height: 1px; background: #d9d3f1; }
+    .sv-ad-desc { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.65; color: #2a2360; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .sv-ad-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+    .sv-ad-tag { padding: 10px 14px; border-radius: 10px; background: #fff; border: 1px solid #d2cbee; color: var(--indigo); font-size: 15px; font-weight: 600; }
+    .sv-ad-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 17px; font-weight: 500; }
+    .sv-ad-loc { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sv-ad-acts { display: flex; gap: 10px; position: relative; z-index: 2; flex-shrink: 0; }
+    .sv-circ { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--p); transition: transform .15s; }
+    .sv-circ:hover { transform: scale(1.08); }
+    .sv-circ.wa { background: var(--ok); }
+
+    /* promoted card: lavender */
+    .sv-ad.promo { background: var(--card); min-height: 400px; box-shadow: 0 8px 24px rgba(60, 40, 160, .1); }
+    .sv-ad.promo .sv-ad-img { flex-basis: 320px; }
+    .sv-ad.promo .sv-ad-body { padding: 30px 34px; }
+    .sv-ad.promo .sv-ad-tag { background: var(--chip); border-color: transparent; }
+    .sv-ad.promo .sv-ad-line { background: #d2caf3; }
+
+    .sv-empty { text-align: center; padding: 64px 20px; background: #fff; border: 1px dashed #cfc7f2; border-radius: 24px; color: var(--muted); }
+    .sv-empty h3 { margin: 12px 0 6px; font-size: 22px; color: var(--ink); }
+    .sv-empty button { margin-top: 16px; height: 46px; padding: 0 26px; border-radius: 14px; background: var(--p); color: #fff; font-weight: 700; }
+
+    .sv-pager { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 32px; }
+    .sv-pg { min-width: 44px; height: 44px; padding: 0 10px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: 15px; display: inline-grid; place-items: center; }
+    .sv-pg.wide { border-radius: 999px; padding: 0 20px; display: inline-flex; gap: 6px; align-items: center; }
+    .sv-pg:hover:not(.cur):not(.dots):not(:disabled) { background: var(--card); border-color: var(--p); }
+    .sv-pg.cur { background: var(--p); border-color: var(--p); color: #fff; }
+    .sv-pg.dots { border: 0; background: none; cursor: default; }
+    .sv-pg:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* ═════════ STATES SIDEBAR ═════════ */
+    .sv-states { position: sticky; top: calc(var(--sv-offset) + 112px); background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 8px 22px rgba(60, 40, 160, .07); }
+    .sv-states-head { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 20px 28px; background: var(--navy); color: #fff; font-size: 20px; font-weight: 700; text-transform: uppercase; text-align: left; cursor: default; }
+    .sv-states-head .tg { display: none; }
+    .sv-states ul { list-style: none; margin: 0; padding: 10px 0; max-height: calc(100vh - 270px); overflow-y: auto; }
+    .sv-states li button { display: block; width: 100%; text-align: left; padding: 13px 28px; font-size: 17px; font-weight: 500; transition: background .12s, color .12s; }
+    .sv-states li button:hover { background: #f4f1ff; color: var(--p); }
+    .sv-states li button.active { background: var(--card); color: var(--p); font-weight: 800; box-shadow: inset 4px 0 0 var(--p); }
+
+    /* ═════════ MODALS ═════════ */
+    .sv-modal { position: fixed; inset: 0; z-index: 10100; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(40, 30, 90, .5); }
+    .sv-modal.open { display: flex; }
+    .sv-box { width: min(960px, 100%); max-height: calc(100vh - 40px); display: flex; flex-direction: column; background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 80px rgba(20, 10, 80, .35); }
+    .sv-box-head { position: relative; display: flex; align-items: center; justify-content: center; padding: 28px 40px 20px; flex-shrink: 0; }
+    .sv-box-head h3 { margin: 0; font-size: 18px; font-weight: 700; color: var(--navy); }
+    .sv-x { position: absolute; left: 30px; top: 50%; transform: translateY(-40%); width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; }
+    .sv-x:hover { background: var(--field); }
+    .sv-box-body { flex: 1; overflow-y: auto; padding: 0 40px 10px; overscroll-behavior: contain; }
+    .sv-box-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 40px; border-top: 1px solid var(--line); flex-shrink: 0; background: #fff; }
+    .sv-reset { font-size: 17px; font-weight: 700; text-decoration: underline; padding: 8px 20px; }
+    .sv-primary { height: 64px; min-width: 200px; padding: 0 30px; border-radius: 16px; background: var(--p); color: #fff !important; font-size: 17px; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+    .sv-primary:hover { background: var(--p-dark); }
+
+    .sv-sec { padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .sv-sec:last-child { border-bottom: 0; }
+    .sv-sec h4 { margin: 0 0 18px; font-size: 18px; font-weight: 700; }
+    .sv-checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; }
+    .sv-ck { display: flex; align-items: center; gap: 14px; cursor: pointer; font-size: 16px; font-weight: 500; user-select: none; position: relative; }
+    .sv-ck input { position: absolute; opacity: 0; pointer-events: none; }
+    .sv-ck i { width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; border: 1px solid #b9c3d3; background: #fff; display: grid; place-items: center; transition: all .12s; }
+    .sv-ck i::after { content: ''; width: 9px; height: 15px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -1px); opacity: 0; }
+    .sv-ck input:checked + i { background: var(--p); border-color: var(--p); }
+    .sv-ck input:checked + i::after { opacity: 1; }
+    .sv-ck input:focus-visible + i { box-shadow: 0 0 0 3px rgba(90, 61, 240, .3); }
+    .sv-ck.more { display: none; }
+    .sv-checks.show-all .sv-ck.more { display: flex; }
+    .sv-showmore { margin-top: 18px; font-size: 17px; font-weight: 600; text-decoration: underline; }
+
+    .sv-age { display: grid; grid-template-columns: auto 1fr 1fr; gap: 16px; align-items: center; }
+    .sv-age label { font-size: 18px; font-weight: 700; }
+    .sv-num { width: 100%; height: 60px; border: 1px solid var(--navy); border-radius: 10px; padding: 0 16px; font-size: 17px; outline: 0; background: #fff; }
+    .sv-num:focus { box-shadow: 0 0 0 3px rgba(90, 61, 240, .2); border-color: var(--p); }
+    .sv-hint { margin: 16px 0 0; font-size: 16px; color: var(--indigo); }
+    .sv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .sv-grid2 .sv-select { width: 100%; height: 52px; font-size: 16px; }
+    .sv-lbl { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
+    .sv-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sv-seg button { height: 52px; border-radius: 12px; border: 1px solid var(--line); font-weight: 700; font-size: 15px; background: #fff; }
+    .sv-seg button.active { background: var(--p); border-color: var(--p); color: #fff; }
+
+    .sv-sf { display: flex; align-items: center; gap: 14px; height: 70px; padding: 0 22px; border: 1px solid #cfd8e6; border-radius: 20px; background: #fff; }
+    .sv-sf svg { color: var(--p); flex-shrink: 0; }
+    .sv-sf input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 18px; font-weight: 500; }
+    .sv-sf:focus-within { border-color: var(--p); box-shadow: 0 0 0 3px rgba(90, 61, 240, .14); }
+    .sv-sheet-body { padding-top: 26px; display: flex; flex-direction: column; gap: 22px; }
+
+    body.sv-lock { overflow: hidden; }
+
+    /* ═════════ SMALL DESKTOP ═════════ */
+    @media (max-width: 1180px) {
+        .sv-head-row { gap: 12px; }
+        .sv-logo { font-size: 26px; }
+        .sv-mini-pill { width: 400px; }
+        .sv-nav { gap: 16px; }
+        .sv-main { grid-template-columns: minmax(0, 1fr) 270px; gap: 22px; }
+        .sv-ad.promo .sv-ad-img { flex-basis: 260px; }
+        .sv-ad-img { flex-basis: 210px; }
+        .sv-ad-title { font-size: 20px; }
+        .sv-states li button { padding: 12px 22px; font-size: 16px; }
+        .sv-states-head { padding: 18px 22px; font-size: 18px; }
     }
-    .sv-ad-card:hover { box-shadow: var(--sv-shadow-md); transform: translateY(-2px); }
 
-    .sv-thumb-wrap { position: relative; overflow: hidden; background: #ece9f7; flex: 0 0 200px; width: 200px; }
-    .sv-thumb-wrap img { width: 100%; height: 100%; object-fit: contain ; transition: var(--sv-transition); }
-    .sv-thumb-wrap .sv-noimg {
-        width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-        color: var(--sv-muted); font-size: 13px; font-weight: 600; min-height: 150px;
+    /* ═════════ MOBILE ═════════ */
+    @media (max-width: 860px) {
+        .sv-head-in { padding: 0 12px; }
+        .sv-head-row, .sv-head.open .sv-head-row { display: flex; flex-wrap: wrap; align-items: center; height: auto; padding: 10px 0; gap: 10px; }
+        .sv-logo { font-size: 22px; }
+        .sv-logo i { margin-left: 7px; padding-left: 7px; }
+        .sv-nav { margin-left: auto; gap: 12px; }
+        .sv-nav a.sv-login { font-size: 14px; }
+        .sv-post { height: 38px; padding: 0 14px; font-size: 12.5px; border-radius: 10px; }
+        .sv-mini { order: 3; width: 100%; gap: 10px; }
+        .sv-head.open .sv-mini { visibility: visible; }
+        .sv-mini-pill { flex: 1; width: auto; height: 56px; padding: 0 6px 0 22px; }
+        .sv-mini-t { text-align: left; padding: 0; font-size: 16px; }
+        .sv-mini-go { height: 44px; padding: 0 22px; font-size: 14px; }
+        .sv-roundf { width: 56px; height: 56px; }
+        .sv-exp, .sv-head.open .sv-exp, .sv-overlay { display: none !important; }
+
+        .sv-wrap { padding: 0 12px 56px; }
+        .sv-crumb { padding: 14px 4px 12px; font-size: 14px; }
+        .sv-main { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+        .sv-rbar { padding: 12px 14px; border-radius: 16px; margin-bottom: 14px; }
+        .sv-count { font-size: 15px; }
+        .sv-sort span { display: none; }
+        .sv-sort .sv-select { height: 38px; max-width: 150px; font-size: 13.5px; padding-left: 12px; }
+        .sv-rbar { flex-wrap: nowrap; }
+        .sv-count i { width: 32px; height: 32px; }
+        .sv-list { gap: 14px; }
+
+        .sv-ad { min-height: 0; border-radius: 20px; box-shadow: 0 4px 16px rgba(60, 40, 160, .1); }
+        .sv-ad:hover { transform: none; }
+        .sv-ad-img, .sv-ad.promo .sv-ad-img { flex: 0 0 108px; min-height: 150px; }
+        .sv-ad-body, .sv-ad.promo .sv-ad-body { padding: 14px; gap: 9px; }
+        .sv-ad-title { font-size: 16px; line-height: 1.35; font-weight: 700; -webkit-line-clamp: 2; }
+        .sv-ad-line, .sv-ad-desc { display: none; }
+        .sv-ad-tags { gap: 6px; margin-top: 0; }
+        .sv-ad-tag { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+        .sv-ad-tag:nth-child(n+4) { display: none; }
+        .sv-ad-foot { margin-top: auto; font-size: 12.5px; align-items: flex-end; }
+        .sv-ad-loc { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.35; color: var(--muted); font-weight: 600; }
+        .sv-circ { width: 34px; height: 34px; }
+        .sv-circ svg { width: 16px; height: 16px; }
+        .sv-ad-acts { gap: 6px; }
+        .sv-ad-badge { left: 8px; bottom: 8px; padding: 5px 9px; font-size: 11px; border-radius: 8px; }
+
+        .sv-ad.promo { flex-direction: column; min-height: 0; }
+        .sv-ad.promo .sv-ad-img { flex: none; width: 100%; height: 280px; min-height: 0; }
+        .sv-ad.promo .sv-ad-body { padding: 16px; gap: 10px; }
+        .sv-ad.promo .sv-ad-title { font-size: 17px; }
+        .sv-ad.promo .sv-ad-badge { left: 12px; bottom: 12px; padding: 9px 14px; font-size: 15px; border-radius: 10px; }
+        .sv-ad.promo .sv-ad-tag { font-size: 13px; padding: 7px 12px; }
+        .sv-ad.promo .sv-ad-foot { font-size: 13.5px; }
+
+        .sv-states { position: static; border-radius: 18px; }
+        .sv-states-head { padding: 16px 18px; background: var(--card); color: var(--navy); font-size: 17px; cursor: pointer; text-transform: none; }
+        .sv-states-head .tg { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #fff; color: var(--p); font-size: 13px; font-weight: 700; }
+        .sv-states ul { display: none; max-height: 340px; }
+        .sv-states.open ul { display: block; }
+
+        .sv-modal { padding: 0; align-items: stretch; background: #fff; }
+        .sv-box { width: 100%; max-height: none; height: 100%; border-radius: 0; box-shadow: none; }
+        .sv-box-head { padding: 16px 18px; border-bottom: 1px solid var(--line); }
+        .sv-box-head h3 { font-size: 17px; }
+        .sv-x { left: 10px; transform: translateY(-50%); }
+        .sv-box-body { padding: 0 20px 16px; }
+        .sv-box-foot { padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 20px rgba(30, 20, 90, .08); }
+        .sv-primary { height: 56px; min-width: 0; flex: 0 0 56%; }
+        .sv-sec { padding: 20px 0; }
+        .sv-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .sv-age { grid-template-columns: 1fr 1fr; }
+        .sv-age label { grid-column: 1 / -1; }
+        .sv-num { height: 54px; }
+        .sv-grid2 { grid-template-columns: 1fr; }
+        .sv-chips { gap: 12px; }
+        .sv-cchip { padding: 11px 20px; font-size: 16px; }
     }
-    .sv-ad-card:hover .sv-thumb-wrap img { transform: scale(1.05); }
-    .sv-tag {
-        position: absolute; top: 10px; left: 10px; border-radius: 6px; background: #5d39ef;
-        color: #fff; padding: 4px 10px; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
-        letter-spacing: 0.4px; z-index: 2;
+    @media (max-width: 380px) {
+        .sv-ad-img { flex-basis: 96px; }
+        .sv-logo { font-size: 19px; }
     }
-
-    /* Mobile-only "two images side by side" thumb variant. Hidden on desktop
-       (the single big thumbnail above is used there instead) — see the
-       max-width:640px block below where the two variants swap visibility. */
-    .sv-thumb-double { display: none; gap: 5px; background: transparent; }
-    .sv-thumb-cell {
-        flex: 1 1 0; height: 100%; min-width: 0; border-radius: var(--sv-radius-sm);
-        overflow: hidden; background: #ece9f7; position: relative;
-    }
-    .sv-thumb-cell img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .sv-thumb-cell .sv-noimg { min-height: 0; font-size: 11px; }
-
-    .sv-ad-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
-    .sv-ad-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .sv-ad-title { font-size: 17px; font-weight: 700; line-height: 1.3; }
-    .sv-ad-title:hover { color: var(--sv-primary); }
-    .sv-fav-btn {
-        flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center;
-        justify-content: center; color: #c9c5db; transition: var(--sv-transition); font-size: 16px;
-    }
-    .sv-fav-btn:hover { color: #ff4757; background: #fff0f1; }
-
-    .sv-meta { font-size: 13px; color: var(--sv-muted); display: flex; align-items: center; gap: 4px; }
-    .sv-desc { font-size: 13.5px; color: var(--sv-muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
-    .sv-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-    .sv-badge { border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; background: #eef9f1; color: #309b5b; }
-    .sv-badge.sv-purple { background: #f2edff; color: #7f58ff; }
-    .sv-badge.sv-orange { background: #fff3e0; color: #c47a13; }
-    .sv-badge.sv-blue { background: #edf3ff; color: #5f88ff; }
-
-    .sv-card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; gap: 10px; flex-wrap: wrap; }
-    .sv-views { display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--sv-muted); font-weight: 600; }
-    .sv-view-btn {
-        height: 36px; padding: 0 18px; border-radius: 8px; border: 1.5px solid var(--sv-primary);
-        color: var(--sv-primary); font-weight: 700; font-size: 12.5px; display: inline-flex; align-items: center;
-        transition: var(--sv-transition); white-space: nowrap;
-    }
-    .sv-view-btn:hover { background: var(--sv-primary); color: #fff; }
-
-    .sv-empty { text-align: center; padding: 60px 20px; color: var(--sv-muted); }
-    .sv-empty h3 { color: #1e1835; margin-bottom: 8px; font-size: 20px; }
-
-    /* ===== PAGINATION ===== */
-    .sv-pagination { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 28px; flex-wrap: wrap; }
-    .sv-page-btn {
-        min-width: 38px; height: 38px; padding: 0 6px; border-radius: 50%; border: 1px solid var(--sv-border);
-        background: #fff; color: #4a4468; font-weight: 700; font-size: 13.5px; display: inline-flex;
-        align-items: center; justify-content: center; transition: var(--sv-transition);
-    }
-    .sv-page-btn:hover:not(.sv-page-active):not(.sv-page-dots) { background: var(--sv-primary-light); border-color: var(--sv-primary); }
-    .sv-page-btn.sv-page-active { background: var(--sv-primary); color: #fff; border-color: var(--sv-primary); }
-    .sv-page-btn.sv-page-dots { border: none; cursor: default; color: var(--sv-muted); }
-    .sv-page-btn:disabled { opacity: .4; cursor: not-allowed; }
-
-    .sv-loading-overlay { opacity: 0.5; pointer-events: none; transition: opacity 0.2s; }
-
-    /* ============================================================ */
-    /* RESPONSIVE (baseline only — refined further with mobile design) */
-    /* ============================================================ */
-    @media (max-width: 992px) {
-        .sv-hero { grid-template-columns: 1fr; padding: 30px 22px; }
-        .sv-hero-image { display: none; }
-        .sv-body { grid-template-columns: 1fr; }
-        .sv-sidebar { position: static; }
-    }
-
-    @media (max-width: 640px) {
-        .sv-wrap { padding: 8px; }
-        .sv-search-wrap { grid-template-columns: 1fr; }
-        .sv-search-btn { height: 46px; }
-        .sv-ad-card { flex-direction: column; }
-        .sv-thumb-wrap { width: 100%; height: 180px; }
-        .sv-body { padding: 16px 12px 24px; }
-
-        /* Swap to the two-images-side-by-side layout on mobile: the single
-           big thumbnail is hidden, the double-image row (10px gap, each
-           image properly cropped/filled with object-fit: cover) takes over. */
-        .sv-thumb-single { display: none; }
-        .sv-thumb-double { display: flex; }
-    }
+    @media (prefers-reduced-motion: reduce) { .sv-root *, .sv-modal { animation: none !important; transition: none !important; } }
 </style>
 @endpush
 
 @section('content')
 @php
-    $filters = $props['filters'] ?? [];
-    $mode = $props['mode'] ?? 'discover';
-    $states = collect($props['states'] ?? []);
-    $serviceCategories = collect($props['service_categories'] ?? []);
-    $results = $props['results'] ?? [];
-    $initialAds = $mode === 'results' ? ($results['data'] ?? []) : ($props['discover_ads'] ?? []);
-    $currentPage = $mode === 'results' ? ($results['current_page'] ?? 1) : 1;
-    $lastPage = $mode === 'results' ? ($results['last_page'] ?? 1) : 1;
-    $totalResults = $mode === 'results' ? ($results['total'] ?? count($initialAds)) : count($initialAds);
+    $svFilters = $props['filters'] ?? [];
+    $svMode = $props['mode'] ?? 'discover';
+    $svStates = collect($props['states'] ?? []);
+    $svCategories = collect($props['service_categories'] ?? []);
+    $svResults = $props['results'] ?? [];
+    $svAds = $svMode === 'results' ? ($svResults['data'] ?? []) : ($props['discover_ads'] ?? []);
+    $svPage = $svMode === 'results' ? ($svResults['current_page'] ?? 1) : 1;
+    $svLast = $svMode === 'results' ? ($svResults['last_page'] ?? 1) : 1;
+    $svTotal = $svMode === 'results' ? ($svResults['total'] ?? count($svAds)) : count($svAds);
 
-    // Flat, alphabetised list of every district (= "city") across all states,
-    // used to drive the primary city selector directly by district_id.
-    $allDistricts = $states->flatMap(function ($state) {
-        return collect($state['districts'] ?? [])->map(function ($district) use ($state) {
-            return [
-                'id' => $district['id'],
-                'name' => $district['name'],
-                'state_id' => $state['id'],
-                'state_name' => $state['name'],
-            ];
-        });
-    });
+    $svStatesJs = $svStates->map(fn ($s) => [
+        'id' => $s['id'],
+        'name' => $s['name'],
+        'districts' => collect($s['districts'] ?? [])->map(fn ($d) => ['id' => $d['id'], 'name' => $d['name']])->values(),
+    ])->values();
 
-    // Try to match well-known city names to a real district in the data so
-    // the quick chips actually filter by that city (district), not a state.
-    $popularCityLabels = ['Mumbai', 'Delhi', 'Pune', 'Bangalore', 'Hyderabad', 'Ahmedabad', 'Chennai', 'Kolkata'];
-    $popularCityChips = collect($popularCityLabels)
-        ->map(function ($label) use ($allDistricts) {
-            $match = $allDistricts->first(fn ($d) => str_contains(strtolower($d['name']), strtolower($label)));
-            return $match ? ['label' => $label, 'district_id' => $match['id']] : null;
-        })
-        ->filter()
-        ->values();
+    $svCatsJs = $svCategories->map(fn ($c) => [
+        'id' => $c['id'],
+        'name' => $c['name'],
+        'services' => collect($c['services'] ?? [])->map(fn ($s) => ['id' => $s['id'], 'name' => $s['name']])->values(),
+    ])->values();
 
-    // Pre-resolve the currently selected district's name so the text inputs
-    // can be pre-filled server-side (e.g. on a shared/bookmarked search URL).
-    $svSelectedDistrict = $allDistricts->firstWhere('id', $filters['district_id'] ?? null);
-    $svSelectedDistrictName = $svSelectedDistrict['name'] ?? '';
+    $svGenders = collect($props['genders'] ?? [])->filter()->values();
+    if ($svGenders->isEmpty()) { $svGenders = collect(['female', 'male', 'transsexual']); }
+    $svNats = collect($props['nationalities'] ?? [])->filter()->values();
 @endphp
 
-<div class="sv-wrap" id="svApp">
-    <div class="sv-shell">
+<div class="sv-root" id="svApp">
+    {{-- ═════════ HEADER WITH SEARCH BAR ═════════ --}}
+    <header class="sv-head" id="svHead">
+        <div class="sv-head-in">
+            <div class="sv-head-row">
+                <a href="{{ route('home') }}" class="sv-logo">Deep<b>Escorts</b><i>IN</i></a>
 
-        {{-- ===== HERO ===== --}}
-        <section class="sv-hero">
-            <div class="sv-hero-content">
-                <h1>Find the best services<br>in your city</h1>
-                <p>Search trusted ads from real listings, updated daily.</p>
-
-                <form class="sv-search-wrap" role="search" id="svSearchForm" action="{{ route('search') }}" method="GET">
-                    <label class="sv-field">
-                        <span class="sv-sr-only">Search ad</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7b74a3" stroke-width="2" aria-hidden="true">
-                            <circle cx="11" cy="11" r="7" /><path d="m21 21-4.35-4.35" />
-                        </svg>
-                        <input type="text" id="svQ" name="q" placeholder="Search for services, jobs..." value="{{ $filters['q'] ?? '' }}" autocomplete="off">
-                    </label>
-                    <label class="sv-field sv-city-autocomplete" style="position:relative;">
-                        <span class="sv-sr-only">Select city</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7b74a3" stroke-width="2" aria-hidden="true">
-                            <path d="M12 21s6-4.35 6-10a6 6 0 1 0-12 0c0 5.65 6 10 6 10Z" /><circle cx="12" cy="11" r="2" />
-                        </svg>
-                        <input type="text" id="svHeroCityInput" placeholder="Type a city..." autocomplete="off" value="{{ $svSelectedDistrictName }}">
-                        <input type="hidden" id="svHeroDistrict" name="district_id" value="{{ $filters['district_id'] ?? '' }}">
-                        <div class="sv-city-suggestions" id="svHeroCitySuggestions"></div>
-                    </label>
-                    <button type="submit" class="sv-search-btn" id="svSearchBtn">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <circle cx="11" cy="11" r="7" /><path d="m21 21-4.35-4.35" />
-                        </svg>
-                        Search Ads
+                {{-- collapsed search (click to expand) --}}
+                <div class="sv-mini">
+                    <button type="button" class="sv-mini-pill" id="svMini" aria-label="Open search">
+                        <span class="sv-mini-t" id="svMiniT">Search Here</span>
+                        <span class="sv-mini-go">Search</span>
                     </button>
-                </form>
+                    <button type="button" class="sv-roundf" id="svMiniF" aria-label="Filters">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+                        <b class="sv-fcount">0</b>
+                    </button>
+                </div>
 
-                {{-- <div class="sv-chips-bar" id="svChips">
-                    @foreach($popularCityChips as $index => $chip)
-                        <span class="sv-chip {{ $index >= 8 ? 'sv-chip-extra' : '' }}" data-district-id="{{ $chip['district_id'] }}">{{ $chip['label'] }}</span>
-                    @endforeach
-                    @if($popularCityChips->count() > 8)
-                        <span class="sv-more-cities" id="svMoreCities">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                                <circle cx="5" cy="12" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle cx="19" cy="12" r="1.5" />
-                            </svg>
-                            <span id="svMoreCitiesLabel">More Cities</span>
-                        </span>
-                    @endif
-                </div> --}}
+                <nav class="sv-nav">
+                    @auth
+                        <a class="sv-login" href="{{ url('/dashboard') }}">Dashboard</a>
+                    @else
+                        <a class="sv-login" href="{{ route('login') }}">Log in</a>
+                    @endauth
+                    <a class="sv-post" href="{{ route('ads.create') }}">Post your ad</a>
+                </nav>
             </div>
 
-            <div class="sv-hero-image">
-                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80" alt="">
+            {{-- expanded search (desktop) --}}
+            <div class="sv-exp" id="svExp">
+                <div class="sv-exp-row">
+                    <form class="sv-bar" id="svBar" role="search" action="{{ route('search') }}" method="GET" autocomplete="off">
+                        <div class="sv-bar-f"><label class="sv-sr" for="svQ">Looking for?</label><input type="text" id="svQ" name="q" placeholder="Looking for?" value="{{ $svFilters['q'] ?? '' }}"></div>
+                        <span class="sv-bar-sep"></span>
+                        <div class="sv-bar-f"><label class="sv-sr" for="svWhere">Where?</label><input type="text" id="svWhere" placeholder="Where?"></div>
+                        <button type="submit" class="sv-go">Search</button>
+                    </form>
+                    <button type="button" class="sv-fbtn" id="svFBtn">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+                        Filters <b class="sv-fcount">0</b>
+                    </button>
+                </div>
+                <div class="sv-sugg" id="svPanelSugg"></div>
+                <div class="sv-chips" id="svPanelChips"></div>
             </div>
-        </section>
+        </div>
+    </header>
+    <div class="sv-overlay" id="svOverlay"></div>
 
-        {{-- ===== BODY: SIDEBAR + RESULTS ===== --}}
-        <div class="sv-body">
+    <div class="sv-wrap">
+        <nav class="sv-crumb" aria-label="Breadcrumb">
+            <a href="{{ route('home') }}" aria-label="Home"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5Z"/></svg></a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+            <span>Escort</span>
+        </nav>
 
-            {{-- ===== SIDEBAR FILTERS ===== --}}
-            <aside class="sv-sidebar" id="svSidebar">
-                <div class="sv-sidebar-head">
-                    <h3>Filters</h3>
-                    <button type="button" class="sv-sidebar-reset" id="svFilterReset">Reset</button>
-                </div>
-
-                <div class="sv-filter-group">
-                    <label class="sv-filter-label" for="svFilterCategory">Category</label>
-                    <select id="svFilterCategory">
-                        <option value="">All Categories</option>
-                        @foreach($serviceCategories as $category)
-                            <option value="{{ $category['id'] }}" @selected((string)($filters['service_category_id'] ?? '') === (string)$category['id'])>{{ $category['name'] }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="sv-filter-group">
-                    <label class="sv-filter-label" for="svFilterService">Service</label>
-                    <select id="svFilterService" disabled>
-                        <option value="">All Services</option>
-                    </select>
-                </div>
-
-                {{-- <div class="sv-filter-group sv-city-autocomplete" style="position:relative;">
-                    <label class="sv-filter-label" for="svFilterCityInput">City</label>
-                    <input type="text" id="svFilterCityInput" placeholder="Type a city..." autocomplete="off"
-                           value="{{ $svSelectedDistrictName }}"
-                           style="width:100%;height:42px;border:1px solid var(--sv-border);border-radius:8px;padding:0 12px;font-size:13.5px;">
-                    <input type="hidden" id="svFilterDistrict" value="{{ $filters['district_id'] ?? '' }}">
-                    <div class="sv-city-suggestions" id="svFilterCitySuggestions"></div>
-                </div> --}}
-
-                <div class="sv-filter-group">
-                    <label class="sv-check-row">
-                        <input type="checkbox" id="svFilterFeatured" @checked(!empty($filters['featured']))>
-                        Featured Ads Only
+        <div class="sv-main">
+            <main id="svResults">
+                <div class="sv-rbar">
+                    <div class="sv-count">
+                        <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i>
+                        <span><b id="svTotal">{{ number_format($svTotal) }}</b> active ads</span>
+                    </div>
+                    <label class="sv-sort"><span>Sort by</span>
+                        <select class="sv-select" id="svSort" aria-label="Sort by">
+                            <option value="latest">Latest</option>
+                            <option value="promoted">Featured first</option>
+                            <option value="most_viewed">Most viewed</option>
+                        </select>
                     </label>
                 </div>
 
-                <div class="sv-filter-group">
-                    <label class="sv-filter-label">Age Range</label>
-                    <div class="sv-age-range">
-                        <input type="number" id="svAgeMin" placeholder="18" min="18" max="99" value="{{ $filters['age_min'] ?? '' }}">
-                        <span>to</span>
-                        <input type="number" id="svAgeMax" placeholder="60" min="18" max="99" value="{{ $filters['age_max'] ?? '' }}">
-                    </div>
-                </div>
+                <div class="sv-pills" id="svPills"></div>
+                <div class="sv-list" id="svList" aria-live="polite"></div>
+                <div class="sv-pager" id="svPager"></div>
+            </main>
+
+            <aside class="sv-states" id="svStates">
+                <button type="button" class="sv-states-head" id="svStatesHead">
+                    <span>Ads in India</span><span class="tg" id="svStatesTg">open</span>
+                </button>
+                <ul>
+                    @foreach($svStates as $s)
+                        <li><button type="button" data-state="{{ $s['id'] }}">{{ $s['name'] }}</button></li>
+                    @endforeach
+                </ul>
             </aside>
+        </div>
+    </div>
 
-            {{-- ===== RESULTS ===== --}}
-            <div class="sv-results">
-                <div class="sv-results-head">
-                    <div class="sv-results-count" id="svResultsCount">
-                        <span id="svResultsNumber">{{ number_format($totalResults) }}</span> results found
-                    </div>
-                    <div class="sv-sort-wrap">
-                        <label for="svFilterSort">Sort By:</label>
-                        <select id="svFilterSort">
-                            <option value="latest" @selected(($filters['sort'] ?? 'latest') === 'latest')>Latest</option>
-                            <option value="promoted" @selected(($filters['sort'] ?? '') === 'promoted')>Featured First</option>
-                            <option value="most_viewed" @selected(($filters['sort'] ?? '') === 'most_viewed')>Most Viewed</option>
-                        </select>
-                    </div>
-                </div>
+    {{-- ═════════ FILTERS MODAL ═════════ --}}
+    <div class="sv-modal" id="svFilters" role="dialog" aria-modal="true" aria-label="Filters">
+        <div class="sv-box">
+            <div class="sv-box-head">
+                <button type="button" class="sv-x" data-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+                <h3>Filters</h3>
+            </div>
+            <div class="sv-box-body">
+                <section class="sv-sec">
+                    <h4>Gender</h4>
+                    <div class="sv-checks" id="svGenderBox"></div>
+                </section>
 
-                <div class="sv-ads-list" id="svAdsList">
-                    @forelse($initialAds as $ad)
-                        @include('app.partials.search-ad-card', ['ad' => $ad])
-                    @empty
-                        <div class="sv-empty">
-                            <h3>No ads found</h3>
-                            <p>Try adjusting your filters or search term.</p>
+                <section class="sv-sec">
+                    <div class="sv-age">
+                        <label for="svAgeFrom">Age</label>
+                        <input class="sv-num" type="number" inputmode="numeric" id="svAgeFrom" min="18" max="99" placeholder="From">
+                        <input class="sv-num" type="number" inputmode="numeric" id="svAgeTo" min="18" max="99" placeholder="To" aria-label="Age to">
+                    </div>
+                    <p class="sv-hint">The minimum age is 18 years and the maximum is 99 years</p>
+                </section>
+
+                @if($svNats->isNotEmpty())
+                <section class="sv-sec">
+                    <h4>Nationality</h4>
+                    <div class="sv-checks" id="svNatBox"></div>
+                    <button type="button" class="sv-showmore" id="svNatMore" hidden>Show More</button>
+                </section>
+                @endif
+
+                <section class="sv-sec">
+                    <h4>Category</h4>
+                    <div class="sv-grid2">
+                        <div>
+                            <label class="sv-lbl" for="svCat">Category</label>
+                            <select class="sv-select" id="svCat"><option value="">All categories</option>
+                                @foreach($svCategories as $c)<option value="{{ $c['id'] }}">{{ $c['name'] }}</option>@endforeach
+                            </select>
                         </div>
-                    @endforelse
-                </div>
+                        <div>
+                            <label class="sv-lbl" for="svService">Service</label>
+                            <select class="sv-select" id="svService" disabled><option value="">All services</option></select>
+                        </div>
+                    </div>
+                </section>
 
-                <div class="sv-pagination" id="svPagination" data-current="{{ $currentPage }}" data-last="{{ $lastPage }}"></div>
+                <section class="sv-sec">
+                    <h4>More</h4>
+                    <label class="sv-ck" style="margin-bottom:20px"><input type="checkbox" id="svFeatured"><i></i><span>Featured ads only</span></label>
+                    <span class="sv-lbl">Posted</span>
+                    <div class="sv-seg" id="svPosted">
+                        <button type="button" data-v="anytime">Anytime</button>
+                        <button type="button" data-v="today">Today</button>
+                        <button type="button" data-v="week">This week</button>
+                    </div>
+                </section>
+            </div>
+            <div class="sv-box-foot">
+                <button type="button" class="sv-reset" id="svFReset">Reset</button>
+                <button type="button" class="sv-primary" id="svFApply">Search</button>
+            </div>
+        </div>
+    </div>
+
+    {{-- ═════════ MOBILE SEARCH SHEET ═════════ --}}
+    <div class="sv-modal" id="svSheet" role="dialog" aria-modal="true" aria-label="Search">
+        <div class="sv-box">
+            <div class="sv-box-head">
+                <button type="button" class="sv-x" data-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+                <h3>Search</h3>
+            </div>
+            <div class="sv-box-body sv-sheet-body">
+                <label class="sv-sf">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+                    <input type="text" id="svMQ" placeholder="Looking for?" enterkeyhint="search" autocomplete="off">
+                </label>
+                <div class="sv-sugg-wrap">
+                    <label class="sv-sf">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s6-4.35 6-10a6 6 0 1 0-12 0c0 5.65 6 10 6 10Z"/><circle cx="12" cy="11" r="2"/></svg>
+                        <input type="text" id="svMWhere" placeholder="Where?" enterkeyhint="search" autocomplete="off">
+                    </label>
+                    <div class="sv-sugg" id="svMSugg" style="margin-top:10px"></div>
+                </div>
+                <div class="sv-chips" id="svMChips"></div>
+            </div>
+            <div class="sv-box-foot">
+                <button type="button" class="sv-reset" id="svMReset">Reset</button>
+                <button type="button" class="sv-primary" id="svMApply">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+                    Search
+                </button>
             </div>
         </div>
     </div>
 </div>
 
-@php
-    $svStatesForJs = $states->map(function ($s) {
-        return [
-            'id' => $s['id'],
-            'name' => $s['name'],
-            'districts' => collect($s['districts'] ?? [])->map(function ($d) {
-                return ['id' => $d['id'], 'name' => $d['name']];
-            })->values(),
-        ];
-    })->values();
-
-    $svCategoriesForJs = $serviceCategories->map(function ($c) {
-        return [
-            'id' => $c['id'],
-            'name' => $c['name'],
-            'services' => collect($c['services'] ?? [])->map(function ($s) {
-                return ['id' => $s['id'], 'name' => $s['name']];
-            })->values(),
-        ];
-    })->values();
-@endphp
-
 @push('scripts')
 <script>
 (function () {
-    const svStatesJs = @json($svStatesForJs);
+    'use strict';
 
-    const svCategoriesJs = @json($svCategoriesForJs);
-
-    const initialFilters = @json($filters);
-    const initialPage = {{ (int) $currentPage }};
-    const initialLastPage = {{ (int) $lastPage }};
-
-    // Flat list of every district across all states, used to power the
-    // city text-input autocomplete (name -> id lookups and matching).
-    const allDistrictsJs = [];
-    svStatesJs.forEach((s) => (s.districts || []).forEach((d) => {
-        allDistrictsJs.push({ id: d.id, name: d.name, state: s.name });
-    }));
-
-    function findDistrictName(id) {
-        if (!id) return '';
-        const d = allDistrictsJs.find((x) => String(x.id) === String(id));
-        return d ? d.name : '';
-    }
-
-    // ---- element refs ----
-    const heroForm          = document.getElementById('svSearchForm');
-    const heroQ             = document.getElementById('svQ');
-    const heroDistrict      = document.getElementById('svHeroDistrict');       // hidden input holding district_id
-    const heroCityInput     = document.getElementById('svHeroCityInput');
-    const heroCitySuggest   = document.getElementById('svHeroCitySuggestions');
-    const searchBtn         = document.getElementById('svSearchBtn');
-    const chipsBar          = document.getElementById('svChips');
-    const moreCitiesBtn     = document.getElementById('svMoreCities');
-    const moreCitiesLbl     = document.getElementById('svMoreCitiesLabel');
-    const filterCategory    = document.getElementById('svFilterCategory');
-    const filterService     = document.getElementById('svFilterService');
-    const filterDistrict    = document.getElementById('svFilterDistrict');    // hidden input holding district_id
-    const filterCityInput   = document.getElementById('svFilterCityInput');
-    const filterCitySuggest = document.getElementById('svFilterCitySuggestions');
-    const filterFeatured    = document.getElementById('svFilterFeatured');
-    const ageMin            = document.getElementById('svAgeMin');
-    const ageMax            = document.getElementById('svAgeMax');
-    const filterSort        = document.getElementById('svFilterSort');
-    const filterReset       = document.getElementById('svFilterReset');
-    const resultsNumber     = document.getElementById('svResultsNumber');
-    const adsList           = document.getElementById('svAdsList');
-    const pagination        = document.getElementById('svPagination');
-
-    // Attaches a listener only if the element actually exists — a single
-    // missing/renamed element (e.g. stale cached markup) should never take
-    // down the rest of the page's interactivity.
-    function safeOn(el, event, handler) {
-        if (el) el.addEventListener(event, handler);
-    }
-
-    // These elements are always rendered unconditionally by the template.
-    // If any is missing, the page is most likely serving stale/cached HTML
-    // (e.g. an old compiled view) — bail out loudly instead of throwing.
-    const missing = ['svSearchForm', 'svAdsList', 'svPagination'].filter((id) => !document.getElementById(id));
-    if (missing.length) {
-        console.error('[search] Missing expected elements — the page may be showing a stale cached version:', missing);
-        return;
-    }
-
-    let currentFilters = {
-        q: initialFilters.q || '',
-        district_id: initialFilters.district_id || '',
-        service_category_id: initialFilters.service_category_id || '',
-        service_id: initialFilters.service_id || '',
-        featured: Boolean(initialFilters.featured),
-        age_min: initialFilters.age_min || '',
-        age_max: initialFilters.age_max || '',
-        sort: initialFilters.sort || 'latest',
+    var STATES = @json($svStatesJs);
+    var CATS = @json($svCatsJs);
+    var GENDERS = @json($svGenders);
+    var NATS = @json($svNats);
+    var INIT = {
+        filters: @json($svFilters),
+        ads: @json($svAds),
+        page: {{ (int) $svPage }},
+        last: {{ (int) $svLast }},
+        total: {{ (int) $svTotal }}
     };
-    let currentPage = initialPage;
+    var ENDPOINT = @json(url('/search/results')); // dedicated AJAX route (keeps JSON away from the /search page URL)
+    var AGE_LO = 18, AGE_HI = 99;
+    var POPULAR = ['Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Ahmedabad', 'Chennai', 'Kolkata', 'Surat', 'Pune'];
 
-    // ---- helpers ----
-    function toResultsEndpoint(url) {
-        try {
-            const parsed = new URL(url, window.location.origin);
-            parsed.pathname = '/search/results';
-            return `${parsed.pathname}${parsed.search}`;
-        } catch (e) {
-            return url;
+    var $ = function (id) { return document.getElementById(id); };
+    var el = {
+        head: $('svHead'), mini: $('svMini'), miniT: $('svMiniT'), miniF: $('svMiniF'), fbtn: $('svFBtn'),
+        q: $('svQ'), where: $('svWhere'), bar: $('svBar'),
+        panelSugg: $('svPanelSugg'), panelChips: $('svPanelChips'), overlay: $('svOverlay'),
+        sort: $('svSort'), total: $('svTotal'), pills: $('svPills'), list: $('svList'), pager: $('svPager'), results: $('svResults'),
+        states: $('svStates'), statesHead: $('svStatesHead'), statesTg: $('svStatesTg'),
+        filters: $('svFilters'), gBox: $('svGenderBox'), natBox: $('svNatBox'), natMore: $('svNatMore'),
+        ageFrom: $('svAgeFrom'), ageTo: $('svAgeTo'), cat: $('svCat'), service: $('svService'), featured: $('svFeatured'),
+        posted: $('svPosted'), fReset: $('svFReset'), fApply: $('svFApply'),
+        sheet: $('svSheet'), mq: $('svMQ'), mwhere: $('svMWhere'), msugg: $('svMSugg'), mchips: $('svMChips'),
+        mreset: $('svMReset'), mapply: $('svMApply')
+    };
+
+    var isMobile = function () { return window.matchMedia('(max-width: 860px)').matches; };
+    function arr(v) { return Array.isArray(v) ? v.map(String) : (v ? [String(v)] : []); }
+    function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+    function plain(s) {
+        if (!s) return '';
+        var t = new DOMParser().parseFromString(String(s), 'text/html').body.textContent || '';
+        return t.replace(/\s+/g, ' ').trim();
+    }
+    function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+    function genderLabel(g) { return /^trans/i.test(g) ? 'Transsexual Escorts' : cap(g); }
+
+    var f = INIT.filters || {};
+    var S = {
+        q: f.q || '',
+        district_id: f.district_id ? String(f.district_id) : '',
+        state_id: f.state_id ? String(f.state_id) : '',
+        gender: arr(f.gender),
+        nationality: arr(f.nationality),
+        age_min: f.age_min ? String(f.age_min) : '',
+        age_max: f.age_max ? String(f.age_max) : '',
+        service_category_id: f.service_category_id ? String(f.service_category_id) : '',
+        service_id: f.service_id ? String(f.service_id) : '',
+        featured: !!f.featured,
+        posted: f.posted || 'anytime',
+        sort: f.sort || 'latest'
+    };
+
+    /* ───── locations (states + districts) ───── */
+    var LOCS = [];
+    STATES.forEach(function (s) {
+        LOCS.push({ t: 's', id: s.id, name: s.name, sub: 'State' });
+        s.districts.forEach(function (d) { LOCS.push({ t: 'd', id: d.id, name: d.name, sub: s.name }); });
+    });
+    function locName() {
+        var i, l;
+        if (S.district_id) {
+            for (i = 0; i < LOCS.length; i++) { l = LOCS[i]; if (l.t === 'd' && String(l.id) === S.district_id) return l.name; }
+        } else if (S.state_id) {
+            for (i = 0; i < LOCS.length; i++) { l = LOCS[i]; if (l.t === 's' && String(l.id) === S.state_id) return l.name; }
         }
+        return '';
     }
-
-    // Both the hero and sidebar city inputs represent the same underlying
-    // district_id. Keep their visible text and hidden id in sync with
-    // each other whenever the value changes from any source (chip click,
-    // autocomplete pick, or reset).
-    function syncCitySelects(districtId) {
-        const name = findDistrictName(districtId);
-        if (heroDistrict) heroDistrict.value = districtId || '';
-        if (heroCityInput) heroCityInput.value = name;
-        if (filterDistrict) filterDistrict.value = districtId || '';
-        if (filterCityInput) filterCityInput.value = name;
+    function setLoc(l) { S.district_id = l && l.t === 'd' ? String(l.id) : ''; S.state_id = l && l.t === 's' ? String(l.id) : ''; }
+    function matchLoc(text) {
+        text = (text || '').trim().toLowerCase();
+        if (!text) return null;
+        return LOCS.filter(function (x) { return x.name.toLowerCase() === text; })[0] ||
+               LOCS.filter(function (x) { return x.name.toLowerCase().indexOf(text) > -1; })[0] || null;
     }
-
-    function populateServices(select, categoryId, selectedId) {
-        if (!select) return;
-        select.innerHTML = '<option value="">All Services</option>';
-        const category = svCategoriesJs.find((c) => String(c.id) === String(categoryId));
-        if (!category) { select.disabled = true; return; }
-        select.disabled = false;
-        category.services.forEach((s) => {
-            const opt = document.createElement('option');
-            opt.value = s.id;
-            opt.textContent = s.name;
-            if (selectedId && String(selectedId) === String(s.id)) opt.selected = true;
-            select.appendChild(opt);
-        });
+    function chipLoc(label) {
+        var low = label.toLowerCase();
+        return LOCS.filter(function (x) { return x.t === 'd' && x.name.toLowerCase() === low; })[0] ||
+               LOCS.filter(function (x) { return x.t === 'd' && x.name.toLowerCase().indexOf(low) > -1; })[0] ||
+               LOCS.filter(function (x) { return x.t === 's' && x.name.toLowerCase().indexOf(low) > -1; })[0] || null;
     }
+    var CHIPS = [];
+    POPULAR.forEach(function (label) {
+        var l = chipLoc(label);
+        if (l && !CHIPS.some(function (c) { return c.loc.t === l.t && c.loc.id === l.id; })) CHIPS.push({ label: label, loc: l });
+    });
+    var chipsHtml = CHIPS.map(function (c, i) { return '<button type="button" class="sv-cchip" data-i="' + i + '">' + esc(c.label) + '</button>'; }).join('');
+    el.panelChips.innerHTML = chipsHtml;
+    el.mchips.innerHTML = chipsHtml;
 
-    syncCitySelects(currentFilters.district_id);
-    populateServices(filterService, currentFilters.service_category_id, currentFilters.service_id);
-    if (filterSort) filterSort.value = currentFilters.sort || 'latest';
-
-    function escapeHtml(str) {
-        const div = document.createElement('div');
-        div.textContent = str ?? '';
-        return div.innerHTML;
-    }
-
-    function renderAdCard(ad) {
-        // Gather up to two images for this ad: prefer the full image_urls
-        // list (used for the mobile two-up view), falling back to a single
-        // cover image if that's all the API gives us.
-        const images = (ad.image_urls && ad.image_urls.length)
-            ? ad.image_urls
-            : (ad.cover_image_url ? [{ url: ad.cover_image_url, thumbnail_url: ad.cover_image_url }] : []);
-
-        const img1 = images[0] ? (images[0].thumbnail_url || images[0].url) : null;
-        const img2 = images[1] ? (images[1].thumbnail_url || images[1].url) : null;
-
-        const publishedRecently = ad.published_at ? ((new Date() - new Date(ad.published_at)) / (1000 * 60 * 60 * 24) <= 3) : false;
-        let tag = '';
-        if (ad.is_promoted) tag = '<span class="sv-tag">Featured</span>';
-        else if (publishedRecently) tag = '<span class="sv-tag">New</span>';
-
-        // Desktop: single large thumbnail (unchanged).
-        const singleThumb = img1
-            ? `<img src="${escapeHtml(img1)}" alt="${escapeHtml(ad.title)}" loading="lazy" width="400" height="300">`
-            : `<div class="sv-noimg">No image</div>`;
-
-        // Mobile: two images side by side, 10px gap, each cropped to fill
-        // its box cleanly (object-fit: cover) instead of one big photo.
-        function thumbCell(src) {
-            return src
-                ? `<div class="sv-thumb-cell"><img src="${escapeHtml(src)}" alt="${escapeHtml(ad.title)}" loading="lazy" width="200" height="180"></div>`
-                : `<div class="sv-thumb-cell"><div class="sv-noimg">No image</div></div>`;
+    /* ───── autocomplete ───── */
+    var PIN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s6-4.35 6-10a6 6 0 1 0-12 0c0 5.65 6 10 6 10Z"/><circle cx="12" cy="11" r="2"/></svg>';
+    function picker(input, box, onPick, onType) {
+        var list = [], act = -1, term = '';
+        function paint() {
+            if (!list.length) { box.innerHTML = '<div class="sv-sugg-none">No matching location found</div>'; return; }
+            box.innerHTML = list.map(function (l, i) {
+                var n = esc(l.name), at = l.name.toLowerCase().indexOf(term.toLowerCase());
+                if (term && at > -1) n = esc(l.name.slice(0, at)) + '<mark>' + esc(l.name.slice(at, at + term.length)) + '</mark>' + esc(l.name.slice(at + term.length));
+                return '<div class="sv-sugg-item' + (i === act ? ' act' : '') + '" data-i="' + i + '"><span class="sv-sugg-ic">' + PIN + '</span><span><span class="sv-sugg-name">' + n + '</span><span class="sv-sugg-sub">' + esc(l.sub) + '</span></span></div>';
+            }).join('');
         }
-        const doubleThumb = `${thumbCell(img1)}${thumbCell(img2)}`;
-
-        const badgeClasses = ['sv-purple', 'sv-orange', 'sv-blue'];
-        const badges = [];
-        if (ad.is_promoted) badges.push('<span class="sv-badge sv-purple">Featured</span>');
-        if (ad.age || ad.gender) {
-            const g = ad.gender ? ad.gender.charAt(0).toUpperCase() + ad.gender.slice(1) : '';
-            badges.push(`<span class="sv-badge sv-blue">${escapeHtml(((ad.age ? ad.age + 'y ' : '') + g).trim())}</span>`);
+        function update() {
+            term = input.value.trim();
+            if (!term) { list = []; box.innerHTML = ''; box.classList.remove('open'); if (onType) onType(false); return; }
+            list = LOCS.filter(function (l) { return l.name.toLowerCase().indexOf(term.toLowerCase()) > -1; }).slice(0, 8);
+            act = -1; paint(); box.classList.add('open'); if (onType) onType(true);
         }
-        (ad.services || []).slice(0, 3).forEach((s, i) => badges.push(`<span class="sv-badge ${badgeClasses[i % badgeClasses.length]}">${escapeHtml(s)}</span>`));
-
-        const waNumber = (ad.whatsapp_number || '').replace(/\D/g, '');
-        const fav = waNumber
-            ? `<a href="https://wa.me/${waNumber}" target="_blank" rel="noopener" class="sv-fav-btn" aria-label="Contact on WhatsApp" title="Contact on WhatsApp" onclick="event.stopPropagation();">💬</a>`
-            : `<span class="sv-fav-btn" role="button" aria-label="Save">♡</span>`;
-
-        const meta = ad.location_label ? `<div class="sv-meta">📍 ${escapeHtml(ad.location_label)}</div>` : '';
-
-        return `
-            <article class="sv-ad-card" data-ad-id="${ad.id}">
-                <a href="${ad.url}" class="sv-thumb-wrap sv-thumb-single">${tag}${singleThumb}</a>
-                <a href="${ad.url}" class="sv-thumb-wrap sv-thumb-double">${tag}${doubleThumb}</a>
-                <div class="sv-ad-body">
-                    <div class="sv-ad-title-row">
-                        <a href="${ad.url}" class="sv-ad-title">${escapeHtml(ad.title || 'Untitled')}</a>
-                        ${fav}
-                    </div>
-                    ${meta}
-                    <div class="sv-desc" style="display:none">${escapeHtml(ad.description || 'No description available.')}</div>
-                    <div class="sv-badges">${badges.join('')}</div>
-                    <div class="sv-card-foot">
-                        <span class="sv-views">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" /><circle cx="12" cy="12" r="3" /></svg>
-                            ${(ad.views_count || 0).toLocaleString()} views
-                        </span>
-                        <a href="${ad.url}" class="sv-view-btn">View Details</a>
-                    </div>
-                </div>
-            </article>
-        `;
-    }
-
-    function buildPageList(current, last) {
-        const delta = 1;
-        const range = [];
-        for (let i = 1; i <= last; i++) {
-            if (i === 1 || i === last || (i >= current - delta && i <= current + delta)) range.push(i);
-        }
-        const withDots = [];
-        let prev = null;
-        range.forEach((i) => {
-            if (prev !== null) {
-                if (i - prev === 2) withDots.push(prev + 1);
-                else if (i - prev > 2) withDots.push('...');
-            }
-            withDots.push(i);
-            prev = i;
+        function reset() { list = []; box.innerHTML = ''; box.classList.remove('open'); if (onType) onType(false); }
+        input.addEventListener('input', update);
+        input.addEventListener('keydown', function (e) {
+            if (!box.classList.contains('open')) return;
+            if (e.key === 'ArrowDown') { e.preventDefault(); act = Math.min(act + 1, list.length - 1); paint(); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); act = Math.max(act - 1, 0); paint(); }
+            else if (e.key === 'Enter' && list[act]) { e.preventDefault(); onPick(list[act]); reset(); }
         });
-        return withDots;
-    }
-
-    function renderPagination(current, last) {
-        if (last <= 1) { pagination.innerHTML = ''; return; }
-        const pages = buildPageList(current, last);
-        let html = `<button class="sv-page-btn" data-page="${current - 1}" ${current <= 1 ? 'disabled' : ''} aria-label="Previous page">‹</button>`;
-        pages.forEach((p) => {
-            if (p === '...') {
-                html += `<span class="sv-page-btn sv-page-dots">…</span>`;
-            } else {
-                html += `<button class="sv-page-btn ${p === current ? 'sv-page-active' : ''}" data-page="${p}">${p}</button>`;
-            }
+        box.addEventListener('mousedown', function (e) {
+            var it = e.target.closest('.sv-sugg-item'); if (!it) return;
+            e.preventDefault(); onPick(list[+it.dataset.i]); reset();
         });
-        html += `<button class="sv-page-btn" data-page="${current + 1}" ${current >= last ? 'disabled' : ''} aria-label="Next page">›</button>`;
-        pagination.innerHTML = html;
+        return { reset: reset };
     }
 
-    renderPagination(initialPage, initialLastPage);
-
-    // ---- core search ----
-    let searchController = null;
-
-    function buildQuery(page) {
-        const params = new URLSearchParams();
-        if (currentFilters.q) params.set('q', currentFilters.q);
-        if (currentFilters.district_id) params.set('district_id', currentFilters.district_id);
-        if (currentFilters.service_category_id) params.set('service_category_id', currentFilters.service_category_id);
-        if (currentFilters.service_id) params.set('service_id', currentFilters.service_id);
-        if (currentFilters.featured) params.set('featured', '1');
-        if (currentFilters.age_min) params.set('age_min', currentFilters.age_min);
-        if (currentFilters.age_max) params.set('age_max', currentFilters.age_max);
-        if (currentFilters.sort && currentFilters.sort !== 'latest') params.set('sort', currentFilters.sort);
-        if (page && page > 1) params.set('page', page);
-        return params.toString();
+    /* ───── header: collapsed → expanded search (desktop) ───── */
+    function openPanel() {
+        if (isMobile()) return;
+        el.head.classList.add('open'); el.overlay.classList.add('open');
+        setTimeout(function () { el.q.focus(); }, 30);
     }
+    function closePanel() { el.head.classList.remove('open'); el.overlay.classList.remove('open'); }
+    function panelTyping(on) { el.panelChips.style.display = on ? 'none' : ''; }
 
-    function performSearch(page = 1) {
-        if (searchController) searchController.abort();
-        searchController = new AbortController();
-        currentPage = page;
+    var panelPick = picker(el.where, el.panelSugg, function (l) { setLoc(l); closePanel(); syncUI(); run(1); }, panelTyping);
+    el.q.addEventListener('focus', function () { panelPick.reset(); });
+    el.where.addEventListener('focus', function () { el.where.select(); });
+    el.overlay.addEventListener('click', closePanel);
+    el.panelChips.addEventListener('click', function (e) {
+        var b = e.target.closest('.sv-cchip'); if (!b) return;
+        setLoc(CHIPS[+b.dataset.i].loc); closePanel(); syncUI(); run(1);
+    });
+    el.mini.addEventListener('click', function () { if (isMobile()) openSheet(); else openPanel(); });
 
-        const query = buildQuery(page);
-        const displayUrl = query ? `/search?${query}` : '/search';
-        const target = query ? `/search/results?${query}` : '/search/results';
-
-        if (searchBtn) searchBtn.disabled = true;
-        adsList.classList.add('sv-loading-overlay');
-
-        fetch(target, {
-            headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-            signal: searchController.signal,
-        })
-            .then((r) => {
-                if (!r.ok) throw new Error('Search request failed');
-                return r.json();
-            })
-            .then((payload) => {
-                const items = payload.mode === 'discover'
-                    ? (payload.discover_ads || [])
-                    : ((payload.results && payload.results.data) || []);
-
-                adsList.innerHTML = items.map(renderAdCard).join('') ||
-                    '<div class="sv-empty"><h3>No ads found</h3><p>Try adjusting your filters or search term.</p></div>';
-
-                const total = payload.mode === 'results' ? ((payload.results && payload.results.total) || items.length) : items.length;
-                resultsNumber.textContent = total.toLocaleString();
-
-                const curr = payload.mode === 'results' ? ((payload.results && payload.results.current_page) || 1) : 1;
-                const last = payload.mode === 'results' ? ((payload.results && payload.results.last_page) || 1) : 1;
-                renderPagination(curr, last);
-
-                window.history.replaceState({}, '', displayUrl);
-                document.querySelector('.sv-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            })
-            .catch((err) => {
-                if (err.name !== 'AbortError') console.error(err);
-            })
-            .finally(() => {
-                if (searchBtn) searchBtn.disabled = false;
-                adsList.classList.remove('sv-loading-overlay');
-            });
-    }
-
-    // ---- city autocomplete ----
-    const svPinIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6-4.35 6-10a6 6 0 1 0-12 0c0 5.65 6 10 6 10Z"/><circle cx="12" cy="11" r="2"/></svg>';
-    const svSearchIcon = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>';
-    const svChevronIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
-
-    // Wraps the portion of `name` that matches `term` in <mark> so the typed
-    // characters stand out visually in the dropdown.
-    function highlightMatch(name, term) {
-        const safeName = escapeHtml(name);
-        if (!term) return safeName;
-        const idx = name.toLowerCase().indexOf(term.toLowerCase());
-        if (idx === -1) return safeName;
-        const before = escapeHtml(name.slice(0, idx));
-        const match = escapeHtml(name.slice(idx, idx + term.length));
-        const after = escapeHtml(name.slice(idx + term.length));
-        return `${before}<mark>${match}</mark>${after}`;
-    }
-
-    function renderCitySuggestions(el, matches, activeIndex, term = '') {
-        if (!matches.length) {
-            el.innerHTML = `
-                <div class="sv-city-suggestions-empty">
-                    ${svSearchIcon}
-                    <span>No matching city found</span>
-                </div>
-            `;
-            return;
-        }
-        el.innerHTML = matches.map((d, i) => `
-            <div class="sv-city-suggestion-item ${i === activeIndex ? 'sv-active' : ''}" data-id="${d.id}">
-                <span class="sv-city-suggestion-icon">${svPinIcon}</span>
-                <span class="sv-city-suggestion-text">
-                    <span class="sv-city-suggestion-name">${highlightMatch(d.name, term)}</span>
-                    <span class="sv-city-suggestion-state">${escapeHtml(d.state)}</span>
-                </span>
-                <span class="sv-city-suggestion-chevron">${svChevronIcon}</span>
-            </div>
-        `).join('');
-    }
-
-    function setupCityAutocomplete(inputEl, hiddenEl, suggestEl, otherInputEl, otherHiddenEl) {
-        if (!inputEl || !hiddenEl || !suggestEl) return;
-        let matches = [];
-        let activeIndex = -1;
-        let activeTerm = '';
-
-        function open(list, term = '') {
-            matches = list;
-            activeIndex = -1;
-            activeTerm = term;
-            renderCitySuggestions(suggestEl, list, -1, term);
-            suggestEl.classList.add('sv-open');
-        }
-        function close() {
-            suggestEl.classList.remove('sv-open');
-            matches = [];
-            activeIndex = -1;
-            activeTerm = '';
-        }
-
-        // Only clicking/selecting a suggestion actually applies the city
-        // filter and reloads ads — typing alone never triggers a search.
-        function pick(d) {
-            inputEl.value = d.name;
-            hiddenEl.value = d.id;
-            if (otherInputEl) otherInputEl.value = d.name;
-            if (otherHiddenEl) otherHiddenEl.value = d.id;
-            close();
-            currentFilters.district_id = d.id;
-            chipsBar.querySelectorAll('.sv-chip').forEach((c) => c.classList.toggle('active', c.dataset.districtId === String(d.id)));
-            performSearch(1);
-        }
-
-        inputEl.addEventListener('input', () => {
-            const term = inputEl.value.trim();
-            hiddenEl.value = ''; // typing without picking a suggestion clears the active filter
-            if (!term) { close(); return; }
-            open(allDistrictsJs.filter((d) => d.name.toLowerCase().includes(term.toLowerCase())).slice(0, 8), term);
-        });
-
-        inputEl.addEventListener('focus', () => {
-            const term = inputEl.value.trim();
-            if (term) open(allDistrictsJs.filter((d) => d.name.toLowerCase().includes(term.toLowerCase())).slice(0, 8), term);
-        });
-
-        inputEl.addEventListener('keydown', (e) => {
-            if (!suggestEl.classList.contains('sv-open')) return;
-            if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                activeIndex = Math.min(activeIndex + 1, matches.length - 1);
-                renderCitySuggestions(suggestEl, matches, activeIndex, activeTerm);
-                suggestEl.children[activeIndex]?.scrollIntoView({ block: 'nearest' });
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                activeIndex = Math.max(activeIndex - 1, 0);
-                renderCitySuggestions(suggestEl, matches, activeIndex, activeTerm);
-                suggestEl.children[activeIndex]?.scrollIntoView({ block: 'nearest' });
-            } else if (e.key === 'Enter') {
-                e.preventDefault();
-                if (matches[activeIndex]) pick(matches[activeIndex]);
-            } else if (e.key === 'Escape') {
-                close();
-            }
-        });
-
-        // mousedown (not click) so it fires before the input's blur handler
-        suggestEl.addEventListener('mousedown', (e) => {
-            const item = e.target.closest('.sv-city-suggestion-item');
-            if (!item) return;
-            const d = matches.find((m) => String(m.id) === item.dataset.id);
-            if (d) pick(d);
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!inputEl.contains(e.target) && !suggestEl.contains(e.target)) close();
-        });
-    }
-
-    setupCityAutocomplete(heroCityInput, heroDistrict, heroCitySuggest, filterCityInput, filterDistrict);
-    setupCityAutocomplete(filterCityInput, filterDistrict, filterCitySuggest, heroCityInput, heroDistrict);
-
-    // ---- event wiring ----
-    safeOn(heroForm, 'submit', (e) => {
+    el.bar.addEventListener('submit', function (e) {
         e.preventDefault();
-        currentFilters.q = heroQ ? heroQ.value.trim() : '';
-        currentFilters.district_id = heroDistrict ? heroDistrict.value : '';
-        syncCitySelects(currentFilters.district_id);
-        performSearch(1);
+        S.q = el.q.value.trim();
+        var t = el.where.value.trim();
+        if (!t) setLoc(null);
+        else if (t !== locName()) setLoc(matchLoc(t));
+        closePanel(); panelPick.reset(); syncUI(); run(1);
     });
 
-    safeOn(chipsBar, 'click', (e) => {
-        const chip = e.target.closest('.sv-chip');
-        if (!chip) return;
-        const districtId = chip.dataset.districtId;
-        chipsBar.querySelectorAll('.sv-chip').forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        currentFilters.district_id = districtId;
-        syncCitySelects(districtId);
-        performSearch(1);
-    });
+    /* ───── mobile search sheet ───── */
+    var pend = null;
+    function sheetTyping(on) { el.mchips.style.display = on ? 'none' : ''; }
+    var sheetPick = picker(el.mwhere, el.msugg, function (l) { pend = l; el.mwhere.value = l.name; }, sheetTyping);
 
-    safeOn(moreCitiesBtn, 'click', () => {
-        const expanded = chipsBar.classList.toggle('sv-expanded');
-        if (moreCitiesLbl) moreCitiesLbl.textContent = expanded ? 'Show Less' : 'More Cities';
-    });
-
-    safeOn(filterCategory, 'change', () => {
-        currentFilters.service_category_id = filterCategory.value;
-        currentFilters.service_id = '';
-        populateServices(filterService, filterCategory.value, '');
-        performSearch(1);
-    });
-
-    safeOn(filterService, 'change', () => {
-        currentFilters.service_id = filterService.value;
-        performSearch(1);
-    });
-
-    safeOn(filterFeatured, 'change', () => {
-        currentFilters.featured = filterFeatured.checked;
-        performSearch(1);
-    });
-
-    let ageDebounce;
-    function onAgeChange() {
-        clearTimeout(ageDebounce);
-        ageDebounce = setTimeout(() => {
-            currentFilters.age_min = ageMin.value;
-            currentFilters.age_max = ageMax.value;
-            performSearch(1);
-        }, 500);
+    function openSheet() {
+        el.mq.value = S.q; el.mwhere.value = locName(); pend = null;
+        sheetPick.reset(); openModal(el.sheet);
     }
-    safeOn(ageMin, 'input', onAgeChange);
-    safeOn(ageMax, 'input', onAgeChange);
-
-    safeOn(filterSort, 'change', () => {
-        currentFilters.sort = filterSort.value;
-        performSearch(1);
+    el.mchips.addEventListener('click', function (e) {
+        var b = e.target.closest('.sv-cchip'); if (!b) return;
+        pend = CHIPS[+b.dataset.i].loc; el.mwhere.value = pend.name;
     });
-
-    safeOn(filterReset, 'click', () => {
-        currentFilters = { q: '', district_id: '', service_category_id: '', service_id: '', featured: false, age_min: '', age_max: '', sort: 'latest' };
-        if (heroQ) heroQ.value = '';
-        syncCitySelects('');
-        if (filterCategory) filterCategory.value = '';
-        if (filterSort) filterSort.value = 'latest';
-        if (filterFeatured) filterFeatured.checked = false;
-        if (ageMin) ageMin.value = '';
-        if (ageMax) ageMax.value = '';
-        populateServices(filterService, '', '');
-        chipsBar.querySelectorAll('.sv-chip').forEach((c) => c.classList.remove('active'));
-        performSearch(1);
-    });
-
-    pagination.addEventListener('click', (e) => {
-        const btn = e.target.closest('.sv-page-btn:not(.sv-page-dots)');
-        if (!btn || btn.disabled) return;
-        const page = parseInt(btn.dataset.page, 10);
-        if (!page || page < 1) return;
-        performSearch(page);
-    });
-
-    // mark active chip on load, if the current city matches one of the quick chips
-    if (currentFilters.district_id) {
-        const match = chipsBar.querySelector(`[data-district-id="${currentFilters.district_id}"]`);
-        if (match) match.classList.add('active');
+    el.mreset.addEventListener('click', function () { el.mq.value = ''; el.mwhere.value = ''; pend = null; sheetPick.reset(); });
+    function sheetApply() {
+        S.q = el.mq.value.trim();
+        var t = el.mwhere.value.trim();
+        if (!t) setLoc(null);
+        else if (pend && pend.name === t) setLoc(pend);
+        else if (t !== locName()) setLoc(matchLoc(t));
+        closeModals(); syncUI(); run(1);
     }
+    el.mapply.addEventListener('click', sheetApply);
+    [el.mq, el.mwhere].forEach(function (i) {
+        i.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !el.msugg.classList.contains('open')) { e.preventDefault(); sheetApply(); } });
+    });
+
+    /* ───── filters modal ───── */
+    el.gBox.innerHTML = GENDERS.map(function (g) {
+        return '<label class="sv-ck"><input type="checkbox" name="g" value="' + esc(g) + '"><i></i><span>' + esc(genderLabel(g)) + '</span></label>';
+    }).join('');
+    if (el.natBox) {
+        el.natBox.innerHTML = NATS.map(function (n, i) {
+            return '<label class="sv-ck' + (i >= 6 ? ' more' : '') + '"><input type="checkbox" name="n" value="' + esc(n) + '"><i></i><span>' + esc(n) + '</span></label>';
+        }).join('');
+        if (NATS.length > 6) {
+            el.natMore.hidden = false;
+            el.natMore.addEventListener('click', function () {
+                var on = el.natBox.classList.toggle('show-all');
+                el.natMore.textContent = on ? 'Show Less' : 'Show More';
+            });
+        }
+    }
+
+    function fillServices(catId, selected) {
+        el.service.innerHTML = '<option value="">All services</option>';
+        var cat = CATS.filter(function (c) { return String(c.id) === String(catId); })[0];
+        if (!cat) { el.service.disabled = true; return; }
+        el.service.disabled = false;
+        cat.services.forEach(function (s) {
+            var o = document.createElement('option');
+            o.value = s.id; o.textContent = s.name;
+            if (String(s.id) === String(selected)) o.selected = true;
+            el.service.appendChild(o);
+        });
+    }
+    function setPosted(v) { [].forEach.call(el.posted.children, function (b) { b.classList.toggle('active', b.dataset.v === v); }); }
+    function getPosted() { var a = el.posted.querySelector('.active'); return a ? a.dataset.v : 'anytime'; }
+
+    function loadFilters() {
+        [].forEach.call(el.gBox.querySelectorAll('input'), function (i) { i.checked = S.gender.indexOf(i.value) > -1; });
+        if (el.natBox) [].forEach.call(el.natBox.querySelectorAll('input'), function (i) { i.checked = S.nationality.indexOf(i.value) > -1; });
+        el.ageFrom.value = S.age_min; el.ageTo.value = S.age_max;
+        el.cat.value = S.service_category_id; fillServices(S.service_category_id, S.service_id);
+        el.featured.checked = S.featured; setPosted(S.posted);
+        if (el.natBox && S.nationality.some(function (v) { return NATS.indexOf(v) >= 6; })) { el.natBox.classList.add('show-all'); el.natMore.textContent = 'Show Less'; }
+    }
+    function clearFilterFields() {
+        [].forEach.call(el.filters.querySelectorAll('input[type=checkbox]'), function (i) { i.checked = false; });
+        el.ageFrom.value = ''; el.ageTo.value = ''; el.cat.value = ''; fillServices('', ''); setPosted('anytime');
+    }
+    function clampAge(v) { v = parseInt(v, 10); if (isNaN(v)) return ''; return String(Math.min(AGE_HI, Math.max(AGE_LO, v))); }
+    function applyFilters() {
+        S.gender = [].map.call(el.gBox.querySelectorAll('input:checked'), function (i) { return i.value; });
+        S.nationality = el.natBox ? [].map.call(el.natBox.querySelectorAll('input:checked'), function (i) { return i.value; }) : [];
+        var a = clampAge(el.ageFrom.value), b = clampAge(el.ageTo.value);
+        if (a && b && +a > +b) { var t = a; a = b; b = t; }
+        S.age_min = a; S.age_max = b;
+        S.service_category_id = el.cat.value; S.service_id = el.service.value;
+        S.featured = el.featured.checked; S.posted = getPosted();
+        closeModals(); syncUI(); run(1);
+    }
+    function openFilters() { closePanel(); loadFilters(); openModal(el.filters); }
+    el.fbtn.addEventListener('click', openFilters);
+    el.miniF.addEventListener('click', openFilters);
+    el.cat.addEventListener('change', function () { fillServices(el.cat.value, ''); });
+    el.posted.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setPosted(b.dataset.v); });
+    el.fReset.addEventListener('click', clearFilterFields);
+    el.fApply.addEventListener('click', applyFilters);
+
+    /* ───── modal plumbing ───── */
+    function openModal(m) { m.classList.add('open'); document.body.classList.add('sv-lock'); }
+    function closeModals() {
+        el.filters.classList.remove('open'); el.sheet.classList.remove('open'); document.body.classList.remove('sv-lock');
+    }
+    [el.filters, el.sheet].forEach(function (m) {
+        m.addEventListener('mousedown', function (e) { if (e.target === m && !isMobile()) closeModals(); });
+        m.querySelector('[data-close]').addEventListener('click', closeModals);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModals(); closePanel(); } });
+    window.addEventListener('resize', function () { if (isMobile()) closePanel(); });
+
+    /* ───── sidebar states ───── */
+    el.states.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-state]');
+        if (!b) return;
+        var id = b.dataset.state;
+        if (S.state_id === id && !S.district_id) { S.state_id = ''; } else { S.state_id = id; S.district_id = ''; }
+        syncUI(); run(1);
+    });
+    el.statesHead.addEventListener('click', function () {
+        if (!isMobile()) return;
+        var on = el.states.classList.toggle('open');
+        el.statesTg.textContent = on ? 'close' : 'open';
+    });
+    el.sort.addEventListener('change', function () { S.sort = el.sort.value; run(1); });
+
+    /* ───── pills + counters ───── */
+    function pillsData() {
+        var p = [];
+        if (S.q) p.push({ k: 'q', label: '“' + S.q + '”' });
+        var ln = locName(); if (ln) p.push({ k: 'loc', label: ln });
+        S.gender.forEach(function (g) { p.push({ k: 'gender', v: g, label: genderLabel(g) }); });
+        S.nationality.forEach(function (n) { p.push({ k: 'nationality', v: n, label: n }); });
+        if (S.age_min || S.age_max) p.push({ k: 'age', label: 'Age ' + (S.age_min || AGE_LO) + '–' + (S.age_max || AGE_HI) });
+        if (S.service_category_id) { var c = CATS.filter(function (x) { return String(x.id) === S.service_category_id; })[0]; if (c) p.push({ k: 'cat', label: c.name }); }
+        if (S.service_id) { var sn = ''; CATS.forEach(function (c) { c.services.forEach(function (s) { if (String(s.id) === S.service_id) sn = s.name; }); }); if (sn) p.push({ k: 'service', label: sn }); }
+        if (S.featured) p.push({ k: 'featured', label: 'Featured' });
+        if (S.posted !== 'anytime') p.push({ k: 'posted', label: S.posted === 'today' ? 'Today' : 'This week' });
+        return p;
+    }
+    function filterCount() {
+        return S.gender.length + S.nationality.length + (S.age_min || S.age_max ? 1 : 0) + (S.service_category_id ? 1 : 0) + (S.service_id ? 1 : 0) + (S.featured ? 1 : 0) + (S.posted !== 'anytime' ? 1 : 0);
+    }
+    function syncUI() {
+        el.q.value = S.q;
+        el.where.value = locName();
+        el.sort.value = S.sort;
+        var bits = [];
+        if (S.q) bits.push(S.q);
+        if (locName()) bits.push(locName());
+        el.miniT.textContent = bits.length ? bits.join(' · ') : 'Search Here';
+        [].forEach.call(el.states.querySelectorAll('[data-state]'), function (b) {
+            b.classList.toggle('active', !S.district_id && b.dataset.state === S.state_id);
+        });
+        var p = pillsData();
+        el.pills.innerHTML = p.map(function (x) {
+            return '<span class="sv-pill">' + esc(x.label) + '<button type="button" data-k="' + x.k + '" data-v="' + esc(x.v || '') + '" aria-label="Remove">✕</button></span>';
+        }).join('') + (p.length > 1 ? '<button type="button" class="sv-pill-clear" data-k="all">Clear all</button>' : '');
+        var n = filterCount();
+        [].forEach.call(document.querySelectorAll('.sv-fcount'), function (b) { b.textContent = n; b.classList.toggle('on', n > 0); });
+    }
+    function clearAll() {
+        S.q = ''; S.district_id = ''; S.state_id = ''; S.gender = []; S.nationality = []; S.age_min = ''; S.age_max = '';
+        S.service_category_id = ''; S.service_id = ''; S.featured = false; S.posted = 'anytime';
+    }
+    el.pills.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        var k = b.dataset.k, v = b.dataset.v;
+        if (k === 'all') clearAll();
+        else if (k === 'q') S.q = '';
+        else if (k === 'loc') setLoc(null);
+        else if (k === 'gender') S.gender = S.gender.filter(function (x) { return x !== v; });
+        else if (k === 'nationality') S.nationality = S.nationality.filter(function (x) { return x !== v; });
+        else if (k === 'age') { S.age_min = ''; S.age_max = ''; }
+        else if (k === 'cat') { S.service_category_id = ''; S.service_id = ''; }
+        else if (k === 'service') S.service_id = '';
+        else if (k === 'featured') S.featured = false;
+        else if (k === 'posted') S.posted = 'anytime';
+        syncUI(); run(1);
+    });
+
+    /* ───── card renderer ───── */
+    var EYE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var WA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-4.9A8.5 8.5 0 1 1 8 19.4L3 21Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.4-1.9-.9-.8.8a4 4 0 0 1-1.9-1.9l.8-.8-.9-1.9L9 9.5Z"/></svg>';
+
+    function card(ad) {
+        var promo = !!ad.is_promoted;
+        var first = ad.image_urls && ad.image_urls[0];
+        var src = ad.cover_image_url || (first && (first.thumbnail_url || first.url)) || '';
+        var badge = promo ? '<span class="sv-ad-badge">Featured</span>' : '';
+
+        var tags = [];
+        if (ad.age) tags.push(ad.age + ' y');
+        (ad.services || []).slice(0, 6).forEach(function (s) { tags.push(s); });
+        var tagsHtml = tags.map(function (t) { return '<span class="sv-ad-tag">' + esc(t) + '</span>'; }).join('');
+
+        var loc = [ad.gender ? cap(ad.gender) : '', ad.location_label || ''].filter(Boolean).join(' | ');
+        var wa = String(ad.whatsapp_number || '').replace(/\D/g, '');
+        var acts = '<a class="sv-circ" href="' + esc(ad.url) + '" aria-label="View ad">' + EYE + '</a>' +
+                   (wa ? '<a class="sv-circ wa" href="https://wa.me/' + wa + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + WA + '</a>' : '');
+
+        return '<article class="sv-ad' + (promo ? ' promo' : '') + '">' +
+            '<div class="sv-ad-img">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(plain(ad.title)) + '" loading="lazy" data-alt="' + esc(first ? first.url : '') + '">' : '<div class="sv-ad-none">No image</div>') + badge + '</div>' +
+            '<div class="sv-ad-body">' +
+                '<h3 class="sv-ad-title"><a href="' + esc(ad.url) + '">' + esc(plain(ad.title) || 'Untitled') + '</a></h3>' +
+                '<div class="sv-ad-line"></div>' +
+                (plain(ad.description) ? '<p class="sv-ad-desc">' + esc(plain(ad.description)) + '</p>' : '') +
+                '<div class="sv-ad-tags">' + tagsHtml + '</div>' +
+                '<div class="sv-ad-foot"><span class="sv-ad-loc">' + esc(loc) + '</span><span class="sv-ad-acts">' + acts + '</span></div>' +
+            '</div></article>';
+    }
+    function emptyHtml() {
+        return '<div class="sv-empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg><h3>No ads found</h3><p>Try changing your filters or search term.</p><button type="button" data-action="reset">Clear all filters</button></div>';
+    }
+
+    /* ───── pagination ───── */
+    function pageList(cur, last) {
+        var out = [], prev = null;
+        for (var i = 1; i <= last; i++) {
+            if (i === 1 || i === last || Math.abs(i - cur) <= 1) {
+                if (prev !== null) { if (i - prev === 2) out.push(prev + 1); else if (i - prev > 2) out.push('…'); }
+                out.push(i); prev = i;
+            }
+        }
+        return out;
+    }
+    function renderPager(cur, last) {
+        if (last <= 1) { el.pager.innerHTML = ''; return; }
+        var h = '<button class="sv-pg wide" data-page="' + (cur - 1) + '"' + (cur <= 1 ? ' disabled' : '') + '>← <span>Prev</span></button>';
+        pageList(cur, last).forEach(function (p) {
+            h += p === '…' ? '<span class="sv-pg dots">…</span>' : '<button class="sv-pg' + (p === cur ? ' cur' : '') + '" data-page="' + p + '">' + p + '</button>';
+        });
+        h += '<button class="sv-pg wide" data-page="' + (cur + 1) + '"' + (cur >= last ? ' disabled' : '') + '><span>Next</span> →</button>';
+        el.pager.innerHTML = h;
+    }
+    function render(items, total, cur, last) {
+        el.list.innerHTML = items.length ? items.map(card).join('') : emptyHtml();
+        el.total.textContent = Number(total).toLocaleString();
+        renderPager(cur, last);
+    }
+    el.pager.addEventListener('click', function (e) {
+        var b = e.target.closest('.sv-pg'); if (!b || b.disabled || b.classList.contains('dots')) return;
+        var p = parseInt(b.dataset.page, 10); if (p > 0) run(p);
+    });
+    // broken thumbnail -> try the full image -> then a clean placeholder
+    el.list.addEventListener('error', function (e) {
+        var img = e.target;
+        if (!img || img.tagName !== 'IMG') return;
+        var alt = img.getAttribute('data-alt');
+        if (alt && img.getAttribute('src') !== alt) { img.setAttribute('data-alt', ''); img.src = alt; return; }
+        var ph = document.createElement('div');
+        ph.className = 'sv-ad-none'; ph.textContent = 'No image';
+        img.replaceWith(ph);
+    }, true);
+    el.list.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-action]'); if (!b) return;
+        if (b.dataset.action === 'reset') { clearAll(); syncUI(); }
+        run(1);
+    });
+
+    /* ───── search request ───── */
+    function buildQuery(page) {
+        var p = new URLSearchParams();
+        if (S.q) p.set('q', S.q);
+        if (S.district_id) p.set('district_id', S.district_id);
+        else if (S.state_id) p.set('state_id', S.state_id);
+        S.gender.forEach(function (g) { p.append('gender[]', g); });
+        S.nationality.forEach(function (n) { p.append('nationality[]', n); });
+        if (S.age_min && +S.age_min > AGE_LO) p.set('age_min', S.age_min);
+        if (S.age_max && +S.age_max < AGE_HI) p.set('age_max', S.age_max);
+        if (S.service_category_id) p.set('service_category_id', S.service_category_id);
+        if (S.service_id) p.set('service_id', S.service_id);
+        if (S.featured) p.set('featured', '1');
+        if (S.posted !== 'anytime') p.set('posted', S.posted);
+        if (S.sort !== 'latest') p.set('sort', S.sort);
+        if (page > 1) p.set('page', page);
+        return p.toString();
+    }
+
+    var ctrl = null;
+    function run(page) {
+        page = page || 1;
+        if (ctrl) ctrl.abort();
+        ctrl = new AbortController();
+        var qs = buildQuery(page);
+        el.list.classList.add('loading');
+
+        fetch(ENDPOINT + (qs ? '?' + qs : ''), {
+            headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            signal: ctrl.signal
+        })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) {
+            var isRes = d.mode === 'results';
+            var items = isRes ? ((d.results && d.results.data) || []) : (d.discover_ads || []);
+            var total = isRes ? ((d.results && d.results.total) || items.length) : items.length;
+            var cur = isRes ? ((d.results && d.results.current_page) || 1) : 1;
+            var last = isRes ? ((d.results && d.results.last_page) || 1) : 1;
+            render(items, total, cur, last);
+            history.replaceState({}, '', qs ? '?' + qs : location.pathname);
+            var top = el.results.getBoundingClientRect().top + window.pageYOffset - 130;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        })
+        .catch(function (e) {
+            if (e.name === 'AbortError') return;
+            console.error(e);
+            el.list.innerHTML = '<div class="sv-empty"><h3>Something went wrong</h3><p>Please try again.</p><button type="button" data-action="retry">Retry</button></div>';
+        })
+        .then(function () { el.list.classList.remove('loading'); });
+    }
+
+    /* ───── init ───── */
+    syncUI();
+    render(INIT.ads || [], INIT.total, INIT.page, INIT.last);
 })();
 </script>
 @endpush

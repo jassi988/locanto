@@ -123,7 +123,6 @@ class AdController extends Controller
     // ── Show single ad (public) ───────────────────────────────────────────────
     public function show(Ad $ad)
     {
-        abort_unless($ad->status === 'active' && !$ad->isExpired(), 404);
 
         $ad->incrementView();
         $ad->load(['district.state', 'images', 'services.category', 'bodyDetail', 'user']);

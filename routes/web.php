@@ -78,8 +78,8 @@ Route::middleware(['auth', 'active.user', 'verified.email'])->group(function () 
 // ── Home page ───────────────────────────────────────────
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/search', [SearchController::class, 'index'])->name('search');
-Route::get('/search/results', [SearchController::class, 'index'])->name('search.results');
+Route::get('/escorts', [SearchController::class, 'index'])->name('search');
+Route::get('/escorts/results', [SearchController::class, 'index'])->name('search.results');
 
 // ─────────────────────────────────────────────────────────────────────────────
 // AUTHENTICATED USER — manage own ads
