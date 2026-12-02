@@ -15,7 +15,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/favicon-16x16.png') }}">
     <link rel="icon" type="image/x-icon" href="{{ asset('assets/images/favicon.ico') }}">
     <link rel="manifest" href="{{ asset('assets/images/site.webmanifest') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <meta name="google-site-verification" content="Ux3LQvIX_oZu6OCUBJQ_9JfljykyvAdVB-E9OaWGu68" />
     <style>
         *,
@@ -41,12 +41,6 @@
             --border: #d8d5ea;
             --danger: #cc355d;
             --radius: 14px;
-            /* global header height — pages can use var(--hd) to size themselves */
-            --hd: 76px;
-        }
-
-        @media (max-width: 860px) {
-            :root { --hd: 60px; }
         }
 
         html,
@@ -58,93 +52,40 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* ═════════ GLOBAL HEADER (single header for every page) ═════════ */
-        .sv-head {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: #fff;
-            box-shadow: 0 1px 0 #e7e3f5;
-            font-family: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-        }
-
-        .sv-head a { text-decoration: none; }
-
-        .sv-head-in {
-            max-width: 1500px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .sv-head-row {
+        .main-header {
+            height: 90px;
+            background: var(--white);
+            /* White background */
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
-            height: var(--hd);
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1.5px solid var(--border);
+            box-shadow: 0 2px 12px rgba(61, 31, 189, 0.06);
         }
 
-        .sv-logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 26px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            line-height: 1;
-            color: #27187e;
-        }
-
-        .sv-logo svg {
-            width: 30px;
-            height: 30px;
-            color: #5a3df0;
-            flex-shrink: 0;
-        }
-
-        .sv-nav {
+        .header-logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--brand-purple);
+            text-decoration: none;
+            letter-spacing: 1px;
             display: flex;
             align-items: center;
-            gap: 26px;
+            gap: 10px;
         }
 
-        .sv-nav a.sv-link {
-            font-size: 16px;
-            font-weight: 700;
-            color: #27187e;
-            transition: color .15s;
+        .header-logo span {
+            color: rgba(255, 255, 255, 0.7);
         }
 
-        .sv-nav a.sv-link:hover { color: #5a3df0; }
-
-        .sv-post {
-            height: 46px;
-            padding: 0 22px;
-            border-radius: 12px;
-            background: #5a3df0;
-            color: #fff !important;
-            display: inline-flex;
+        .header-actions {
+            display: flex;
             align-items: center;
-            font-size: 15px;
-            font-weight: 800;
-            text-transform: uppercase;
-            white-space: nowrap;
-            transition: background .15s, transform .15s;
-        }
-
-        .sv-post:hover {
-            background: #4929d8;
-            transform: translateY(-1px);
-        }
-
-        @media (max-width: 860px) {
-            .sv-head-in { padding: 0 16px; }
-            .sv-logo { font-size: 21px; letter-spacing: 2.5px; gap: 8px; }
-            .sv-logo svg { width: 25px; height: 25px; }
-            .sv-nav { gap: 14px; }
-            .sv-nav a.sv-link.hide-sm { display: none; }
-            .sv-nav a.sv-link { font-size: 14px; }
-            .sv-post { height: 38px; padding: 0 14px; font-size: 12.5px; border-radius: 10px; }
+            gap: 12px;
         }
 
         .header-btn {
@@ -160,6 +101,51 @@
             transition: background 0.2s;
         }
 
+
+        .btn-login {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: 1.5px solid var(--brand-purple);
+            border-radius: 8px;
+            color: var(--brand-purple);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            transition: background 0.2s, color 0.2s;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .btn-login:hover {
+            background: var(--purple-bg);
+        }
+
+
+        .btn-post {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--brand-purple);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            transition: background 0.2s;
+            font-family: 'Nunito', sans-serif;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-post:hover {
+            background: var(--purple-dark);
+        }
+
         .header-btn:hover {
             background: rgba(255, 255, 255, 0.15);
         }
@@ -171,7 +157,7 @@
         /* ── Layout ── */
         .app-wrapper {
             display: flex;
-            min-height: calc(100vh - var(--hd));
+            min-height: calc(100vh - 64px);
         }
 
         /* ── Sidebar ── */
@@ -181,8 +167,8 @@
             border-right: 1.5px solid var(--border);
             flex-shrink: 0;
             position: sticky;
-            top: var(--hd);
-            height: calc(100vh - var(--hd));
+            top: 64px;
+            height: calc(100vh - 64px);
             overflow-y: auto;
             z-index: 900;
             transition: transform 0.3s ease;
@@ -385,11 +371,17 @@
             background: #fff;
             border-top: 1px solid #ede8f8;
             box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+            /* Fix: keep the bar truly pinned to the visual bottom edge and
+               allow it to be hidden smoothly instead of getting shoved up
+               by the browser when the soft keyboard opens. */
             transform: translateY(0);
             transition: transform 0.25s ease;
             will-change: transform;
         }
 
+        /* Applied via JS while an input/textarea has focus (keyboard open),
+           or when the visual viewport shrinks noticeably on mobile. Slides
+           the bar fully off-screen instead of letting it float mid-page. */
         .sv-bottom-nav.sv-nav-hidden {
             transform: translateY(110%);
         }
@@ -421,12 +413,18 @@
             color: var(--brand-purple);
         }
 
+        /* Any nav item that is currently active is promoted into this
+           floating column layout so its circle centers reliably above
+           its own label, wherever it sits in the bar. */
         .sv-nav-item-elevated {
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
+        /* The single floating circle — it appears on whichever tab is
+           active. Not tied to any one tab; it "moves" simply because
+           each page renders it on its own active item. */
         .sv-tab-fab {
             width: 60px;
             height: 60px;
@@ -469,6 +467,56 @@
                 display: none !important;
             }
         }
+
+        /* ===== HEADER — RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .main-header {
+                height: 90px;
+                padding: 0 22px;
+            }
+
+            .header-logo {
+                font-size: 1.15rem;
+                gap: 6px;
+            }
+
+            .header-logo svg {
+                width: 22px;
+                height: 18px;
+            }
+
+            .header-actions {
+                gap: 8px;
+            }
+
+            /* Only the Post Ad button shows on mobile — login/dashboard
+               button is reachable from the bottom nav / sidebar instead. */
+            .header-auth-btn {
+                display: none !important;
+            }
+
+            .btn-post {
+                padding: 9px 14px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .header-logo {
+                font-size: 1rem;
+            }
+
+            .btn-post {
+                padding: 8px 10px;
+                font-size: 0;
+                gap: 0;
+            }
+
+            .btn-post svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
     </style>
 
     @viteReactRefresh
@@ -479,34 +527,47 @@
 <body
     class="{{ (request()->is('dashboard') || request()->is('private/*') || request()->is('ads/create') || request()->is('ads/*/edit')) && auth()->check() ? 'has-sidebar' : 'no-sidebar' }}">
 
-    {{-- ═════════ GLOBAL HEADER ═════════
-         Shown on every page. A page that ships its own header (e.g. the search
-         page with its search bar) can opt out with: @section('custom_header', '1') --}}
-    @hasSection('custom_header')
-    @else
-        <header class="sv-head" id="svHead">
-            <div class="sv-head-in">
-                <div class="sv-head-row">
-                    <a href="{{ route('home') }}" class="sv-logo" aria-label="Deep home">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M3 7l3 9h12l3-9-5 3-4-6-4 6-5-3zm3 11h12v2H6z" />
-                        </svg>
-                        DEEP
-                    </a>
+    <!-- Replace your existing <header> with this -->
+    <header class="main-header">
+        <a href="{{ route('home') }}" class="header-logo">
+            <svg width="26" height="22" viewBox="0 0 26 22" fill="var(--brand-purple)"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 18L4 7L9 12L13 2L17 12L22 7L25 18H1Z" />
+                <rect x="1" y="19" width="24" height="3" rx="1.5" />
+            </svg>
+            DEEP
+        </a>
 
-                    <nav class="sv-nav">
-                        <a class="sv-link hide-sm" href="{{ route('search') }}">Browse ads</a>
-                        @auth
-                            <a class="sv-link" href="{{ url('/dashboard') }}">Dashboard</a>
-                        @else
-                            <a class="sv-link" href="{{ route('login') }}">Log in</a>
-                        @endauth
-                        <a class="sv-post" href="{{ route('ads.create') }}">Post your ad</a>
-                    </nav>
-                </div>
-            </div>
-        </header>
-    @endif
+        <div class="header-actions">
+            @auth
+                <a href="{{ url('/dashboard') }}" class="btn-login header-auth-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                    </svg>
+                    DASHBOARD
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="btn-login header-auth-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                    </svg>
+                    LOGIN
+                </a>
+            @endauth
+            <a href="{{ route('ads.create') }}" class="btn-post">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.5">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+                POST YOUR ADS
+            </a>
+        </div>
+    </header>
 
     <div class="app-wrapper">
         <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -773,7 +834,12 @@
             const closeSidebarBtn = document.getElementById('closeSidebar');
             if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
 
-            // Hide the bottom nav while the mobile keyboard is open
+            // ===== FIX: bottom nav floating up when mobile keyboard opens =====
+            // position:fixed is anchored to the layout viewport, which mobile
+            // browsers resize/shift when the on-screen keyboard appears — that's
+            // what makes the bar look like it "jumps" instead of staying put.
+            // We hide it completely while any text field has focus, and bring
+            // it back once focus leaves / the viewport returns to full height.
             const bottomNav = document.getElementById('svBottomNav');
 
             function isTextInput(el) {
@@ -797,6 +863,8 @@
 
                 document.addEventListener('focusout', function(e) {
                     if (isTextInput(e.target)) {
+                        // Small delay avoids a flicker when focus moves
+                        // straight from one field to another.
                         setTimeout(() => {
                             const active = document.activeElement;
                             if (!isTextInput(active)) {
@@ -806,10 +874,16 @@
                     }
                 });
 
+                // Backup: some mobile browsers (esp. Android Chrome / in-app
+                // webviews) don't reliably fire focus/blur in all cases, but
+                // do shrink window.visualViewport when the keyboard opens.
                 if (window.visualViewport) {
                     let baseHeight = window.visualViewport.height;
                     window.visualViewport.addEventListener('resize', function() {
                         const shrink = baseHeight - window.visualViewport.height;
+                        // Keyboard opening typically shrinks the visual
+                        // viewport by 150px+; anything less is likely just
+                        // address-bar show/hide, not a keyboard.
                         if (shrink > 150) {
                             bottomNav.classList.add('sv-nav-hidden');
                         } else if (!isTextInput(document.activeElement)) {
