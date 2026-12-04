@@ -985,10 +985,7 @@
 
         /* phones: full-height portrait photo, heading over the photo, search card under it */
         @media (max-width: 480px) {
-            .hm-hero-bg {
-                bottom: auto;
-                aspect-ratio: 941 / 1672;
-            }
+            
 
             .hm-hero-bg img {
                 object-position: center top;
