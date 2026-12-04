@@ -2,408 +2,1012 @@
 @section('title', $ad->title . ' – ' . config('app.name'))
 
 @push('styles')
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-    .ld { --primary:#5B34F2; --primary-soft:#E3DDFB; --ink:#1B1464; --text:#161616; --muted:#6B7280;
-          --bg:#F4F5F7; --card:#fff; --green:#46C95A; --green-soft:#DCFCE7; --warn:#FFF1DD;
-          font-family:'Inter',system-ui,sans-serif; color:var(--text); background:var(--bg); padding-bottom:90px; }
-    .ld * { box-sizing:border-box; }
-    .ld a { color:inherit; text-decoration:none; }
-    .ld button { font-family:inherit; border:0; cursor:pointer; }
-    .ld-wrap { max-width:1180px; margin:0 auto; padding:0 16px; }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .ld {
+            --primary: #5B34F2;
+            --primary-soft: #E3DDFB;
+            --ink: #1B1464;
+            --text: #161616;
+            --muted: #6B7280;
+            --bg: #F4F5F7;
+            --card: #fff;
+            --green: #46C95A;
+            --green-soft: #DCFCE7;
+            --warn: #FFF1DD;
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+        }
 
-    /* breadcrumb pill */
-    .ld-crumb { display:inline-flex; align-items:center; gap:10px; background:#fff; border-radius:20px;
-                padding:10px 18px; margin:16px 0; font-size:.85rem; color:var(--ink); flex-wrap:wrap; }
-    .ld-crumb i { font-size:.65rem; color:#999; }
+        .ld * {
+            box-sizing: border-box;
+        }
 
-    /* grid: main + sidebar */
-    .ld-grid { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:16px; align-items:start; }
-    .ld-card { background:var(--card); border-radius:20px; padding:20px; margin-bottom:16px; }
-    .ld-card h2 { font-size:1.35rem; font-weight:600; color:var(--ink); margin:0 0 14px; }
+        .ld a {
+            color: inherit;
+            text-decoration: none;
+        }
 
-    /* gallery */
-    .ld-gallery { display:flex; gap:12px; position:relative; }
-    .ld-main { flex:0 0 auto; width:min(100%,400px); height:430px; border-radius:16px; overflow:hidden; background:#111; position:relative; }
-    .ld-main img { width:100%; height:100%; object-fit:contain; }
-    .ld-side-img { flex:1; min-width:0; height:230px; border-radius:16px; overflow:hidden; border:2px solid #111; align-self:flex-start; margin-top:70px; }
-    .ld-side-img img { width:100%; height:100%; object-fit:cover; cursor:pointer; }
-    .ld-heart { position:absolute; top:12px; left:12px; width:38px; height:38px; border-radius:50%; background:#fff;
-                color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:1rem; }
-    .ld-heart.saved { color:#ef4444; }
-    .ld-nav { position:absolute; top:50%; width:100%; display:none; justify-content:space-between; padding:0 8px; pointer-events:none; }
-    .ld-nav button { pointer-events:auto; width:38px; height:38px; border-radius:50%; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,.15); }
+        .ld button {
+            font-family: inherit;
+            border: 0;
+            cursor: pointer;
+        }
 
-    /* sidebar */
-    .ld-side { position:sticky; top:16px; }
-    .ld-side .ld-card { padding:18px; }
-    .ld-side h3 { text-align:center; font-size:1rem; font-weight:600; color:var(--ink); margin:0 0 14px; }
-    .ld-btn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:50px; border-radius:12px;
-              font-weight:700; font-size:.82rem; letter-spacing:.02em; text-transform:uppercase; color:#fff; margin-bottom:10px; }
-    .ld-btn-primary { background:var(--primary); }
-    .ld-btn-green { background:var(--green); }
-    .ld-fav { width:100%; height:48px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; gap:10px; color:var(--ink); font-size:.95rem; }
-    .ld-fav i { color:var(--primary); }
-    .ld-report-text { text-align:center; font-size:.8rem; color:var(--ink); margin-bottom:12px; line-height:1.5; }
-    .ld-report { width:100%; height:48px; border-radius:12px; background:#FDEBD3; color:var(--ink); display:flex; align-items:center; justify-content:center; gap:10px; font-size:.95rem; }
+        .ld-wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
 
-    /* title block */
-    .ld-title { font-size:1.15rem; font-weight:600; color:var(--ink); text-transform:uppercase; margin:0 0 10px; }
-    .ld-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:.82rem; color:var(--ink); }
-    .ld-tag { background:var(--primary); color:#fff; padding:6px 14px; border-radius:10px; font-weight:700; font-size:.72rem; text-transform:uppercase; }
-    .ld-price { font-size:1.6rem; font-weight:700; color:var(--primary); margin-top:12px; }
+        /* breadcrumb pill */
+        .ld-crumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 10px 18px;
+            margin: 16px 0;
+            font-size: .85rem;
+            color: var(--ink);
+            flex-wrap: wrap;
+        }
 
-    /* chips */
-    .ld-chips { display:flex; gap:10px; flex-wrap:wrap; }
-    .ld-chip { flex:1; min-width:110px; text-align:center; padding:12px 14px; border-radius:12px; background:var(--primary-soft);
-               color:var(--ink); font-size:.85rem; font-weight:500; display:flex; align-items:center; justify-content:center; gap:8px; }
-    .ld-chip.green { background:var(--green-soft); color:#15803D; }
+        .ld-crumb i {
+            font-size: .65rem;
+            color: #999;
+        }
 
-    /* seller */
-    .ld-seller { display:flex; align-items:center; gap:16px; padding:16px 0; }
-    .ld-avatar { width:60px; height:60px; border-radius:50%; background:var(--primary); color:#fff; font-weight:700; font-size:1.4rem;
-                 display:flex; align-items:center; justify-content:center; object-fit:cover; }
-    .ld-seller-name { font-size:1.3rem; font-weight:600; color:var(--ink); }
-    .ld-about { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-    .ld-about strong { font-size:1rem; margin-right:6px; }
-    .ld-pill { background:#F1EFFC; color:var(--ink); border-radius:20px; padding:7px 16px; font-size:.85rem; }
+        /* grid: main + sidebar */
+        .ld-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 16px;
+            align-items: start;
+        }
 
-    /* review strip */
-    .ld-review { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    .ld-review span { color:var(--ink); font-weight:500; }
-    .ld-review button { background:var(--primary); color:#fff; padding:12px 26px; border-radius:12px; font-weight:600; }
-    .ld-more { margin-top:12px; background:#F1F2F4; border-radius:8px; text-align:center; padding:6px; font-size:.78rem; color:var(--ink); text-decoration:underline; }
+        .ld-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
 
-    /* description */
-    .ld-desc { font-size:.92rem; line-height:1.7; color:#222; }
-    .ld-desc p { margin:0 0 14px; }
-    .ld-approved { margin-top:8px; background:var(--green-soft); color:#15803D; border-radius:12px; padding:14px; text-align:center; font-weight:500; }
+        .ld-card h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0 0 14px;
+        }
 
-    /* tag groups */
-    .ld-tags { display:flex; gap:10px; flex-wrap:wrap; }
-    .ld-tags .ld-pill { display:inline-flex; align-items:center; gap:8px; }
-    .ld-tags .ld-pill i { color:var(--primary); }
+        /* gallery */
+        .ld-gallery {
+            display: flex;
+            gap: 12px;
+            position: relative;
+        }
 
-    .ld-stats { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-    .ld-views { background:#F1F2F4; border-radius:12px; padding:14px 40px; font-weight:600; color:var(--ink); display:flex; align-items:center; gap:10px; }
-    .ld-views i { color:var(--primary); }
-    .ld-stats small { color:var(--ink); text-align:center; line-height:1.5; font-size:.82rem; }
+        .ld-main {
+            flex: 0 0 auto;
+            width: min(100%, 400px);
+            height: 430px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #111;
+            position: relative;
+        }
 
-    /* safety */
-    .ld-safety { background:var(--warn); display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center; }
-    .ld-safety-title { display:flex; align-items:center; gap:12px; font-size:1.15rem; font-weight:500; color:var(--ink); }
-    .ld-safety-title i { color:#F59E0B; }
-    .ld-safety-links { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .ld-safety-links a { background:#fff6ea; border-radius:12px; padding:12px; font-size:.82rem; text-decoration:underline; color:var(--ink); display:flex; gap:10px; }
+        .ld-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
 
-    /* nearby */
-    .ld-nearby h3 { color:var(--ink); font-weight:600; font-size:1.05rem; margin:24px 0 14px; }
-    .ld-nearby .ld-pill { background:#fff; padding:10px 18px; border-radius:10px; }
+        .ld-side-img {
+            flex: 1;
+            min-width: 0;
+            height: 230px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid #111;
+            align-self: flex-start;
+            margin-top: 70px;
+        }
 
-    .ld-legal { background:#EEF0F6; border-radius:20px; padding:20px; margin:28px 0; font-size:.8rem; line-height:1.6; color:#333; }
-    .ld-legal strong { display:block; margin-bottom:6px; color:var(--ink); }
+        .ld-side-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+        }
 
-    /* footer */
-    .ld-footer { background:#141C26; color:#fff; padding:40px 0; margin-top:24px; }
-    .ld-footer p { color:#C9D1DC; font-size:.85rem; }
-    .ld-footer-cols { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:32px; font-size:.88rem; }
-    .ld-footer-cols b { display:block; margin-bottom:14px; }
-    .ld-footer-cols a { display:block; margin-bottom:14px; color:#C9D1DC; }
+        .ld-heart {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
 
-    /* mobile sticky bar */
-    .ld-sticky { display:none; position:fixed; left:0; right:0; bottom:0; z-index:50; padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
-                 background:#fff; gap:10px; box-shadow:0 -4px 16px rgba(0,0,0,.08); }
-    .ld-sticky .ld-btn { margin:0; flex:1; height:48px; }
+        .ld-heart.saved {
+            color: #ef4444;
+        }
 
-    @media (max-width:900px) {
-        .ld-grid { grid-template-columns:1fr; }
-        .ld-side { position:static; order:-1; display:none; }
-        .ld-sticky { display:flex; }
-        .ld-crumb { margin:10px 0; font-size:.78rem; padding:8px 14px; }
-        .ld-gallery { display:block; padding:0; }
-        .ld-card.ld-gallery-card { padding:0; overflow:hidden; border-radius:0 0 20px 20px; }
-        .ld-main { width:100%; height:420px; border-radius:0; }
-        .ld-side-img { display:none; }
-        .ld-nav { display:flex; }
-        .ld-safety { grid-template-columns:1fr; }
-        .ld-footer-cols { grid-template-columns:1fr 1fr; }
-        .ld-chip { min-width:46%; }
-    }
-    @media (max-width:480px) {
-        .ld-main { height:360px; }
-        .ld-card { padding:16px; border-radius:16px; }
-        .ld-safety-links { grid-template-columns:1fr; }
-        .ld-views { padding:12px 20px; }
-    }
-</style>
+        .ld-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: none;
+            justify-content: space-between;
+            padding: 0 8px;
+            pointer-events: none;
+        }
+
+        .ld-nav button {
+            pointer-events: auto;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+        }
+
+        /* sidebar */
+        .ld-side {
+            position: sticky;
+            top: 16px;
+        }
+
+        .ld-side .ld-card {
+            padding: 18px;
+        }
+
+        .ld-side h3 {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0 0 14px;
+        }
+
+        .ld-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            height: 50px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: .82rem;
+            letter-spacing: .02em;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .ld-btn-primary {
+            background: var(--primary);
+        }
+
+        .ld-btn-green {
+            background: var(--green);
+        }
+
+        .ld-fav {
+            width: 100%;
+            height: 48px;
+            border-radius: 12px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: .95rem;
+        }
+
+        .ld-fav i {
+            color: var(--primary);
+        }
+
+        .ld-report-text {
+            text-align: center;
+            font-size: .8rem;
+            color: var(--ink);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .ld-report {
+            width: 100%;
+            height: 48px;
+            border-radius: 12px;
+            background: #FDEBD3;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: .95rem;
+        }
+
+        /* title block */
+        .ld-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--ink);
+            text-transform: uppercase;
+            margin: 0 0 10px;
+        }
+
+        .ld-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: .82rem;
+            color: var(--ink);
+        }
+
+        .ld-tag {
+            background: var(--primary);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: .72rem;
+            text-transform: uppercase;
+        }
+
+        .ld-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 12px;
+        }
+
+        /* chips */
+        .ld-chips {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ld-chip {
+            flex: 1;
+            min-width: 110px;
+            text-align: center;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--primary-soft);
+            color: var(--ink);
+            font-size: .85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .ld-chip.green {
+            background: var(--green-soft);
+            color: #15803D;
+        }
+
+        /* seller */
+        .ld-seller {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+        }
+
+        .ld-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            object-fit: cover;
+        }
+
+        .ld-seller-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .ld-about {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ld-about strong {
+            font-size: 1rem;
+            margin-right: 6px;
+        }
+
+        .ld-pill {
+            background: #F1EFFC;
+            color: var(--ink);
+            border-radius: 20px;
+            padding: 7px 16px;
+            font-size: .85rem;
+        }
+
+        /* review strip */
+        .ld-review {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .ld-review span {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .ld-review button {
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 26px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .ld-more {
+            margin-top: 12px;
+            background: #F1F2F4;
+            border-radius: 8px;
+            text-align: center;
+            padding: 6px;
+            font-size: .78rem;
+            color: var(--ink);
+            text-decoration: underline;
+        }
+
+        /* description */
+        .ld-desc {
+            font-size: .92rem;
+            line-height: 1.7;
+            color: #222;
+        }
+
+        .ld-desc p {
+            margin: 0 0 14px;
+        }
+
+        .ld-approved {
+            margin-top: 8px;
+            background: var(--green-soft);
+            color: #15803D;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* tag groups */
+        .ld-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ld-tags .ld-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ld-tags .ld-pill i {
+            color: var(--primary);
+        }
+
+        .ld-stats {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .ld-views {
+            background: #F1F2F4;
+            border-radius: 12px;
+            padding: 14px 40px;
+            font-weight: 600;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ld-views i {
+            color: var(--primary);
+        }
+
+        .ld-stats small {
+            color: var(--ink);
+            text-align: center;
+            line-height: 1.5;
+            font-size: .82rem;
+        }
+
+        /* safety */
+        .ld-safety {
+            background: var(--warn);
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .ld-safety-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .ld-safety-title i {
+            color: #F59E0B;
+        }
+
+        .ld-safety-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .ld-safety-links a {
+            background: #fff6ea;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: .82rem;
+            text-decoration: underline;
+            color: var(--ink);
+            display: flex;
+            gap: 10px;
+        }
+
+        /* nearby */
+        .ld-nearby h3 {
+            color: var(--ink);
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin: 24px 0 14px;
+        }
+
+        .ld-nearby .ld-pill {
+            background: #fff;
+            padding: 10px 18px;
+            border-radius: 10px;
+        }
+
+        .ld-legal {
+            background: #EEF0F6;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 28px 0;
+            font-size: .8rem;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .ld-legal strong {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--ink);
+        }
+
+        /* footer */
+        .ld-footer {
+            background: #141C26;
+            color: #fff;
+            padding: 40px 0;
+            margin-top: 24px;
+        }
+
+        .ld-footer p {
+            color: #C9D1DC;
+            font-size: .85rem;
+        }
+
+        .ld-footer-cols {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+            font-size: .88rem;
+        }
+
+        .ld-footer-cols b {
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .ld-footer-cols a {
+            display: block;
+            margin-bottom: 14px;
+            color: #C9D1DC;
+        }
+
+        /* mobile sticky bar */
+        .ld-sticky {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 50;
+            padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+            background: #fff;
+            gap: 10px;
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, .08);
+        }
+
+        .ld-sticky .ld-btn {
+            margin: 0;
+            flex: 1;
+            height: 48px;
+        }
+
+        @media (max-width:900px) {
+            .ld-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ld-side {
+                position: static;
+                order: -1;
+                display: none;
+            }
+
+            .ld-sticky {
+                display: flex;
+            }
+
+            .ld-crumb {
+                margin: 10px 0;
+                font-size: .78rem;
+                padding: 8px 14px;
+            }
+
+            .ld-gallery {
+                display: block;
+                padding: 0;
+            }
+
+            .ld-card.ld-gallery-card {
+                padding: 0;
+                overflow: hidden;
+                border-radius: 0 0 20px 20px;
+            }
+
+            .ld-main {
+                width: 100%;
+                height: 420px;
+                border-radius: 0;
+            }
+
+            .ld-side-img {
+                display: none;
+            }
+
+            .ld-nav {
+                display: flex;
+            }
+
+            .ld-safety {
+                grid-template-columns: 1fr;
+            }
+
+            .ld-footer-cols {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .ld-chip {
+                min-width: 46%;
+            }
+        }
+
+        @media (max-width:480px) {
+            .ld-main {
+                height: 360px;
+            }
+
+            .ld-card {
+                padding: 16px;
+                border-radius: 16px;
+            }
+
+            .ld-safety-links {
+                grid-template-columns: 1fr;
+            }
+
+            .ld-views {
+                padding: 12px 20px;
+            }
+        }
+    </style>
 @endpush
 
 @section('content')
-@php
-    $images = $ad->images->map(fn ($i) => ['url' => $i->url, 'thumb' => $i->thumbnail_url])->values();
-    $location = trim(($ad->district->name ?? '') . ($ad->district?->state?->name ? ', ' . $ad->district->state->name : ''));
-    $postedDate = ($ad->published_at ?? $ad->created_at)?->format('d F Y');
-    $safeDescription = trim(strip_tags((string) $ad->description, '<p><br><strong><b><em><i><ul><ol><li>'));
-    $safeDescription = preg_replace('/<([a-z]+)\b[^>]*>/i', '<$1>', $safeDescription);
-@endphp
+    @php
+        $images = $ad->images->map(fn($i) => ['url' => $i->url, 'thumb' => $i->thumbnail_url])->values();
+        $location = trim(
+            ($ad->district->name ?? '') . ($ad->district?->state?->name ? ', ' . $ad->district->state->name : ''),
+        );
+        $postedDate = ($ad->published_at ?? $ad->created_at)?->format('d F Y');
+        $safeDescription = trim(strip_tags((string) $ad->description, '<p><br><strong><b><em><i><ul><ol><li>'));
+        $safeDescription = preg_replace('/<([a-z]+)\b[^>]*>/i', '<$1>', $safeDescription);
 
-<div class="ld">
-<div class="ld-wrap">
+        // Pre-filled WhatsApp message
+        $waMessage = 'Hi ' . ($ad->user->name ?? 'there') . ', I saw your ad on Deepescorts and would like to chat.';
+    @endphp
 
-    {{-- Breadcrumb --}}
-    <nav class="ld-crumb">
-        <a href="{{ route('home') }}"><i class="fas fa-house" style="font-size:.9rem;color:var(--primary)"></i></a>
-        <i class="fas fa-chevron-right"></i>
-        @if($ad->category)<a href="{{ route('search', ['category' => $ad->category->id]) }}">{{ $ad->category->name }}</a><i class="fas fa-chevron-right"></i>@endif
-        @if($ad->district?->state)<a href="{{ route('search', ['state_id' => $ad->district->state->id]) }}">{{ $ad->district->state->name }}</a><i class="fas fa-chevron-right"></i>@endif
-        <strong>{{ $ad->district->name ?? 'All areas' }}</strong>
-    </nav>
+    <div class="ld">
+        <div class="ld-wrap">
 
-    <div class="ld-grid">
-        <div>
-            {{-- Gallery --}}
-            <div class="ld-card ld-gallery-card">
-                <div class="ld-gallery">
-                    <div class="ld-main">
-                        @if($images->count())
-                            <img id="ldMain" src="{{ $images[0]['url'] }}" alt="{{ $ad->title }}">
-                        @endif
-                        <button type="button" class="ld-heart" id="ldHeart" aria-label="Save"><i class="far fa-heart"></i></button>
-                        <div class="ld-nav">
-                            <button type="button" id="ldPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
-                            <button type="button" id="ldNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+            {{-- Breadcrumb --}}
+            <nav class="ld-crumb">
+                <a href="{{ route('home') }}"><i class="fas fa-house" style="font-size:.9rem;color:var(--primary)"></i></a>
+                <i class="fas fa-chevron-right"></i>
+                @if ($ad->category)
+                    <a href="{{ route('search', ['category' => $ad->category->id]) }}">{{ $ad->category->name }}</a><i
+                        class="fas fa-chevron-right"></i>
+                @endif
+                @if ($ad->district?->state)
+                    <a
+                        href="{{ route('search', ['state_id' => $ad->district->state->id]) }}">{{ $ad->district->state->name }}</a><i
+                        class="fas fa-chevron-right"></i>
+                @endif
+                <strong>{{ $ad->district->name ?? 'All areas' }}</strong>
+            </nav>
+
+            <div class="ld-grid">
+                <div>
+                    {{-- Gallery --}}
+                    <div class="ld-card ld-gallery-card">
+                        <div class="ld-gallery">
+                            <div class="ld-main">
+                                @if ($images->count())
+                                    <img id="ldMain" src="{{ $images[0]['url'] }}" alt="{{ $ad->title }}">
+                                @endif
+                                <button type="button" class="ld-heart" id="ldHeart" aria-label="Save"><i
+                                        class="far fa-heart"></i></button>
+                                <div class="ld-nav">
+                                    <button type="button" id="ldPrev" aria-label="Previous"><i
+                                            class="fas fa-chevron-left"></i></button>
+                                    <button type="button" id="ldNext" aria-label="Next"><i
+                                            class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            @if ($images->count() > 1)
+                                <div class="ld-side-img"><img id="ldSecond" src="{{ $images[1]['url'] }}"
+                                        alt="{{ $ad->title }} photo 2"></div>
+                            @endif
                         </div>
                     </div>
-                    @if($images->count() > 1)
-                    <div class="ld-side-img"><img id="ldSecond" src="{{ $images[1]['url'] }}" alt="{{ $ad->title }} photo 2"></div>
+
+                    {{-- Title --}}
+                    <div class="ld-card">
+                        <h1 class="ld-title">{{ $ad->title }}</h1>
+                        <div class="ld-meta">
+                            @if ($ad->is_promoted)
+                                <span class="ld-tag">Featured</span>
+                            @endif
+                            <span>ID: {{ $ad->id }}@if ($postedDate)
+                                    | Published on {{ $postedDate }}
+                                @endif
+                            </span>
+                        </div>
+                        @if ($ad->price)
+                            <div class="ld-price">{{ number_format($ad->price) }}</div>
+                        @endif
+                    </div>
+
+                    {{-- Chips + seller --}}
+                    <div class="ld-card">
+                        <div class="ld-chips">
+                            @if ($ad->condition)
+                                <div class="ld-chip"><i class="fas fa-shield-halved"></i>{{ ucfirst($ad->condition) }}
+                                </div>
+                            @endif
+                            @if ($ad->category)
+                                <div class="ld-chip">{{ $ad->category->name }}</div>
+                            @endif
+                            @if ($ad->user?->isVerified())
+                                <div class="ld-chip green"><i class="fas fa-circle-check"></i>ID Verified</div>
+                            @endif
+                        </div>
+                        <div class="ld-seller">
+                            @if ($ad->user?->profile_photo)
+                                <img class="ld-avatar" src="{{ asset('storage/' . $ad->user->profile_photo) }}"
+                                    alt="{{ $ad->user->name }}">
+                            @else
+                                <div class="ld-avatar">{{ strtoupper(substr($ad->user->name ?? 'U', 0, 1)) }}</div>
+                            @endif
+                            <div class="ld-seller-name">{{ $ad->user->name ?? 'Seller' }}</div>
+                        </div>
+                        @if ($location)
+                            <div class="ld-about" style="margin-bottom:16px"><i class="fas fa-location-dot"
+                                    style="color:var(--primary)"></i><strong>{{ $location }}</strong></div>
+                        @endif
+                        @if ($ad->tags?->count())
+                            <div class="ld-about">
+                                <strong>About</strong>
+                                @foreach ($ad->tags as $tag)
+                                    <span class="ld-pill">{{ $tag->name }}</span>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+
+                    {{-- Review --}}
+                    <div class="ld-card">
+                        <div class="ld-review">
+                            <span><i class="fas fa-star" style="color:var(--primary);margin-right:8px"></i>Be the first to
+                                review</span>
+                            <button type="button">Review</button>
+                        </div>
+                        <div class="ld-more">More info about this</div>
+                    </div>
+
+                    {{-- Description --}}
+                    <div class="ld-card">
+                        <div class="ld-desc">{!! $safeDescription !!}</div>
+                        <div class="ld-approved"><i class="far fa-circle-check"></i>&nbsp; Checked &amp; approved</div>
+                    </div>
+
+                    @if ($ad->features?->count())
+                        <div class="ld-card">
+                            <h2>Features</h2>
+                            <div class="ld-tags">
+                                @foreach ($ad->features as $f)
+                                    <span class="ld-pill"><i class="fas fa-circle-check"></i>{{ $f->name }}</span>
+                                @endforeach
+                            </div>
+                        </div>
                     @endif
-                </div>
-            </div>
 
-            {{-- Title --}}
-            <div class="ld-card">
-                <h1 class="ld-title">{{ $ad->title }}</h1>
-                <div class="ld-meta">
-                    @if($ad->is_promoted)<span class="ld-tag">Featured</span>@endif
-                    <span>ID: {{ $ad->id }}@if($postedDate) | Published on {{ $postedDate }}@endif</span>
-                </div>
-                @if($ad->price)<div class="ld-price">{{ number_format($ad->price) }}</div>@endif
-            </div>
-
-            {{-- Chips + seller --}}
-            <div class="ld-card">
-                <div class="ld-chips">
-                    @if($ad->condition)<div class="ld-chip"><i class="fas fa-shield-halved"></i>{{ ucfirst($ad->condition) }}</div>@endif
-                    @if($ad->category)<div class="ld-chip">{{ $ad->category->name }}</div>@endif
-                    @if($ad->user?->isVerified())<div class="ld-chip green"><i class="fas fa-circle-check"></i>ID Verified</div>@endif
-                </div>
-                <div class="ld-seller">
-                    @if($ad->user?->profile_photo)
-                        <img class="ld-avatar" src="{{ asset('storage/' . $ad->user->profile_photo) }}" alt="{{ $ad->user->name }}">
-                    @else
-                        <div class="ld-avatar">{{ strtoupper(substr($ad->user->name ?? 'U', 0, 1)) }}</div>
+                    @if ($ad->meeting_options?->count())
+                        <div class="ld-card">
+                            <h2>Options</h2>
+                            <div class="ld-tags">
+                                @foreach ($ad->meeting_options as $o)
+                                    <span class="ld-pill"><i class="fas fa-location-dot"></i>{{ $o->name }}</span>
+                                @endforeach
+                            </div>
+                        </div>
                     @endif
-                    <div class="ld-seller-name">{{ $ad->user->name ?? 'Seller' }}</div>
+
+                    {{-- Stats --}}
+                    <div class="ld-card ld-stats">
+                        <div class="ld-views"><i class="fas fa-chart-simple"></i>{{ number_format($ad->views_count) }}
+                            Views</div>
+                        <small>Seller active since {{ $ad->user?->created_at?->format('m/y') }} |<br>Updated
+                            {{ $ad->updated_at?->diffForHumans() }}</small>
+                    </div>
+
+                    {{-- Safety --}}
+                    <div class="ld-card ld-safety">
+                        <div class="ld-safety-title"><i class="fas fa-shield"></i>Safety Tips</div>
+                        <div class="ld-safety-links">
+                            <a href="#"><i class="far fa-comment"></i>Never pay upfront</a>
+                            <a href="#"><i class="far fa-comment"></i>How to recognize a reliable ad</a>
+                            <a href="#"><i class="far fa-comment"></i>Steps you can take to protect your privacy</a>
+                            <a href="#"><i class="far fa-comment"></i>What should I do if I'm a victim of scam?</a>
+                        </div>
+                    </div>
                 </div>
-                @if($location)<div class="ld-about" style="margin-bottom:16px"><i class="fas fa-location-dot" style="color:var(--primary)"></i><strong>{{ $location }}</strong></div>@endif
-                @if($ad->tags?->count())
-                <div class="ld-about">
-                    <strong>About</strong>
-                    @foreach($ad->tags as $tag)<span class="ld-pill">{{ $tag->name }}</span>@endforeach
-                </div>
-                @endif
+
+                {{-- Sidebar (desktop) --}}
+                <aside class="ld-side">
+                    <div class="ld-card">
+                        <h3>Contact the advertiser</h3>
+                        <button type="button" class="ld-btn ld-btn-primary" data-reveal><i
+                                class="fas fa-phone"></i>&nbsp; Show mobile number</button>
+                        <button type="button" class="ld-btn ld-btn-green" data-whatsapp><i
+                                class="fab fa-whatsapp"></i>&nbsp; WhatsApp</button>
+                    </div>
+                    <div class="ld-card" style="padding:12px">
+                        <button type="button" class="ld-fav" id="ldFavBtn"><i class="far fa-heart"></i>Add to
+                            Favorites</button>
+                    </div>
+                    <div class="ld-card">
+                        <p class="ld-report-text">We check all ads, but your help is great. Report it if the ad doesn't
+                            look fine. <a href="#" style="text-decoration:underline">Learn more</a></p>
+                        <button type="button" class="ld-report" id="ldReport"><i class="far fa-flag"></i>Report this
+                            Ad</button>
+                    </div>
+                </aside>
             </div>
 
-            {{-- Review --}}
-            <div class="ld-card">
-                <div class="ld-review">
-                    <span><i class="fas fa-star" style="color:var(--primary);margin-right:8px"></i>Be the first to review</span>
-                    <button type="button">Review</button>
+            {{-- Nearby --}}
+            @if (isset($nearbyDistricts) && $nearbyDistricts->count())
+                <div class="ld-nearby">
+                    <h3>Check out our listings in these nearby areas</h3>
+                    <div class="ld-tags">
+                        @foreach ($nearbyDistricts as $d)
+                            <a class="ld-pill"
+                                href="{{ route('search', ['district_id' => $d->id]) }}">{{ $d->name }}</a>
+                        @endforeach
+                    </div>
                 </div>
-                <div class="ld-more">More info about this</div>
-            </div>
-
-            {{-- Description --}}
-            <div class="ld-card">
-                <div class="ld-desc">{!! $safeDescription !!}</div>
-                <div class="ld-approved"><i class="far fa-circle-check"></i>&nbsp; Checked &amp; approved</div>
-            </div>
-
-            @if($ad->features?->count())
-            <div class="ld-card">
-                <h2>Features</h2>
-                <div class="ld-tags">
-                    @foreach($ad->features as $f)<span class="ld-pill"><i class="fas fa-circle-check"></i>{{ $f->name }}</span>@endforeach
-                </div>
-            </div>
             @endif
 
-            @if($ad->meeting_options?->count())
-            <div class="ld-card">
-                <h2>Options</h2>
-                <div class="ld-tags">
-                    @foreach($ad->meeting_options as $o)<span class="ld-pill"><i class="fas fa-location-dot"></i>{{ $o->name }}</span>@endforeach
+            <div class="ld-legal">
+                <strong>Legal disclaimer</strong>
+                All ads are published independently by the advertiser, who is solely responsible for their content.
+                {{ config('app.name') }} acts only as a listing platform and does not mediate, broker, or take part in any
+                transaction between users.
+            </div>
+        </div>
+
+        <footer class="ld-footer">
+            <div class="ld-wrap">
+                <div class="ld-footer-cols">
+                    <div><b>Company</b><a href="#">About Us</a><a href="#">Partners</a><a
+                            href="#">Contact Us</a></div>
+                    <div><b>Help</b><a href="#">Quick Answers</a><a href="#">Report</a><a
+                            href="#">Promote your ad</a></div>
+                    <div><b>Editorial</b><a href="#">Blog</a><a href="#">Our experts</a></div>
+                    <div><b>Legal</b><a href="#">Cookie</a><a href="#">Privacy Policy</a><a
+                            href="#">Terms &amp; Conditions</a></div>
                 </div>
             </div>
-            @endif
+        </footer>
 
-            {{-- Stats --}}
-            <div class="ld-card ld-stats">
-                <div class="ld-views"><i class="fas fa-chart-simple"></i>{{ number_format($ad->views_count) }} Views</div>
-                <small>Seller active since {{ $ad->user?->created_at?->format('m/y') }} |<br>Updated {{ $ad->updated_at?->diffForHumans() }}</small>
-            </div>
-
-            {{-- Safety --}}
-            <div class="ld-card ld-safety">
-                <div class="ld-safety-title"><i class="fas fa-shield"></i>Safety Tips</div>
-                <div class="ld-safety-links">
-                    <a href="#"><i class="far fa-comment"></i>Never pay upfront</a>
-                    <a href="#"><i class="far fa-comment"></i>How to recognize a reliable ad</a>
-                    <a href="#"><i class="far fa-comment"></i>Steps you can take to protect your privacy</a>
-                    <a href="#"><i class="far fa-comment"></i>What should I do if I'm a victim of scam?</a>
-                </div>
-            </div>
-        </div>
-
-        {{-- Sidebar (desktop) --}}
-        <aside class="ld-side">
-            <div class="ld-card">
-                <h3>Contact the advertiser</h3>
-                <button type="button" class="ld-btn ld-btn-primary" data-reveal>Show mobile number</button>
-                <button type="button" class="ld-btn ld-btn-green" data-whatsapp>WhatsApp</button>
-            </div>
-            <div class="ld-card" style="padding:12px">
-                <button type="button" class="ld-fav" id="ldFavBtn"><i class="far fa-heart"></i>Add to Favorites</button>
-            </div>
-            <div class="ld-card">
-                <p class="ld-report-text">We check all ads, but your help is great. Report it if the ad doesn't look fine. <a href="#" style="text-decoration:underline">Learn more</a></p>
-                <button type="button" class="ld-report" id="ldReport"><i class="far fa-flag"></i>Report this Ad</button>
-            </div>
-        </aside>
-    </div>
-
-    {{-- Nearby --}}
-    @if(isset($nearbyDistricts) && $nearbyDistricts->count())
-    <div class="ld-nearby">
-        <h3>Check out our listings in these nearby areas</h3>
-        <div class="ld-tags">
-            @foreach($nearbyDistricts as $d)<a class="ld-pill" href="{{ route('search', ['district_id' => $d->id]) }}">{{ $d->name }}</a>@endforeach
+        {{-- Sticky bar (mobile): must stay INSIDE .ld so it gets the colour variables and button reset --}}
+        <div class="ld-sticky">
+            <button type="button" class="ld-btn ld-btn-primary" data-reveal><i class="fas fa-phone"></i>&nbsp; Show
+                number</button>
+            <button type="button" class="ld-btn ld-btn-green" data-whatsapp><i class="fab fa-whatsapp"></i>&nbsp;
+                WhatsApp</button>
         </div>
     </div>
-    @endif
-
-    <div class="ld-legal">
-        <strong>Legal disclaimer</strong>
-        All ads are published independently by the advertiser, who is solely responsible for their content. {{ config('app.name') }} acts only as a listing platform and does not mediate, broker, or take part in any transaction between users.
-    </div>
-</div>
-
-<footer class="ld-footer">
-    <div class="ld-wrap">
-        <div style="font-size:1.4rem;font-weight:500">{{ config('app.name') }}</div>
-        <p>A classifieds platform where people publish their own ads independently.</p>
-        <div class="ld-footer-cols">
-            <div><b>Company</b><a href="#">About Us</a><a href="#">Partners</a><a href="#">Contact Us</a></div>
-            <div><b>Help</b><a href="#">Quick Answers</a><a href="#">Report</a><a href="#">Promote your ad</a></div>
-            <div><b>Editorial</b><a href="#">Blog</a><a href="#">Our experts</a></div>
-            <div><b>Legal</b><a href="#">Cookie</a><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a></div>
-        </div>
-    </div>
-</footer>
-</div>
-
-{{-- Sticky bar (mobile) --}}
-<div class="ld-sticky">
-    <button type="button" class="ld-btn ld-btn-primary" data-call>Call</button>
-    <button type="button" class="ld-btn ld-btn-green" data-whatsapp>WhatsApp</button>
-</div>
 @endsection
 
 @push('scripts')
-<script>
-(function () {
-    const images = @json($images);
-    let idx = 0;
-    const main = document.getElementById('ldMain');
-    const second = document.getElementById('ldSecond');
+    <script>
+        (function() {
+            const images = @json($images);
+            const waText = @json($waMessage);
+            let idx = 0;
+            const main = document.getElementById('ldMain');
+            const second = document.getElementById('ldSecond');
 
-    function show(i) {
-        if (!main || !images.length) return;
-        idx = (i + images.length) % images.length;
-        main.src = images[idx].url;
-        if (second && images.length > 1) second.src = images[(idx + 1) % images.length].url;
-    }
-    document.getElementById('ldPrev')?.addEventListener('click', () => show(idx - 1));
-    document.getElementById('ldNext')?.addEventListener('click', () => show(idx + 1));
-    second?.addEventListener('click', () => show(idx + 1));
+            function show(i) {
+                if (!main || !images.length) return;
+                idx = (i + images.length) % images.length;
+                main.src = images[idx].url;
+                if (second && images.length > 1) second.src = images[(idx + 1) % images.length].url;
+            }
+            document.getElementById('ldPrev')?.addEventListener('click', () => show(idx - 1));
+            document.getElementById('ldNext')?.addEventListener('click', () => show(idx + 1));
+            second?.addEventListener('click', () => show(idx + 1));
 
-    // contact
-    let cache = null;
-    const getContact = () => cache ? Promise.resolve(cache) :
-        fetch('{{ route('ads.contact', $ad) }}', {
-            method: 'POST',
-            headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' },
-        }).then(r => r.json()).then(d => (cache = d));
+            // contact
+            let cache = null;
+            const getContact = () => cache ? Promise.resolve(cache) :
+                fetch('{{ route('ads.contact', $ad) }}', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Accept': 'application/json'
+                    },
+                }).then(r => r.json()).then(d => (cache = d));
 
-    document.querySelectorAll('[data-whatsapp]').forEach(b => b.addEventListener('click', () =>
-        getContact().then(d => {
-            const n = (d.whatsapp || '').replace(/\D/g, '');
-            n ? window.open('https://wa.me/' + n, '_blank') : alert('WhatsApp number not available.');
-        })));
-    // "Show mobile number": first click reveals the number on the button, next click dials it
-    document.querySelectorAll('[data-reveal]').forEach(b => b.addEventListener('click', () => {
-        if (b.dataset.number) { window.location.href = 'tel:' + b.dataset.number; return; }
-        b.disabled = true;
-        getContact().then(d => {
-            const raw = (d.phone || d.whatsapp || '');
-            const n = raw.replace(/[^\d+]/g, '');
-            if (!n) { alert('Phone number not available.'); return; }
-            b.dataset.number = n;
-            b.innerHTML = '<i class="fas fa-phone"></i>&nbsp; ' + raw;
-        }).catch(() => alert('Something went wrong.')).finally(() => { b.disabled = false; });
-    }));
+            // WhatsApp with pre-filled message
+            document.querySelectorAll('[data-whatsapp]').forEach(b => b.addEventListener('click', () =>
+                getContact().then(d => {
+                    let n = (d.whatsapp || d.phone || '').replace(/\D/g, '');
+                    if (!n) {
+                        alert('WhatsApp number not available.');
+                        return;
+                    }
+                    if (n.length === 10) n = '91' + n; // add India country code if missing
+                    const url = 'https://wa.me/' + n + '?text=' + encodeURIComponent(waText);
+                    // On mobile, window.open after an async fetch can be blocked as a popup
+                    if (window.matchMedia('(max-width:900px)').matches) {
+                        window.location.href = url;
+                    } else {
+                        window.open(url, '_blank');
+                    }
+                }).catch(() => alert('Something went wrong.'))));
 
-    document.querySelectorAll('[data-call]').forEach(b => b.addEventListener('click', () =>
-        getContact().then(d => {
-            const n = (d.phone || d.whatsapp || '').replace(/[^\d+]/g, '');
-            n ? (window.location.href = 'tel:' + n) : alert('Phone number not available.');
-        })));
+            // "Show mobile number": first click reveals the number on the button, next click dials it
+            document.querySelectorAll('[data-reveal]').forEach(b => b.addEventListener('click', () => {
+                if (b.dataset.number) {
+                    window.location.href = 'tel:' + b.dataset.number;
+                    return;
+                }
+                b.disabled = true;
+                getContact().then(d => {
+                    const raw = (d.phone || d.whatsapp || '');
+                    const n = raw.replace(/[^\d+]/g, '');
+                    if (!n) {
+                        alert('Phone number not available.');
+                        return;
+                    }
+                    b.dataset.number = n;
+                    b.innerHTML = '<i class="fas fa-phone"></i>&nbsp; ' + raw;
+                }).catch(() => alert('Something went wrong.')).finally(() => {
+                    b.disabled = false;
+                });
+            }));
 
-    // favorites (local only)
-    const key = 'saved_ad_{{ $ad->id }}';
-    const heart = document.getElementById('ldHeart');
-    const favBtn = document.getElementById('ldFavBtn');
-    function paint(saved) {
-        heart?.classList.toggle('saved', saved);
-        heart.querySelector('i').className = saved ? 'fas fa-heart' : 'far fa-heart';
-        if (favBtn) favBtn.innerHTML = saved
-            ? '<i class="fas fa-heart" style="color:#ef4444"></i>Saved'
-            : '<i class="far fa-heart"></i>Add to Favorites';
-    }
-    let saved = false;
-    try { saved = localStorage.getItem(key) === '1'; } catch (e) {}
-    paint(saved);
-    function toggle() {
-        saved = !saved; paint(saved);
-        try { localStorage.setItem(key, saved ? '1' : '0'); } catch (e) {}
-    }
-    heart?.addEventListener('click', toggle);
-    favBtn?.addEventListener('click', toggle);
+            // favorites (local only)
+            const key = 'saved_ad_{{ $ad->id }}';
+            const heart = document.getElementById('ldHeart');
+            const favBtn = document.getElementById('ldFavBtn');
 
-    // report
-    document.getElementById('ldReport')?.addEventListener('click', () => {
-        const reason = prompt('Why are you reporting this ad?\n(Spam / Fake / Scam / Other)');
-        if (!reason) return;
-        fetch('{{ route('ads.report', $ad) }}', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
-            body: JSON.stringify({ reason }),
-        }).then(r => r.ok ? alert('Report submitted. Thank you.') : alert('Unable to submit report.'))
-          .catch(() => alert('Something went wrong.'));
-    });
-})();
-</script>
+            function paint(saved) {
+                heart?.classList.toggle('saved', saved);
+                if (heart) heart.querySelector('i').className = saved ? 'fas fa-heart' : 'far fa-heart';
+                if (favBtn) favBtn.innerHTML = saved ?
+                    '<i class="fas fa-heart" style="color:#ef4444"></i>Saved' :
+                    '<i class="far fa-heart"></i>Add to Favorites';
+            }
+            let saved = false;
+            try {
+                saved = localStorage.getItem(key) === '1';
+            } catch (e) {}
+            paint(saved);
+
+            function toggle() {
+                saved = !saved;
+                paint(saved);
+                try {
+                    localStorage.setItem(key, saved ? '1' : '0');
+                } catch (e) {}
+            }
+            heart?.addEventListener('click', toggle);
+            favBtn?.addEventListener('click', toggle);
+
+            // report
+            document.getElementById('ldReport')?.addEventListener('click', () => {
+                const reason = prompt('Why are you reporting this ad?\n(Spam / Fake / Scam / Other)');
+                if (!reason) return;
+                fetch('{{ route('ads.report', $ad) }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({
+                            reason
+                        }),
+                    }).then(r => r.ok ? alert('Report submitted. Thank you.') : alert(
+                        'Unable to submit report.'))
+                    .catch(() => alert('Something went wrong.'));
+            });
+        })();
+    </script>
 @endpush

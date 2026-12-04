@@ -16,6 +16,8 @@
     <link rel="icon" type="image/x-icon" href="{{ asset('assets/images/favicon.ico') }}">
     <link rel="manifest" href="{{ asset('assets/images/site.webmanifest') }}">
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <meta name="google-site-verification" content="Ux3LQvIX_oZu6OCUBJQ_9JfljykyvAdVB-E9OaWGu68" />
     <style>
         *,
@@ -52,42 +54,156 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* lets the sticky header stay on top for the whole page */
+        body {
+            height: auto;
+            min-height: 100%;
+        }
+
+        /* stops the page behind the drawer from scrolling */
+        html.sb-lock,
+        html.sb-lock body {
+            overflow: hidden;
+        }
+
+        /* ===================================================================
+           HEADER
+           desktop: logo + Log in / Post your ad
+           mobile : logo + menu button (everything else lives in the drawer)
+        =================================================================== */
         .main-header {
-            height: 90px;
-            background: var(--white);
-            /* White background */
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 32px;
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1.5px solid var(--border);
-            box-shadow: 0 2px 12px rgba(61, 31, 189, 0.06);
+            background: #fff;
+            box-shadow: 0 1px 0 #e7e3f5;
+            font-family: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
         }
 
-        .header-logo {
-            font-size: 1.4rem;
-            font-weight: 900;
-            color: var(--brand-purple);
-            text-decoration: none;
-            letter-spacing: 1px;
+        .ah-in {
+            max-width: 1500px;
+            min-height: 92px;
+            margin: 0 auto;
+            padding: 0 24px;
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 10px;
         }
 
-        .header-logo span {
-            color: rgba(255, 255, 255, 0.7);
+        .ah-logo {
+            font-size: 32px;
+            font-weight: 500;
+            line-height: 1;
+            letter-spacing: .02em;
+            text-transform: uppercase;
+            text-decoration: none;
+            white-space: nowrap;
+            color: #27187e;
         }
 
-        .header-actions {
+        .ah-logo b {
+            font-weight: 500;
+            color: #5a3df0;
+        }
+
+        .ah-logo i {
+            font-style: normal;
+            margin-left: 10px;
+            padding-left: 10px;
+            border-left: 1px solid #bdb7de;
+        }
+
+        .ah-nav {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 26px;
+            margin-left: auto;
         }
 
+        .ah-login {
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #27187e;
+        }
+
+        .ah-post {
+            height: 50px;
+            padding: 0 24px;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 12px;
+            background: #5a3df0;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .ah-post:hover {
+            background: #4929d8;
+        }
+
+        /* menu button (mobile only) */
+        .ah-burger {
+            display: none;
+            width: 46px;
+            height: 46px;
+            margin-left: auto;
+            border: 0;
+            border-radius: 14px;
+            background: #f1f4f9;
+            color: #27187e;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: background .2s, transform .2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .ah-burger:active {
+            transform: scale(.92);
+            background: #e6e9f4;
+        }
+
+        .ah-burger span {
+            display: block;
+            width: 20px;
+            height: 14px;
+            position: relative;
+        }
+
+        .ah-burger span::before,
+        .ah-burger span::after,
+        .ah-burger span i {
+            content: '';
+            position: absolute;
+            left: 0;
+            height: 2.4px;
+            border-radius: 2px;
+            background: currentColor;
+        }
+
+        .ah-burger span::before {
+            top: 0;
+            width: 20px;
+        }
+
+        .ah-burger span i {
+            top: 6px;
+            width: 14px;
+        }
+
+        .ah-burger span::after {
+            bottom: 0;
+            width: 20px;
+        }
+
+        /* ── Shared buttons ── */
         .header-btn {
             background: none;
             border: none;
@@ -101,6 +217,9 @@
             transition: background 0.2s;
         }
 
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
 
         .btn-login {
             display: flex;
@@ -121,7 +240,6 @@
         .btn-login:hover {
             background: var(--purple-bg);
         }
-
 
         .btn-post {
             display: flex;
@@ -146,130 +264,398 @@
             background: var(--purple-dark);
         }
 
-        .header-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        .mobile-hamburger {
-            display: none;
-        }
-
         /* ── Layout ── */
         .app-wrapper {
             display: flex;
-            min-height: calc(100vh - 64px);
+            min-height: calc(100vh - 92px);
         }
 
-        /* ── Sidebar ── */
-        .global-sidebar {
-            width: 260px;
-            background: var(--white);
-            border-right: 1.5px solid var(--border);
-            flex-shrink: 0;
-            position: sticky;
-            top: 64px;
-            height: calc(100vh - 64px);
-            overflow-y: auto;
-            z-index: 900;
-            transition: transform 0.3s ease;
-        }
-
-        /* Hide sidebar on desktop by default unless in account areas */
-        .no-sidebar .global-sidebar {
-            display: none;
-        }
-
-        .global-sidebar-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 9998;
-        }
-
-        .sidebar-content {
-            padding: 20px;
-        }
-
-        .sidebar-header-mobile {
-            display: none;
-            padding: 20px;
-            border-bottom: 1px solid var(--border);
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .sidebar-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 14px;
-            border-radius: 10px;
-            margin-bottom: 4px;
-            transition: 0.2s;
-        }
-
-        .sidebar-link:hover {
-            background: var(--orange-bg);
-            color: var(--orange);
-        }
-
-        .sidebar-link.active {
-            background: var(--orange);
-            color: #fff;
-        }
-
-        /* ── Main Area ── */
         .main-area {
             flex: 1;
             min-width: 0;
             position: relative;
         }
 
-        @media (max-width: 900px) {
-            .mobile-hamburger {
-                display: flex;
-            }
+        /* ===================================================================
+           SIDEBAR / DRAWER
+           desktop (dashboard pages): static column
+           mobile: slide-in drawer with backdrop, staggered items, swipe-to-close
+        =================================================================== */
+        .global-sidebar {
+            width: 276px;
+            background: #fff;
+            border-right: 1.5px solid #e7e3f5;
+            flex-shrink: 0;
+            position: sticky;
+            top: 92px;
+            height: calc(100vh - 92px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 900;
+            font-family: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
 
-            .desktop-logo {
+        /* hidden on desktop unless we're in an account area */
+        .no-sidebar .global-sidebar {
+            display: none;
+        }
+
+        .sb-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            background: rgba(24, 14, 70, .5);
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .35s ease, visibility 0s linear .35s;
+        }
+
+        .sb-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+            transition-delay: 0s;
+        }
+
+        .sb-top {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 18px 10px 22px;
+            flex-shrink: 0;
+        }
+
+        .sb-logo {
+            font-size: 23px;
+            font-weight: 500;
+            letter-spacing: .02em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #27187e;
+            white-space: nowrap;
+        }
+
+        .sb-logo b {
+            font-weight: 500;
+            color: #5a3df0;
+        }
+
+        .sb-logo i {
+            font-style: normal;
+            margin-left: 8px;
+            padding-left: 8px;
+            border-left: 1px solid #bdb7de;
+        }
+
+        .sb-close {
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: #f1f4f9;
+            color: #27187e;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .sb-close:hover {
+            background: #e6e9f4;
+        }
+
+        .sb-close:active {
+            transform: scale(.9);
+        }
+
+        .sb-scroll {
+            flex: 1;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 14px 16px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* user card / guest card */
+        .sb-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 10px;
+            color: #fff;
+            background: linear-gradient(135deg, #27187e 0%, #4b2ee0 60%, #6b48ff 100%);
+            box-shadow: 0 14px 30px rgba(75, 46, 224, .28);
+        }
+
+        .sb-card::after {
+            content: '';
+            position: absolute;
+            right: -40px;
+            top: -50px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .1);
+        }
+
+        .sb-user {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sb-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 255, 255, .2);
+            border: 2px solid rgba(255, 255, 255, .5);
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .sb-user div {
+            min-width: 0;
+        }
+
+        .sb-user b {
+            display: block;
+            font-size: 17px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sb-user small {
+            display: block;
+            margin-top: 2px;
+            font-size: 12.5px;
+            opacity: .8;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sb-guest-t {
+            position: relative;
+            z-index: 1;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .sb-guest-s {
+            position: relative;
+            z-index: 1;
+            margin: 4px 0 14px;
+            font-size: 13px;
+            opacity: .85;
+        }
+
+        .sb-btns {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .sb-btn {
+            height: 46px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 14.5px;
+            font-weight: 800;
+            letter-spacing: .02em;
+            text-transform: uppercase;
+            transition: transform .15s, background .2s;
+        }
+
+        .sb-btn:active {
+            transform: scale(.96);
+        }
+
+        .sb-btn.ghost {
+            border: 1.5px solid rgba(255, 255, 255, .7);
+            color: #fff;
+        }
+
+        .sb-btn.ghost:hover {
+            background: rgba(255, 255, 255, .15);
+        }
+
+        .sb-btn.solid {
+            background: #fff;
+            color: #4b2ee0;
+        }
+
+        .sb-label {
+            padding: 14px 8px 4px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: #9a94b8;
+        }
+
+        .sb-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 54px;
+            padding: 8px 12px 8px 10px;
+            border-radius: 16px;
+            color: #1b1550;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .2s, color .2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .sb-link:hover {
+            background: #f4f1ff;
+        }
+
+        .sb-link:active {
+            background: #ece9ff;
+        }
+
+        .sb-ic {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: #f1f0fb;
+            color: #5a3df0;
+            transition: background .2s, color .2s, transform .25s;
+        }
+
+        .sb-link:hover .sb-ic {
+            transform: scale(1.08) rotate(-4deg);
+        }
+
+        .sb-chev {
+            margin-left: auto;
+            color: #b4aed3;
+            opacity: 0;
+            transform: translateX(-6px);
+            transition: opacity .2s, transform .2s;
+        }
+
+        .sb-link:hover .sb-chev {
+            opacity: 1;
+            transform: none;
+        }
+
+        .sb-link.active {
+            background: #ece9ff;
+            color: #3a22b8;
+            font-weight: 800;
+        }
+
+        .sb-link.active .sb-ic {
+            background: #5a3df0;
+            color: #fff;
+            box-shadow: 0 6px 14px rgba(90, 61, 240, .35);
+        }
+
+        .sb-link.active::before {
+            content: '';
+            position: absolute;
+            left: -16px;
+            top: 12px;
+            bottom: 12px;
+            width: 5px;
+            border-radius: 0 6px 6px 0;
+            background: #5a3df0;
+        }
+
+        .sb-link.cta {
+            margin-top: 6px;
+            background: #5a3df0;
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .sb-link.cta .sb-ic {
+            background: rgba(255, 255, 255, .2);
+            color: #fff;
+        }
+
+        .sb-link.cta:hover {
+            background: #4929d8;
+        }
+
+        .sb-foot {
+            flex-shrink: 0;
+            padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+            border-top: 1px solid #efecf8;
+        }
+
+        .sb-logout {
+            width: 100%;
+            height: 50px;
+            border: 0;
+            border-radius: 16px;
+            background: #fdecf0;
+            color: var(--danger);
+            font: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background .2s, transform .15s;
+        }
+
+        .sb-logout:hover {
+            background: #fadbe4;
+        }
+
+        .sb-logout:active {
+            transform: scale(.97);
+        }
+
+        .sb-copy {
+            text-align: center;
+            font-size: 12px;
+            color: #9a94b8;
+            font-weight: 600;
+        }
+
+        /* desktop static sidebar: no drawer chrome, no entrance animation */
+        @media (min-width: 861px) {
+            .sb-card.is-guest {
                 display: none;
             }
 
-            .global-sidebar {
-                display: block !important;
-                position: fixed;
-                top: 0;
-                left: 0;
-                height: 100vh;
-                z-index: 9999;
-                transform: translateX(-100%);
-                box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+            .sb-link.active::before {
+                left: -16px;
             }
-
-            .global-sidebar.active {
-                transform: translateX(0);
-            }
-
-            .global-sidebar-overlay.active {
-                display: block;
-            }
-
-            .sidebar-header-mobile {
-                display: flex;
-            }
-
-            .no-sidebar .global-sidebar {
-                display: block;
-            }
-
-            /* Still need it for hamburger menu */
         }
 
-        /* ── Search Overlay ── */
+        /* ── Search Overlay (kept as before) ── */
         .search-overlay {
             position: fixed;
             top: -100%;
@@ -357,164 +743,120 @@
             border: 1px solid #f5c6c6;
         }
 
-        /* ===== BOTTOM NAV (MOBILE) ===== */
-        .sv-bottom-nav {
-            display: none;
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 10000;
-            grid-template-columns: repeat(5, 1fr);
-            align-items: end;
-            padding: 6px 8px calc(10px + env(safe-area-inset-bottom, 0px));
-            background: #fff;
-            border-top: 1px solid #ede8f8;
-            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
-            /* Fix: keep the bar truly pinned to the visual bottom edge and
-               allow it to be hidden smoothly instead of getting shoved up
-               by the browser when the soft keyboard opens. */
-            transform: translateY(0);
-            transition: transform 0.25s ease;
-            will-change: transform;
+        /* ===== MEDIUM SCREENS ===== */
+        @media (max-width: 1180px) {
+            .ah-logo {
+                font-size: 26px;
+            }
+
+            .ah-nav {
+                gap: 16px;
+            }
         }
 
-        /* Applied via JS while an input/textarea has focus (keyboard open),
-           or when the visual viewport shrinks noticeably on mobile. Slides
-           the bar fully off-screen instead of letting it float mid-page. */
-        .sv-bottom-nav.sv-nav-hidden {
-            transform: translateY(110%);
-        }
+        /* ===== MOBILE: compact header + drawer ===== */
+        @media (max-width: 860px) {
+            .ah-in {
+                min-height: 64px;
+                padding: 8px 14px;
+            }
 
-        .sv-bottom-nav.sv-nav-guest {
-            grid-template-columns: repeat(3, 1fr);
-        }
+            .ah-logo {
+                font-size: 22px;
+            }
 
-        .sv-nav-item {
-            text-align: center;
-            color: #9b94af;
-            font-size: 10px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            padding: 4px 0;
-            text-decoration: none;
-        }
+            .ah-logo i {
+                margin-left: 7px;
+                padding-left: 7px;
+            }
 
-        .sv-nav-item svg {
-            margin: 0 auto 4px;
-            display: block;
-        }
+            .ah-nav {
+                display: none;
+            }
 
-        .sv-nav-item.active {
-            color: var(--brand-purple);
-        }
-
-        .sv-nav-item:hover {
-            color: var(--brand-purple);
-        }
-
-        /* Any nav item that is currently active is promoted into this
-           floating column layout so its circle centers reliably above
-           its own label, wherever it sits in the bar. */
-        .sv-nav-item-elevated {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        /* The single floating circle — it appears on whichever tab is
-           active. Not tied to any one tab; it "moves" simply because
-           each page renders it on its own active item. */
-        .sv-tab-fab {
-            width: 60px;
-            height: 60px;
-            margin: -35px 0 4px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            background: linear-gradient(135deg, #6c49ff, #4a27da);
-            box-shadow: 0 14px 28px rgba(74, 39, 218, 0.28);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .sv-tab-fab:hover {
-            transform: scale(1.12);
-            box-shadow: 0 18px 36px rgba(74, 39, 218, 0.35);
-        }
-
-        .sv-tab-fab svg {
-            margin: 0;
-        }
-
-        @media (max-width: 768px) {
-            .sv-bottom-nav {
-                display: grid;
+            .ah-burger {
+                display: inline-flex;
             }
 
             .app-wrapper {
-                padding-bottom: 76px;
+                min-height: calc(100vh - 64px);
             }
 
-            .main-area {
-                padding-bottom: 76px;
+            .sb-top {
+                display: flex;
+            }
+
+            .global-sidebar,
+            .no-sidebar .global-sidebar {
+                display: flex !important;
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                height: 100vh;
+                height: 100dvh;
+                width: min(86vw, 336px);
+                border: 0;
+                border-radius: 0 30px 30px 0;
+                z-index: 9999;
+                transform: translateX(-104%);
+                visibility: hidden;
+                box-shadow: none;
+                transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease, visibility 0s linear .45s;
+                will-change: transform;
+            }
+
+            .global-sidebar.active {
+                transform: translateX(0);
+                visibility: visible;
+                box-shadow: 28px 0 70px rgba(24, 14, 70, .4);
+                transition-delay: 0s;
+            }
+
+            /* staggered entrance for every row */
+            .sb-item {
+                opacity: 0;
+                transform: translateX(-18px);
+            }
+
+            .global-sidebar.active .sb-item {
+                opacity: 1;
+                transform: none;
+                transition: opacity .45s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
+                transition-delay: calc(var(--i, 0) * 45ms + 140ms);
+            }
+
+            .global-sidebar.active .sb-close svg {
+                animation: sbSpin .6s cubic-bezier(.22, 1, .36, 1) .2s both;
+            }
+
+            .sb-link.active::before {
+                left: -16px;
             }
         }
 
-        @media (min-width: 769px) {
-            .sv-bottom-nav {
-                display: none !important;
+        @keyframes sbSpin {
+            from {
+                opacity: 0;
+                transform: rotate(-120deg) scale(.4);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
             }
         }
 
-        /* ===== HEADER — RESPONSIVE ===== */
-        @media (max-width: 768px) {
-            .main-header {
-                height: 90px;
-                padding: 0 22px;
-            }
+        @media (prefers-reduced-motion: reduce) {
 
-            .header-logo {
-                font-size: 1.15rem;
-                gap: 6px;
-            }
-
-            .header-logo svg {
-                width: 22px;
-                height: 18px;
-            }
-
-            .header-actions {
-                gap: 8px;
-            }
-
-            /* Only the Post Ad button shows on mobile — login/dashboard
-               button is reachable from the bottom nav / sidebar instead. */
-            .header-auth-btn {
-                display: none !important;
-            }
-
-            .btn-post {
-                padding: 9px 14px;
-                font-size: 12px;
-            }
-        }
-
-        @media (max-width: 380px) {
-            .header-logo {
-                font-size: 1rem;
-            }
-
-            .btn-post {
-                padding: 8px 10px;
-                font-size: 0;
-                gap: 0;
-            }
-
-            .btn-post svg {
-                width: 18px;
-                height: 18px;
+            .global-sidebar,
+            .sb-backdrop,
+            .sb-item,
+            .global-sidebar.active .sb-item,
+            .global-sidebar.active .sb-close svg {
+                transition-duration: .01s !important;
+                transition-delay: 0s !important;
+                animation: none !important;
             }
         }
     </style>
@@ -527,95 +869,167 @@
 <body
     class="{{ (request()->is('dashboard') || request()->is('private/*') || request()->is('ads/create') || request()->is('ads/*/edit')) && auth()->check() ? 'has-sidebar' : 'no-sidebar' }}">
 
-    <!-- Replace your existing <header> with this -->
     <header class="main-header">
-        <a href="{{ route('home') }}" class="header-logo">
-            <svg width="26" height="22" viewBox="0 0 26 22" fill="var(--brand-purple)"
-                xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 18L4 7L9 12L13 2L17 12L22 7L25 18H1Z" />
-                <rect x="1" y="19" width="24" height="3" rx="1.5" />
-            </svg>
-            DEEP
-        </a>
+        <div class="ah-in">
+            <a href="{{ route('home') }}" class="ah-logo">Deep<b>Escorts</b><i>IN</i></a>
 
-        <div class="header-actions">
-            @auth
-                <a href="{{ url('/dashboard') }}" class="btn-login header-auth-btn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.2">
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-                    </svg>
-                    DASHBOARD
-                </a>
-            @else
-                <a href="{{ route('login') }}" class="btn-login header-auth-btn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.2">
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-                    </svg>
-                    LOGIN
-                </a>
-            @endauth
-            <a href="{{ route('ads.create') }}" class="btn-post">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5">
-                    <line x1="22" y1="2" x2="11" y2="13" />
-                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                </svg>
-                POST YOUR ADS
-            </a>
+            <nav class="ah-nav">
+                @auth
+                    <a class="ah-login" href="{{ url('/dashboard') }}">Dashboard</a>
+                @else
+                    <a class="ah-login" href="{{ route('login') }}">Log in</a>
+                @endauth
+                <a class="ah-post" href="{{ route('ads.create') }}">Post your ad</a>
+            </nav>
+
+            <button type="button" class="ah-burger" id="openSidebarBtn" aria-label="Open menu"
+                aria-controls="globalSidebar" aria-expanded="false">
+                <span><i></i></span>
+            </button>
         </div>
     </header>
 
     <div class="app-wrapper">
-        <div class="sidebar-overlay" id="sidebarOverlay"></div>
-        <aside class="global-sidebar" id="globalSidebar">
-            <div class="sidebar-header-mobile">
-                <a href="{{ route('home') }}"
-                    style="color: var(--orange); text-decoration: none; font-size: 20px; font-weight: 900;">Deep
-                    Escorts</a>
-                <button class="global-sidebar-close" id="closeSidebar">&times;</button>
+        <div class="sb-backdrop" id="sidebarOverlay"></div>
+
+        <aside class="global-sidebar" id="globalSidebar" aria-label="Main menu">
+            <div class="sb-top">
+                <a href="{{ route('home') }}" class="sb-logo">Deep<b>Escorts</b><i>IN</i></a>
+                <button type="button" class="sb-close" id="closeSidebar" aria-label="Close menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.4" stroke-linecap="round">
+                        <path d="M5 5l14 14M19 5 5 19" />
+                    </svg>
+                </button>
             </div>
-            <div class="sidebar-content">
+
+            <div class="sb-scroll">
                 @auth
-                    <div style="padding: 0 16px 20px; border-bottom: 1.5px solid var(--border); margin-bottom: 20px;">
-                        <div style="font-size: 14px; font-weight: 900; color: var(--text);">{{ auth()->user()->name }}
-                        </div>
-                        <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">{{ auth()->user()->email }}
+                    <div class="sb-card sb-item" style="--i:0">
+                        <div class="sb-user">
+                            <span class="sb-avatar">{{ strtoupper(mb_substr(auth()->user()->name ?? 'U', 0, 1)) }}</span>
+                            <div>
+                                <b>{{ auth()->user()->name }}</b>
+                                <small>{{ auth()->user()->email }}</small>
+                            </div>
                         </div>
                     </div>
-                    <a href="{{ route('dashboard') }}"
-                        class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">📊 Dashboard</a>
-                    <a href="{{ route('ads.index') }}"
-                        class="sidebar-link {{ request()->routeIs('ads.index') ? 'active' : '' }}">📋 My Ads</a>
-                    <a href="{{ route('profile.billing') }}"
-                        class="sidebar-link {{ request()->routeIs('profile.billing') ? 'active' : '' }}">🧾 Billing
-                        History</a>
-                    <a href="{{ route('ads.create') }}"
-                        class="sidebar-link {{ request()->routeIs('ads.create') ? 'active' : '' }}">➕ Post New Ad</a>
-                    <div style="height: 1.5px; background: var(--border); margin: 20px 0;"></div>
+                @else
+                    <div class="sb-card is-guest sb-item" style="--i:0">
+                        <div class="sb-guest-t">Welcome to Deep Escorts</div>
+                        <p class="sb-guest-s">Log in or create a free account to post your ads.</p>
+                        <div class="sb-btns">
+                            <a href="{{ route('login') }}" class="sb-btn ghost">Log in</a>
+                            <a href="{{ route('register') }}" class="sb-btn solid">Sign up</a>
+                        </div>
+                    </div>
                 @endauth
 
-                <a href="{{ route('home') }}" class="sidebar-link {{ request()->routeIs('home') ? 'active' : '' }}">🏠
-                    Home</a>
-                <a href="{{ route('search') }}"
-                    class="sidebar-link {{ request()->routeIs('search') ? 'active' : '' }}">🔍 Browse Ads</a>
+                <div class="sb-label sb-item" style="--i:1">Menu</div>
 
-                @guest
-                    <div style="height: 1.5px; background: var(--border); margin: 20px 0;"></div>
-                    <a href="{{ route('login') }}" class="sidebar-link">🔑 Login</a>
-                    <a href="{{ route('register') }}" class="sidebar-link">📝 Register</a>
-                @endguest
+                <a href="{{ route('home') }}" class="sb-link sb-item {{ request()->routeIs('home') ? 'active' : '' }}"
+                    style="--i:2">
+                    <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                            <path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5Z" />
+                        </svg></span>
+                    <span>Home</span>
+                    <svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                        <path d="m9 6 6 6-6 6" />
+                    </svg>
+                </a>
+
+                <a href="{{ route('search') }}"
+                    class="sb-link sb-item {{ request()->routeIs('search') ? 'active' : '' }}" style="--i:3">
+                    <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="m21 21-4.35-4.35" />
+                        </svg></span>
+                    <span>Browse Ads</span>
+                    <svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                        <path d="m9 6 6 6-6 6" />
+                    </svg>
+                </a>
 
                 @auth
-                    <form method="POST" action="{{ route('logout') }}" style="margin-top: 20px;">
+                    <div class="sb-label sb-item" style="--i:4">My account</div>
+
+                    <a href="{{ route('dashboard') }}"
+                        class="sb-link sb-item {{ request()->routeIs('dashboard') ? 'active' : '' }}" style="--i:5">
+                        <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                                <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                                <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                                <rect x="3" y="16" width="7" height="5" rx="1.5" />
+                            </svg></span>
+                        <span>Dashboard</span>
+                        <svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                            <path d="m9 6 6 6-6 6" />
+                        </svg>
+                    </a>
+
+                    <a href="{{ route('ads.index') }}"
+                        class="sb-link sb-item {{ request()->routeIs('ads.index') ? 'active' : '' }}" style="--i:6">
+                        <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <path d="M8 6h12M8 12h12M8 18h12" />
+                                <path d="M4 6h.01M4 12h.01M4 18h.01" />
+                            </svg></span>
+                        <span>My Ads</span>
+                        <svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                            <path d="m9 6 6 6-6 6" />
+                        </svg>
+                    </a>
+
+                    <a href="{{ route('profile.billing') }}"
+                        class="sb-link sb-item {{ request()->routeIs('profile.billing') ? 'active' : '' }}"
+                        style="--i:7">
+                        <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
+                                <path d="M9 8h6M9 12h6" />
+                            </svg></span>
+                        <span>Billing History</span>
+                        <svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                            <path d="m9 6 6 6-6 6" />
+                        </svg>
+                    </a>
+                @endauth
+
+                <a href="{{ route('ads.create') }}"
+                    class="sb-link cta sb-item {{ request()->routeIs('ads.create') ? 'active' : '' }}" style="--i:8">
+                    <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 2 11 13" />
+                            <path d="M22 2 15 22l-4-9-9-4Z" />
+                        </svg></span>
+                    <span>Post your ad</span>
+                </a>
+            </div>
+
+            <div class="sb-foot sb-item" style="--i:9">
+                @auth
+                    <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="sidebar-link"
-                            style="width: 100%; background: none; border: none; cursor: pointer; color: var(--danger); text-align: left;">🚪
-                            Logout</button>
+                        <button type="submit" class="sb-logout">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <path d="m16 17 5-5-5-5M21 12H9" />
+                            </svg>
+                            Log out
+                        </button>
                     </form>
+                @else
+                    <div class="sb-copy">© {{ date('Y') }} Deep Escorts</div>
                 @endauth
             </div>
         </aside>
@@ -623,7 +1037,7 @@
         <main class="main-area">
             @if (session('success'))
                 <div
-                    style="position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:9999;min-width:280px;max-width:90vw">
+                    style="position:fixed;top:100px;left:50%;transform:translateX(-50%);z-index:9999;min-width:280px;max-width:90vw">
                     <div class="alert alert-success">{{ session('success') }}</div>
                 </div>
                 <script>
@@ -634,124 +1048,6 @@
             @yield('content')
         </main>
     </div>
-
-    {{-- ===== BOTTOM NAVIGATION (Mobile) ===== --}}
-    <nav class="sv-bottom-nav {{ auth()->check() ? '' : 'sv-nav-guest' }}" id="svBottomNav" aria-label="Bottom mobile navigation">
-        <a class="sv-nav-item {{ request()->routeIs('home') ? 'active sv-nav-item-elevated' : '' }}"
-            href="{{ route('home') }}">
-            @if (request()->routeIs('home'))
-                <div class="sv-tab-fab" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M3 11.5 12 4l9 7.5V21h-6v-5H9v5H3z" />
-                    </svg>
-                </div>
-            @else
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M3 11.5 12 4l9 7.5V21h-6v-5H9v5H3z" />
-                </svg>
-            @endif
-            Home
-        </a>
-        <a class="sv-nav-item {{ request()->routeIs('search') ? 'active sv-nav-item-elevated' : '' }}"
-            href="{{ route('search') }}">
-            @if (request()->routeIs('search'))
-                <div class="sv-tab-fab" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.5" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7" />
-                        <path d="m21 21-4.35-4.35" />
-                    </svg>
-                </div>
-            @else
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="m21 21-4.35-4.35" />
-                </svg>
-            @endif
-            Search
-        </a>
-
-        @auth
-            <a class="sv-nav-item {{ request()->routeIs('ads.create') ? 'active sv-nav-item-elevated' : '' }}"
-                href="{{ route('ads.create') }}">
-                @if (request()->routeIs('ads.create'))
-                    <div class="sv-tab-fab" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path d="M22 2 11 13" />
-                            <path d="M22 2 15 22l-4-9-9-4Z" />
-                        </svg>
-                    </div>
-                @else
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" aria-hidden="true">
-                        <path d="M22 2 11 13" />
-                        <path d="M22 2 15 22l-4-9-9-4Z" />
-                    </svg>
-                @endif
-                Post Ad
-            </a>
-            <a class="sv-nav-item {{ request()->routeIs('ads.index') ? 'active sv-nav-item-elevated' : '' }}"
-                href="{{ route('ads.index') }}">
-                @if (request()->routeIs('ads.index'))
-                    <div class="sv-tab-fab" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.5" aria-hidden="true">
-                            <path d="M8 6h12M8 12h12M8 18h12" />
-                            <path d="M4 6h.01M4 12h.01M4 18h.01" />
-                        </svg>
-                    </div>
-                @else
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" aria-hidden="true">
-                        <path d="M8 6h12M8 12h12M8 18h12" />
-                        <path d="M4 6h.01M4 12h.01M4 18h.01" />
-                    </svg>
-                @endif
-                My Ads
-            </a>
-            <a class="sv-nav-item {{ request()->routeIs('dashboard') ? 'active sv-nav-item-elevated' : '' }}"
-                href="{{ route('dashboard') }}">
-                @if (request()->routeIs('dashboard'))
-                    <div class="sv-tab-fab" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.5" aria-hidden="true">
-                            <path d="M20 21a8 8 0 0 0-16 0" />
-                            <circle cx="12" cy="8" r="4" />
-                        </svg>
-                    </div>
-                @else
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" aria-hidden="true">
-                        <path d="M20 21a8 8 0 0 0-16 0" />
-                        <circle cx="12" cy="8" r="4" />
-                    </svg>
-                @endif
-                Profile
-            </a>
-        @else
-            <a class="sv-nav-item {{ request()->routeIs('login') ? 'active sv-nav-item-elevated' : '' }}"
-                href="{{ route('login') }}">
-                @if (request()->routeIs('login'))
-                    <div class="sv-tab-fab" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.5" aria-hidden="true">
-                            <path d="M20 21a8 8 0 0 0-16 0" />
-                            <circle cx="12" cy="8" r="4" />
-                        </svg>
-                    </div>
-                @else
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" aria-hidden="true">
-                        <path d="M20 21a8 8 0 0 0-16 0" />
-                        <circle cx="12" cy="8" r="4" />
-                    </svg>
-                @endif
-                Login
-            </a>
-        @endauth
-    </nav>
 
     <!-- Search Overlay -->
     <div class="search-overlay" id="searchOverlay">
@@ -803,96 +1099,128 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const sidebar = document.getElementById('globalSidebar');
-            const overlay = document.getElementById('sidebarOverlay');
-            const searchOverlay = document.getElementById('searchOverlay');
-            const closeSearch = document.getElementById('closeSearch');
+            var sidebar = document.getElementById('globalSidebar');
+            var backdrop = document.getElementById('sidebarOverlay');
+            var burger = document.getElementById('openSidebarBtn');
+            var closeBtn = document.getElementById('closeSidebar');
+            var searchOverlay = document.getElementById('searchOverlay');
+            var closeSearch = document.getElementById('closeSearch');
+            var mobile = window.matchMedia('(max-width: 860px)');
+            var lastFocus = null;
 
-            window.openSidebar = function(e) {
-                if (e) e.preventDefault();
+            /* ---------- drawer ---------- */
+            function openDrawer() {
+                if (!mobile.matches) return;
+                lastFocus = document.activeElement;
+                sidebar.style.transform = '';
                 sidebar.classList.add('active');
-                overlay.classList.add('active');
-            };
+                backdrop.classList.add('active');
+                document.documentElement.classList.add('sb-lock');
+                if (burger) burger.setAttribute('aria-expanded', 'true');
+                setTimeout(function() {
+                    if (closeBtn) closeBtn.focus({
+                        preventScroll: true
+                    });
+                }, 380);
+            }
 
+            function closeDrawer() {
+                sidebar.classList.remove('active');
+                backdrop.classList.remove('active');
+                backdrop.style.opacity = '';
+                document.documentElement.classList.remove('sb-lock');
+                if (burger) burger.setAttribute('aria-expanded', 'false');
+                if (lastFocus && lastFocus.focus) lastFocus.focus({
+                    preventScroll: true
+                });
+            }
+
+            // kept for any page that calls them directly
+            window.openSidebar = function(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                openDrawer();
+            };
+            window.closeSidebar = closeDrawer;
+
+            if (burger) burger.addEventListener('click', openDrawer);
+            if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+            if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && sidebar.classList.contains('active')) closeDrawer();
+            });
+
+            // close after tapping a link (page is about to change)
+            sidebar.addEventListener('click', function(e) {
+                var a = e.target.closest('a[href]');
+                if (a && sidebar.classList.contains('active')) {
+                    backdrop.classList.remove('active');
+                    document.documentElement.classList.remove('sb-lock');
+                }
+            });
+
+            // leaving mobile width resets everything
+            function onBreakpoint() {
+                if (!mobile.matches) {
+                    sidebar.classList.remove('active');
+                    backdrop.classList.remove('active');
+                    sidebar.style.transform = '';
+                    document.documentElement.classList.remove('sb-lock');
+                }
+            }
+            if (mobile.addEventListener) mobile.addEventListener('change', onBreakpoint);
+            else mobile.addListener(onBreakpoint);
+
+            /* ---------- swipe left to close (drawer follows the finger) ---------- */
+            var startX = 0,
+                dx = 0,
+                dragging = false;
+
+            sidebar.addEventListener('touchstart', function(e) {
+                if (!sidebar.classList.contains('active')) return;
+                startX = e.touches[0].clientX;
+                dx = 0;
+                dragging = true;
+                sidebar.style.transition = 'none';
+            }, {
+                passive: true
+            });
+
+            sidebar.addEventListener('touchmove', function(e) {
+                if (!dragging) return;
+                dx = Math.min(0, e.touches[0].clientX - startX);
+                sidebar.style.transform = 'translateX(' + dx + 'px)';
+                backdrop.style.opacity = String(Math.max(0, 1 + dx / sidebar.offsetWidth));
+            }, {
+                passive: true
+            });
+
+            sidebar.addEventListener('touchend', function() {
+                if (!dragging) return;
+                dragging = false;
+                sidebar.style.transition = '';
+                if (dx < -70) {
+                    sidebar.style.transform = 'translateX(-104%)';
+                    closeDrawer();
+                    setTimeout(function() {
+                        sidebar.style.transform = '';
+                    }, 480);
+                } else {
+                    sidebar.style.transform = '';
+                    backdrop.style.opacity = '';
+                }
+            });
+
+            /* ---------- search overlay (unchanged) ---------- */
             window.openSearch = function(e) {
                 if (e) e.preventDefault();
                 searchOverlay.classList.add('active');
             };
 
-            function closeSidebar() {
-                sidebar.classList.remove('active');
-                overlay.classList.remove('active');
-            }
-
             function closeSearchOverlay() {
                 searchOverlay.classList.remove('active');
             }
-
-            if (overlay) overlay.addEventListener('click', closeSidebar);
             if (closeSearch) closeSearch.addEventListener('click', closeSearchOverlay);
-
-            const closeSidebarBtn = document.getElementById('closeSidebar');
-            if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
-
-            // ===== FIX: bottom nav floating up when mobile keyboard opens =====
-            // position:fixed is anchored to the layout viewport, which mobile
-            // browsers resize/shift when the on-screen keyboard appears — that's
-            // what makes the bar look like it "jumps" instead of staying put.
-            // We hide it completely while any text field has focus, and bring
-            // it back once focus leaves / the viewport returns to full height.
-            const bottomNav = document.getElementById('svBottomNav');
-
-            function isTextInput(el) {
-                if (!el) return false;
-                const tag = el.tagName;
-                if (tag === 'TEXTAREA') return true;
-                if (el.isContentEditable) return true;
-                if (tag === 'INPUT') {
-                    const type = (el.getAttribute('type') || 'text').toLowerCase();
-                    return !['button', 'submit', 'checkbox', 'radio', 'range', 'file', 'color', 'reset'].includes(type);
-                }
-                return false;
-            }
-
-            if (bottomNav) {
-                document.addEventListener('focusin', function(e) {
-                    if (isTextInput(e.target)) {
-                        bottomNav.classList.add('sv-nav-hidden');
-                    }
-                });
-
-                document.addEventListener('focusout', function(e) {
-                    if (isTextInput(e.target)) {
-                        // Small delay avoids a flicker when focus moves
-                        // straight from one field to another.
-                        setTimeout(() => {
-                            const active = document.activeElement;
-                            if (!isTextInput(active)) {
-                                bottomNav.classList.remove('sv-nav-hidden');
-                            }
-                        }, 50);
-                    }
-                });
-
-                // Backup: some mobile browsers (esp. Android Chrome / in-app
-                // webviews) don't reliably fire focus/blur in all cases, but
-                // do shrink window.visualViewport when the keyboard opens.
-                if (window.visualViewport) {
-                    let baseHeight = window.visualViewport.height;
-                    window.visualViewport.addEventListener('resize', function() {
-                        const shrink = baseHeight - window.visualViewport.height;
-                        // Keyboard opening typically shrinks the visual
-                        // viewport by 150px+; anything less is likely just
-                        // address-bar show/hide, not a keyboard.
-                        if (shrink > 150) {
-                            bottomNav.classList.add('sv-nav-hidden');
-                        } else if (!isTextInput(document.activeElement)) {
-                            bottomNav.classList.remove('sv-nav-hidden');
-                            baseHeight = window.visualViewport.height;
-                        }
-                    });
-                }
-            }
         });
     </script>
     @stack('scripts')

@@ -57,6 +57,13 @@
 
     .sv-nav { justify-self: end; display: flex; align-items: center; gap: 26px; }
     .sv-nav a.sv-login { font-size: 18px; font-weight: 700; text-transform: uppercase; color: var(--navy); }
+    .sv-burger { display: none; width: 46px; height: 46px; border: 0; border-radius: 14px; background: var(--field); color: var(--navy); align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .2s, background .2s; }
+    .sv-burger:active { transform: scale(.92); background: #e6e9f4; }
+    .sv-burger span { display: block; position: relative; width: 20px; height: 14px; }
+    .sv-burger span::before, .sv-burger span::after, .sv-burger span i { content: ''; position: absolute; left: 0; height: 2.4px; border-radius: 2px; background: currentColor; }
+    .sv-burger span::before { top: 0; width: 20px; }
+    .sv-burger span i { top: 6px; width: 14px; }
+    .sv-burger span::after { bottom: 0; width: 20px; }
     .sv-post { height: 50px; padding: 0 24px; border-radius: 12px; background: var(--p); color: #fff !important; display: inline-flex; align-items: center; font-size: 16px; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
     .sv-post:hover { background: var(--p-dark); }
 
@@ -98,11 +105,11 @@
     .sv-sugg-none { padding: 18px; text-align: center; color: var(--muted); }
 
     /* ═════════ PAGE ═════════ */
-    .sv-wrap { max-width: 1380px; margin: 0 auto; padding: 0 24px 70px; }
+    .sv-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px 70px; }
     .sv-crumb { display: flex; align-items: center; gap: 12px; padding: 22px 4px 20px; font-size: 16px; font-weight: 600; color: var(--navy); }
     .sv-crumb svg { color: var(--muted); }
 
-    .sv-main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 30px; align-items: start; }
+    .sv-main { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 26px; align-items: start; }
     .sv-main > *, .sv-ad, .sv-ad-body, .sv-rbar { min-width: 0; }
     .sv-wrap { overflow-x: clip; }
 
@@ -128,35 +135,35 @@
     .sv-pill-clear { height: 36px; padding: 0 6px; font-size: 13.5px; font-weight: 700; color: var(--p); text-decoration: underline; }
 
     /* ═════════ AD CARDS ═════════ */
-    .sv-list { display: flex; flex-direction: column; gap: 26px; transition: opacity .2s; }
+    .sv-list { display: flex; flex-direction: column; gap: 18px; transition: opacity .2s; }
     .sv-list.loading { opacity: .45; pointer-events: none; }
 
-    /* normal card: white */
-    .sv-ad { position: relative; display: flex; min-height: 356px; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 6px 26px rgba(60, 40, 160, .09); transition: transform .18s, box-shadow .18s; }
-    .sv-ad:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(60, 40, 160, .17); }
-    .sv-ad-img { position: relative; flex: 0 0 240px; background: linear-gradient(160deg, #ddd5fb, #cfc6f6); }
+/* horizontal cards (compact for laptop screens) */
+    .sv-ad { position: relative; display: flex; min-height: 226px; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 5px 20px rgba(60, 40, 160, .09); transition: transform .18s, box-shadow .18s; }
+    .sv-ad:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(60, 40, 160, .17); }
+    .sv-ad-img { position: relative; flex: 0 0 190px; background: linear-gradient(160deg, #ddd5fb, #cfc6f6); }
     .sv-ad-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .sv-ad-none { position: absolute; inset: 0; display: grid; place-items: center; color: #8f84c9; font-weight: 600; }
-    .sv-ad-badge { position: absolute; left: 14px; bottom: 14px; z-index: 2; padding: 12px 20px; border-radius: 12px; background: var(--p); color: #fff; font-size: 20px; font-weight: 700; text-transform: uppercase; }
+    .sv-ad-none { position: absolute; inset: 0; display: grid; place-items: center; color: #8f84c9; font-weight: 600; font-size: 14px; }
+    .sv-ad-badge { position: absolute; left: 10px; bottom: 10px; z-index: 2; padding: 7px 13px; border-radius: 10px; background: var(--p); color: #fff; font-size: 14px; font-weight: 700; text-transform: uppercase; }
 
-    .sv-ad-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 28px 30px 26px 26px; }
-    .sv-ad-title { margin: 0; font-size: 23px; line-height: 1.5; font-weight: 600; color: var(--indigo); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
-    .sv-ad-title::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-    .sv-ad-line { width: 60px; height: 1px; background: #d9d3f1; }
-    .sv-ad-desc { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.65; color: #2a2360; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .sv-ad-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
-    .sv-ad-tag { padding: 10px 14px; border-radius: 10px; background: #fff; border: 1px solid #d2cbee; color: var(--indigo); font-size: 15px; font-weight: 600; }
-    .sv-ad-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 17px; font-weight: 500; }
+    .sv-ad-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; padding: 18px 22px 16px 20px; }
+    .sv-ad-title { margin: 0; font-size: 18px; line-height: 1.4; font-weight: 600; color: var(--indigo); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+    .sv-ad-title a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+    .sv-ad { cursor: pointer; }
+    .sv-ad-line { width: 50px; height: 1px; background: #d9d3f1; }
+    .sv-ad-desc { margin: 0; font-size: 14.5px; font-weight: 500; line-height: 1.55; color: #2a2360; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .sv-ad-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .sv-ad-tag { padding: 6px 11px; border-radius: 9px; background: #fff; border: 1px solid #d2cbee; color: var(--indigo); font-size: 13px; font-weight: 600; }
+    .sv-ad-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 500; }
     .sv-ad-loc { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sv-ad-acts { display: flex; gap: 10px; position: relative; z-index: 2; flex-shrink: 0; }
-    .sv-circ { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--p); transition: transform .15s; }
-    .sv-circ:hover { transform: scale(1.08); }
+    .sv-ad-acts { display: flex; gap: 8px; position: relative; z-index: 2; flex-shrink: 0; }
+    .sv-circ { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--p); transition: transform .15s; }
+    .sv-circ svg { width: 17px; height: 17px; }
+    .sv-circ:hover { transform: scale(1.1); }
     .sv-circ.wa { background: var(--ok); }
 
-    /* promoted card: lavender */
-    .sv-ad.promo { background: var(--card); min-height: 400px; box-shadow: 0 8px 24px rgba(60, 40, 160, .1); }
-    .sv-ad.promo .sv-ad-img { flex-basis: 320px; }
-    .sv-ad.promo .sv-ad-body { padding: 30px 34px; }
+    .sv-ad.promo { background: var(--card); min-height: 250px; box-shadow: 0 8px 24px rgba(60, 40, 160, .1); }
+    .sv-ad.promo .sv-ad-img { flex-basis: 215px; }
     .sv-ad.promo .sv-ad-tag { background: var(--chip); border-color: transparent; }
     .sv-ad.promo .sv-ad-line { background: #d2caf3; }
 
@@ -237,9 +244,9 @@
         .sv-mini-pill { width: 400px; }
         .sv-nav { gap: 16px; }
         .sv-main { grid-template-columns: minmax(0, 1fr) 270px; gap: 22px; }
-        .sv-ad.promo .sv-ad-img { flex-basis: 260px; }
-        .sv-ad-img { flex-basis: 210px; }
-        .sv-ad-title { font-size: 20px; }
+        .sv-ad-img { flex-basis: 165px; }
+        .sv-ad.promo .sv-ad-img { flex-basis: 185px; }
+        .sv-ad-title { font-size: 17px; }
         .sv-states li button { padding: 12px 22px; font-size: 16px; }
         .sv-states-head { padding: 18px 22px; font-size: 18px; }
     }
@@ -251,8 +258,8 @@
         .sv-logo { font-size: 22px; }
         .sv-logo i { margin-left: 7px; padding-left: 7px; }
         .sv-nav { margin-left: auto; gap: 12px; }
-        .sv-nav a.sv-login { font-size: 14px; }
-        .sv-post { height: 38px; padding: 0 14px; font-size: 12.5px; border-radius: 10px; }
+        .sv-nav a { display: none; }
+        .sv-burger { display: inline-flex; }
         .sv-mini { order: 3; width: 100%; gap: 10px; }
         .sv-head.open .sv-mini { visibility: visible; }
         .sv-mini-pill { flex: 1; width: auto; height: 56px; padding: 0 6px 0 22px; }
@@ -272,11 +279,11 @@
         .sv-count i { width: 32px; height: 32px; }
         .sv-list { gap: 14px; }
 
-        .sv-ad { min-height: 0; border-radius: 20px; box-shadow: 0 4px 16px rgba(60, 40, 160, .1); }
+.sv-ad { min-height: 0; border-radius: 20px; box-shadow: 0 4px 16px rgba(60, 40, 160, .1); }
         .sv-ad:hover { transform: none; }
         .sv-ad-img, .sv-ad.promo .sv-ad-img { flex: 0 0 108px; min-height: 150px; }
         .sv-ad-body, .sv-ad.promo .sv-ad-body { padding: 14px; gap: 9px; }
-        .sv-ad-title { font-size: 16px; line-height: 1.35; font-weight: 700; -webkit-line-clamp: 2; }
+        .sv-ad-title { font-size: 16px; line-height: 1.35; font-weight: 700; }
         .sv-ad-line, .sv-ad-desc { display: none; }
         .sv-ad-tags { gap: 6px; margin-top: 0; }
         .sv-ad-tag { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
@@ -289,14 +296,15 @@
         .sv-ad-badge { left: 8px; bottom: 8px; padding: 5px 9px; font-size: 11px; border-radius: 8px; }
 
         .sv-ad.promo { flex-direction: column; min-height: 0; }
-        .sv-ad.promo .sv-ad-img { flex: none; width: 100%; height: 280px; min-height: 0; }
+        .sv-ad.promo .sv-ad-img { flex: none; width: 100%; height: 250px; min-height: 0; }
         .sv-ad.promo .sv-ad-body { padding: 16px; gap: 10px; }
         .sv-ad.promo .sv-ad-title { font-size: 17px; }
         .sv-ad.promo .sv-ad-badge { left: 12px; bottom: 12px; padding: 9px 14px; font-size: 15px; border-radius: 10px; }
         .sv-ad.promo .sv-ad-tag { font-size: 13px; padding: 7px 12px; }
         .sv-ad.promo .sv-ad-foot { font-size: 13.5px; }
 
-        .sv-states { position: static; border-radius: 18px; }
+        
+                .sv-states { position: static; border-radius: 18px; }
         .sv-states-head { padding: 16px 18px; background: var(--card); color: var(--navy); font-size: 17px; cursor: pointer; text-transform: none; }
         .sv-states-head .tg { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #fff; color: var(--p); font-size: 13px; font-weight: 700; }
         .sv-states ul { display: none; max-height: 340px; }
@@ -320,7 +328,6 @@
         .sv-cchip { padding: 11px 20px; font-size: 16px; }
     }
     @media (max-width: 380px) {
-        .sv-ad-img { flex-basis: 96px; }
         .sv-logo { font-size: 19px; }
     }
     @media (prefers-reduced-motion: reduce) { .sv-root *, .sv-modal { animation: none !important; transition: none !important; } }
@@ -382,6 +389,7 @@
                         <a class="sv-login" href="{{ route('login') }}">Log in</a>
                     @endauth
                     <a class="sv-post" href="{{ route('ads.create') }}">Post your ad</a>
+                    <button type="button" class="sv-burger" id="svBurger" aria-label="Open menu"><span><i></i></span></button>
                 </nav>
             </div>
 
@@ -559,7 +567,7 @@
         last: {{ (int) $svLast }},
         total: {{ (int) $svTotal }}
     };
-    var ENDPOINT = @json(url('/search/results')); // dedicated AJAX route (keeps JSON away from the /search page URL)
+    var ENDPOINT = @json(route('search')); // same route as the page; the controller answers AJAX requests with JSON
     var AGE_LO = 18, AGE_HI = 99;
     var POPULAR = ['Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Ahmedabad', 'Chennai', 'Kolkata', 'Surat', 'Pune'];
 
@@ -691,6 +699,8 @@
         var b = e.target.closest('.sv-cchip'); if (!b) return;
         setLoc(CHIPS[+b.dataset.i].loc); closePanel(); syncUI(); run(1);
     });
+    var burger = $('svBurger');
+    if (burger) burger.addEventListener('click', function () { if (window.openSidebar) window.openSidebar(); });
     el.mini.addEventListener('click', function () { if (isMobile()) openSheet(); else openPanel(); });
 
     el.bar.addEventListener('submit', function (e) {
@@ -886,7 +896,7 @@
 
         var tags = [];
         if (ad.age) tags.push(ad.age + ' y');
-        (ad.services || []).slice(0, 6).forEach(function (s) { tags.push(s); });
+        (ad.services || []).slice(0, 6).forEach(function (t) { tags.push(t); });
         var tagsHtml = tags.map(function (t) { return '<span class="sv-ad-tag">' + esc(t) + '</span>'; }).join('');
 
         var loc = [ad.gender ? cap(ad.gender) : '', ad.location_label || ''].filter(Boolean).join(' | ');
@@ -980,8 +990,10 @@
         var qs = buildQuery(page);
         el.list.classList.add('loading');
 
-        fetch(ENDPOINT + (qs ? '?' + qs : ''), {
+        // "_ajax=1" + no-store keep this JSON response from ever being cached as the page itself
+        fetch(ENDPOINT + '?' + (qs ? qs + '&' : '') + '_ajax=1', {
             headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            cache: 'no-store',
             signal: ctrl.signal
         })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
