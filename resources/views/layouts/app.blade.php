@@ -381,6 +381,16 @@
             gap: 6px;
         }
 
+        /* rows must keep their height; the list scrolls instead of squashing */
+        .sb-scroll>* {
+            flex-shrink: 0;
+        }
+
+        /* no focus ring on the close button after a tap (keyboard focus still shows) */
+        .sb-close:focus:not(:focus-visible) {
+            outline: none;
+        }
+
         /* user card / guest card */
         .sb-card {
             position: relative;
@@ -402,6 +412,49 @@
             height: 150px;
             border-radius: 50%;
             background: rgba(255, 255, 255, .1);
+        }
+
+        @media (max-width: 860px) and (max-height: 760px) {
+            .sb-top {
+                padding: 12px 14px 6px 20px;
+            }
+
+            .sb-scroll {
+                padding: 8px 14px;
+                gap: 4px;
+            }
+
+            .sb-card {
+                padding: 14px;
+                margin-bottom: 4px;
+            }
+
+            .sb-avatar {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+            }
+
+            .sb-label {
+                padding: 10px 8px 2px;
+            }
+
+            .sb-link {
+                min-height: 48px;
+            }
+
+            .sb-ic {
+                width: 34px;
+                height: 34px;
+            }
+
+            .sb-foot {
+                padding-top: 8px;
+            }
+
+            .sb-logout {
+                height: 46px;
+            }
         }
 
         .sb-user {
@@ -991,8 +1044,7 @@
                         class="sb-link sb-item {{ request()->routeIs('profile.billing') ? 'active' : '' }}"
                         style="--i:7">
                         <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
                                 <path d="M9 8h6M9 12h6" />
                             </svg></span>
@@ -1005,7 +1057,8 @@
                 @endauth
 
                 <a href="{{ route('ads.create') }}"
-                    class="sb-link cta sb-item {{ request()->routeIs('ads.create') ? 'active' : '' }}" style="--i:8">
+                    class="sb-link cta sb-item {{ request()->routeIs('ads.create') ? 'active' : '' }}"
+                    style="--i:8">
                     <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M22 2 11 13" />
