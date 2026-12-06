@@ -746,13 +746,19 @@
                             @endif
                         </div>
                         <div class="ld-seller">
-                            @if ($ad->user?->profile_photo)
-                                <img class="ld-avatar" src="{{ asset('storage/' . $ad->user->profile_photo) }}"
-                                    alt="{{ $ad->user->name }}">
+                            @php
+                                $sellerName = $ad->user->name ?? 'Seller';
+                                $sellerPhoto = $ad->user?->profile_photo;
+                                $hasPhoto = $sellerPhoto && \Illuminate\Support\Facades\Storage::disk('public')->exists($sellerPhoto);
+                            @endphp
+
+                            @if ($hasPhoto)
+                                <img class="ld-avatar" src="{{ asset('storage/' . $sellerPhoto) }}" alt=""
+                                    onerror="this.outerHTML='<div class=&quot;ld-avatar&quot;>{{ strtoupper(mb_substr($sellerName, 0, 1)) }}</div>'">
                             @else
-                                <div class="ld-avatar">{{ strtoupper(substr($ad->user->name ?? 'U', 0, 1)) }}</div>
+                                <div class="ld-avatar">{{ strtoupper(mb_substr($sellerName, 0, 1)) }}</div>
                             @endif
-                            <div class="ld-seller-name">{{ $ad->user->name ?? 'Seller' }}</div>
+                                <div class="ld-seller-name">{{ $ad->user->name ?? 'Seller' }}</div>
                         </div>
                         @if ($location)
                             <div class="ld-about" style="margin-bottom:16px"><i class="fas fa-location-dot"
