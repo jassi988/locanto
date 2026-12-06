@@ -21,6 +21,9 @@
             font-family: 'Inter', system-ui, sans-serif;
             color: var(--text);
             background: var(--bg);
+            overflow-x: clip;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .ld * {
@@ -36,6 +39,11 @@
             font-family: inherit;
             border: 0;
             cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .ld img {
+            max-width: 100%;
         }
 
         .ld-wrap {
@@ -56,6 +64,7 @@
             font-size: .85rem;
             color: var(--ink);
             flex-wrap: wrap;
+            max-width: 100%;
         }
 
         .ld-crumb i {
@@ -71,11 +80,16 @@
             align-items: start;
         }
 
+        .ld-grid>div {
+            min-width: 0;
+        }
+
         .ld-card {
             background: var(--card);
             border-radius: 20px;
             padding: 20px;
             margin-bottom: 16px;
+            min-width: 0;
         }
 
         .ld-card h2 {
@@ -93,19 +107,23 @@
         }
 
         .ld-main {
-            flex: 0 0 auto;
+            flex: 0 1 400px;
             width: min(100%, 400px);
+            min-width: 0;
             height: 430px;
             border-radius: 16px;
             overflow: hidden;
             background: #111;
             position: relative;
+            touch-action: pan-y;
         }
 
         .ld-main img {
             width: 100%;
             height: 100%;
             object-fit: contain;
+            -webkit-user-drag: none;
+            user-select: none;
         }
 
         .ld-side-img {
@@ -139,6 +157,7 @@
             align-items: center;
             justify-content: center;
             font-size: 1rem;
+            z-index: 2;
         }
 
         .ld-heart.saved {
@@ -153,6 +172,7 @@
             justify-content: space-between;
             padding: 0 8px;
             pointer-events: none;
+            transform: translateY(-50%);
         }
 
         .ld-nav button {
@@ -196,6 +216,10 @@
             text-transform: uppercase;
             color: #fff;
             margin-bottom: 10px;
+            padding: 0 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .ld-btn-primary {
@@ -251,6 +275,8 @@
             color: var(--ink);
             text-transform: uppercase;
             margin: 0 0 10px;
+            overflow-wrap: anywhere;
+            line-height: 1.35;
         }
 
         .ld-meta {
@@ -313,11 +339,13 @@
             align-items: center;
             gap: 16px;
             padding: 16px 0;
+            min-width: 0;
         }
 
         .ld-avatar {
             width: 60px;
             height: 60px;
+            flex: 0 0 60px;
             border-radius: 50%;
             background: var(--primary);
             color: #fff;
@@ -333,6 +361,8 @@
             font-size: 1.3rem;
             font-weight: 600;
             color: var(--ink);
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
 
         .ld-about {
@@ -345,6 +375,7 @@
         .ld-about strong {
             font-size: 1rem;
             margin-right: 6px;
+            overflow-wrap: anywhere;
         }
 
         .ld-pill {
@@ -353,6 +384,7 @@
             border-radius: 20px;
             padding: 7px 16px;
             font-size: .85rem;
+            overflow-wrap: anywhere;
         }
 
         /* review strip */
@@ -374,6 +406,7 @@
             padding: 12px 26px;
             border-radius: 12px;
             font-weight: 600;
+            flex-shrink: 0;
         }
 
         .ld-more {
@@ -392,9 +425,17 @@
             font-size: .92rem;
             line-height: 1.7;
             color: #222;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
 
         .ld-desc p {
+            margin: 0 0 14px;
+        }
+
+        .ld-desc ul,
+        .ld-desc ol {
+            padding-left: 22px;
             margin: 0 0 14px;
         }
 
@@ -492,6 +533,7 @@
             color: var(--ink);
             display: flex;
             gap: 10px;
+            min-height: 44px;
         }
 
         /* nearby */
@@ -564,7 +606,7 @@
             right: 0;
             bottom: 0;
             z-index: 50;
-            padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+            padding: 10px calc(14px + env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
             background: #fff;
             gap: 10px;
             box-shadow: 0 -4px 16px rgba(0, 0, 0, .08);
@@ -572,11 +614,35 @@
 
         .ld-sticky .ld-btn {
             margin: 0;
-            flex: 1;
+            flex: 1 1 0;
+            min-width: 0;
             height: 48px;
         }
 
+        /* ---------- Large tablet / small laptop ---------- */
+        @media (max-width:1100px) {
+            .ld-grid {
+                grid-template-columns: minmax(0, 1fr) 270px;
+            }
+
+            .ld-main {
+                flex-basis: 340px;
+                width: min(100%, 340px);
+                height: 380px;
+            }
+
+            .ld-side-img {
+                height: 200px;
+                margin-top: 60px;
+            }
+        }
+
+        /* ---------- Tablet & mobile: single column ---------- */
         @media (max-width:900px) {
+            .ld {
+                padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+            }
+
             .ld-grid {
                 grid-template-columns: 1fr;
             }
@@ -610,7 +676,7 @@
 
             .ld-main {
                 width: 100%;
-                height: 420px;
+                height: clamp(300px, 70vw, 520px);
                 border-radius: 0;
             }
 
@@ -633,16 +699,68 @@
             .ld-chip {
                 min-width: 46%;
             }
+
+            .ld-footer {
+                padding: 32px 0;
+            }
+        }
+
+        /* ---------- Phones ---------- */
+        @media (max-width:600px) {
+            .ld-wrap {
+                padding: 0 12px;
+            }
+
+            .ld-card h2 {
+                font-size: 1.2rem;
+            }
+
+            .ld-price {
+                font-size: 1.4rem;
+            }
+
+            .ld-seller {
+                gap: 12px;
+            }
+
+            .ld-seller-name {
+                font-size: 1.15rem;
+            }
+
+            .ld-avatar {
+                width: 52px;
+                height: 52px;
+                flex-basis: 52px;
+                font-size: 1.2rem;
+            }
+
+            .ld-stats {
+                justify-content: center;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .ld-views {
+                padding: 12px 28px;
+            }
+
+            .ld-footer-cols {
+                gap: 20px 16px;
+            }
         }
 
         @media (max-width:480px) {
             .ld-main {
-                height: 360px;
+                height: clamp(280px, 95vw, 420px);
             }
 
             .ld-card {
                 padding: 16px;
                 border-radius: 16px;
+            }
+
+            .ld-card.ld-gallery-card {
+                padding: 0;
             }
 
             .ld-safety-links {
@@ -651,6 +769,261 @@
 
             .ld-views {
                 padding: 12px 20px;
+            }
+
+            .ld-chip {
+                min-width: 100%;
+            }
+
+            .ld-review {
+                flex-wrap: wrap;
+            }
+
+            .ld-review button {
+                width: 100%;
+            }
+
+            .ld-btn {
+                font-size: .76rem;
+            }
+
+            .ld-legal {
+                padding: 16px;
+                border-radius: 16px;
+            }
+        }
+
+        @media (max-width:360px) {
+            .ld-footer-cols {
+                grid-template-columns: 1fr;
+            }
+
+            .ld-sticky {
+                gap: 8px;
+            }
+
+            .ld-btn {
+                font-size: .7rem;
+                gap: 6px;
+            }
+        }
+
+        /* ---------- multi-photo gallery (more than 2 images) ---------- */
+        .ld-thumb {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #111;
+            min-height: 0;
+        }
+
+        .ld-thumb img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            cursor: pointer;
+        }
+
+        .ld-showall {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(40, 40, 40, .85);
+            color: #fff;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: .85rem;
+            font-weight: 500;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        .ld-showall-m {
+            display: none;
+        }
+
+        @media (min-width:901px) {
+            .ld-gallery-multi {
+                display: grid;
+                grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+                gap: 12px;
+                height: 430px;
+            }
+
+            .ld-gallery-multi .ld-main {
+                width: 100%;
+                height: 100%;
+            }
+
+            .ld-gallery-multi .ld-main img {
+                cursor: zoom-in;
+            }
+
+            .ld-stack {
+                display: grid;
+                grid-template-rows: 1fr 1fr;
+                gap: 12px;
+                min-height: 0;
+            }
+        }
+
+        @media (min-width:901px) and (max-width:1100px) {
+            .ld-gallery-multi {
+                height: 380px;
+            }
+        }
+
+        @media (max-width:900px) {
+            .ld-stack {
+                display: none;
+            }
+
+            .ld-showall-m {
+                display: flex;
+            }
+        }
+
+        /* ---------- lightbox ---------- */
+        .ld-lb {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(10, 10, 15, .96);
+            color: #fff;
+            display: none;
+            flex-direction: column;
+        }
+
+        .ld-lb.open {
+            display: flex;
+        }
+
+        .ld-lb-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+        }
+
+        .ld-lb-count {
+            font-size: .9rem;
+            font-weight: 600;
+        }
+
+        .ld-lb-close,
+        .ld-lb-arrow {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .14);
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .ld-lb-stage {
+            flex: 1;
+            min-height: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 62px;
+            touch-action: pan-y;
+        }
+
+        .ld-lb-stage img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .ld-lb-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .ld-lb-prev {
+            left: 10px;
+        }
+
+        .ld-lb-next {
+            right: 10px;
+        }
+
+        .ld-lb-thumbs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+            scrollbar-width: none;
+        }
+
+        .ld-lb-thumbs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .ld-lb-thumbs button {
+            flex: 0 0 auto;
+            width: 62px;
+            height: 62px;
+            padding: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #222;
+            opacity: .55;
+            border: 2px solid transparent;
+        }
+
+        .ld-lb-thumbs button:first-child {
+            margin-left: auto;
+        }
+
+        .ld-lb-thumbs button:last-child {
+            margin-right: auto;
+        }
+
+        .ld-lb-thumbs button.active {
+            opacity: 1;
+            border-color: #fff;
+        }
+
+        .ld-lb-thumbs img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @media (max-width:600px) {
+            .ld-lb-stage {
+                padding: 0 8px;
+            }
+
+            .ld-lb-arrow {
+                width: 38px;
+                height: 38px;
+                background: rgba(0, 0, 0, .45);
+            }
+
+            .ld-lb-prev {
+                left: 6px;
+            }
+
+            .ld-lb-next {
+                right: 6px;
+            }
+
+            .ld-lb-thumbs button {
+                width: 52px;
+                height: 52px;
             }
         }
     </style>
@@ -692,11 +1065,12 @@
             <div class="ld-grid">
                 <div>
                     {{-- Gallery --}}
+                    @php $multi = $images->count() > 2; @endphp
                     <div class="ld-card ld-gallery-card">
-                        <div class="ld-gallery">
-                            <div class="ld-main">
+                        <div class="ld-gallery {{ $multi ? 'ld-gallery-multi' : '' }}">
+                            <div class="ld-main" id="ldMainBox">
                                 @if ($images->count())
-                                    <img id="ldMain" src="{{ $images[0]['url'] }}" alt="{{ $ad->title }}">
+                                    <img id="ldMain" src="{{ $images[0]['url'] }}" alt="{{ $ad->title }}" draggable="false">
                                 @endif
                                 <button type="button" class="ld-heart" id="ldHeart" aria-label="Save"><i
                                         class="far fa-heart"></i></button>
@@ -706,8 +1080,23 @@
                                     <button type="button" id="ldNext" aria-label="Next"><i
                                             class="fas fa-chevron-right"></i></button>
                                 </div>
+                                @if ($multi)
+                                    <button type="button" class="ld-showall ld-showall-m" data-open-current><i
+                                            class="fas fa-table-cells-large"></i>Show All Photos</button>
+                                @endif
                             </div>
-                            @if ($images->count() > 1)
+                            @if ($multi)
+                                <div class="ld-stack">
+                                    <div class="ld-thumb"><img src="{{ $images[1]['url'] }}"
+                                            alt="{{ $ad->title }} photo 2" data-open="1"></div>
+                                    <div class="ld-thumb">
+                                        <img src="{{ $images[2]['url'] }}" alt="{{ $ad->title }} photo 3"
+                                            data-open="2">
+                                        <button type="button" class="ld-showall" data-open="0"><i
+                                                class="fas fa-table-cells-large"></i>Show All Photos</button>
+                                    </div>
+                                </div>
+                            @elseif ($images->count() > 1)
                                 <div class="ld-side-img"><img id="ldSecond" src="{{ $images[1]['url'] }}"
                                         alt="{{ $ad->title }} photo 2"></div>
                             @endif
@@ -837,7 +1226,7 @@
                     <div class="ld-card">
                         <h3>Contact the advertiser</h3>
                         <button type="button" class="ld-btn ld-btn-primary" data-reveal><i
-                                class="fas fa-phone"></i>&nbsp; Show mobile number</button>
+                                class="fas fa-phone"></i>&nbsp; Call Now</button>
                         <button type="button" class="ld-btn ld-btn-green" data-whatsapp><i
                                 class="fab fa-whatsapp"></i>&nbsp; WhatsApp</button>
                     </div>
@@ -891,11 +1280,29 @@
 
         {{-- Sticky bar (mobile): must stay INSIDE .ld so it gets the colour variables and button reset --}}
         <div class="ld-sticky">
-            <button type="button" class="ld-btn ld-btn-primary" data-reveal><i class="fas fa-phone"></i>&nbsp; Show
-                number</button>
+            <button type="button" class="ld-btn ld-btn-primary" data-reveal><i class="fas fa-phone"></i>&nbsp; Call Now</button>
             <button type="button" class="ld-btn ld-btn-green" data-whatsapp><i class="fab fa-whatsapp"></i>&nbsp;
                 WhatsApp</button>
         </div>
+
+        {{-- Lightbox (all photos) --}}
+        @if ($multi)
+            <div class="ld-lb" id="ldLb" role="dialog" aria-modal="true" aria-label="All photos">
+                <div class="ld-lb-top">
+                    <span class="ld-lb-count" id="ldLbCount"></span>
+                    <button type="button" class="ld-lb-close" id="ldLbClose" aria-label="Close"><i
+                            class="fas fa-xmark"></i></button>
+                </div>
+                <div class="ld-lb-stage" id="ldLbStage">
+                    <button type="button" class="ld-lb-arrow ld-lb-prev" id="ldLbPrev" aria-label="Previous"><i
+                            class="fas fa-chevron-left"></i></button>
+                    <img id="ldLbImg" src="" alt="">
+                    <button type="button" class="ld-lb-arrow ld-lb-next" id="ldLbNext" aria-label="Next"><i
+                            class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="ld-lb-thumbs" id="ldLbThumbs"></div>
+            </div>
+        @endif
     </div>
 @endsection
 
@@ -906,6 +1313,7 @@
             const waText = @json($waMessage);
             let idx = 0;
             const main = document.getElementById('ldMain');
+            const mainBox = document.getElementById('ldMainBox');
             const second = document.getElementById('ldSecond');
 
             function show(i) {
@@ -917,6 +1325,118 @@
             document.getElementById('ldPrev')?.addEventListener('click', () => show(idx - 1));
             document.getElementById('ldNext')?.addEventListener('click', () => show(idx + 1));
             second?.addEventListener('click', () => show(idx + 1));
+
+            // swipe left/right on the main image (touch devices)
+            if (mainBox && images.length > 1) {
+                let sx = 0,
+                    sy = 0,
+                    tracking = false;
+                mainBox.addEventListener('touchstart', e => {
+                    if (e.touches.length !== 1) return;
+                    sx = e.touches[0].clientX;
+                    sy = e.touches[0].clientY;
+                    tracking = true;
+                }, {
+                    passive: true
+                });
+                mainBox.addEventListener('touchend', e => {
+                    if (!tracking) return;
+                    tracking = false;
+                    const t = e.changedTouches[0];
+                    const dx = t.clientX - sx,
+                        dy = t.clientY - sy;
+                    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(idx + (dx < 0 ? 1 : -1));
+                }, {
+                    passive: true
+                });
+            }
+
+            // lightbox ("Show All Photos")
+            const lb = document.getElementById('ldLb');
+            if (lb && images.length) {
+                const lbImg = document.getElementById('ldLbImg');
+                const lbCount = document.getElementById('ldLbCount');
+                const lbThumbs = document.getElementById('ldLbThumbs');
+                const lbStage = document.getElementById('ldLbStage');
+                let li = 0;
+
+                images.forEach((im, i) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.setAttribute('aria-label', 'Photo ' + (i + 1));
+                    const t = document.createElement('img');
+                    t.src = im.thumb || im.url;
+                    t.alt = '';
+                    b.appendChild(t);
+                    b.addEventListener('click', () => go(i));
+                    lbThumbs.appendChild(b);
+                });
+
+                function go(i) {
+                    li = (i + images.length) % images.length;
+                    lbImg.src = images[li].url;
+                    lbCount.textContent = (li + 1) + ' / ' + images.length;
+                    [...lbThumbs.children].forEach((b, k) => b.classList.toggle('active', k === li));
+                    lbThumbs.children[li]?.scrollIntoView({
+                        block: 'nearest',
+                        inline: 'center'
+                    });
+                }
+
+                function openLb(i) {
+                    go(i);
+                    lb.classList.add('open');
+                    document.documentElement.style.overflow = 'hidden';
+                }
+
+                function closeLb() {
+                    lb.classList.remove('open');
+                    document.documentElement.style.overflow = '';
+                    if (window.matchMedia('(max-width:900px)').matches) show(li);
+                }
+
+                document.querySelectorAll('[data-open]').forEach(el =>
+                    el.addEventListener('click', () => openLb(parseInt(el.dataset.open, 10) || 0)));
+                document.querySelectorAll('[data-open-current]').forEach(el =>
+                    el.addEventListener('click', () => openLb(idx)));
+                main?.addEventListener('click', () => openLb(idx));
+
+                document.getElementById('ldLbClose').addEventListener('click', closeLb);
+                document.getElementById('ldLbPrev').addEventListener('click', () => go(li - 1));
+                document.getElementById('ldLbNext').addEventListener('click', () => go(li + 1));
+                lbStage.addEventListener('click', e => {
+                    if (e.target === lbStage) closeLb();
+                });
+                document.addEventListener('keydown', e => {
+                    if (!lb.classList.contains('open')) return;
+                    if (e.key === 'Escape') closeLb();
+                    else if (e.key === 'ArrowLeft') go(li - 1);
+                    else if (e.key === 'ArrowRight') go(li + 1);
+                });
+
+                // swipe inside lightbox
+                let lx = 0,
+                    ly = 0,
+                    lt = false;
+                lbStage.addEventListener('touchstart', e => {
+                    if (e.touches.length !== 1) return;
+                    lx = e.touches[0].clientX;
+                    ly = e.touches[0].clientY;
+                    lt = true;
+                }, {
+                    passive: true
+                });
+                lbStage.addEventListener('touchend', e => {
+                    if (!lt) return;
+                    lt = false;
+                    const t = e.changedTouches[0];
+                    const dx = t.clientX - lx,
+                        dy = t.clientY - ly;
+                    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(li + (dx < 0 ? 1 : -1));
+                }, {
+                    passive: true
+                });
+            }
 
             // contact
             let cache = null;

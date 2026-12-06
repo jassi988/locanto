@@ -2,236 +2,595 @@
 @section('title', 'My Ads – Deep Escorts')
 
 @push('styles')
-<style>
-    /* ── PRIVATE AREA LAYOUT ── */
-    .private-container { display: flex; min-height: 100vh; background: #F7F7FF; }
-
-    /* Sidebar */
-    .sidebar { width: 240px; background: #fff; border-right: 1px solid var(--border); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; flex-shrink: 0; }
-    .sidebar-header { padding: 24px; border-bottom: 1px solid #eee; }
-    .sidebar-logo { font-size: 18px; font-weight: 900; color: var(--purple); text-decoration: none; }
-    .sidebar-logo span { color: #8f83f7; }
-    .sidebar-nav { flex: 1; padding: 16px 0; }
-    .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 24px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 14px; transition: all 0.2s; }
-    .nav-item:hover { background: var(--purple-bg); color: var(--purple); }
-    .nav-item.active { background: var(--purple); color: #fff; border-right: 3px solid var(--purple-dark); }
-    .nav-icon { width: 20px; text-align: center; }
-
-    /* Main Content */
-    .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-
-    /* Sticky Header */
-    .sticky-header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e0e0e0; padding: 12px 32px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; height: 64px; }
-    .header-left { display: flex; align-items: center; gap: 12px; }
-    .header-right { display: flex; align-items: center; gap: 20px; }
-
-    .btn-post-ad { background: var(--purple); color: #fff; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 800; font-size: 13px; text-decoration: none; display: flex; align-items: center; gap: 6px; }
-    .icon-btn { color: #777; cursor: pointer; position: relative; display: flex; align-items: center; }
-    .badge { position: absolute; top: -5px; right: -5px; background: var(--danger); color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; border: 2px solid #fff; }
-
-    /* Account Dropdown */
-    .account-dropdown { position: relative; display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 4px; border-radius: 8px; transition: background 0.2s; }
-    .account-dropdown:hover { background: #f0f0f5; }
-    .avatar { width: 32px; height: 32px; border-radius: 50%; background: #eee; object-fit: cover; }
-    .dropdown-menu { position: absolute; top: 100%; right: 0; width: 240px; background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: none; margin-top: 10px; padding: 8px 0; z-index: 1100; }
-    .account-dropdown:hover .dropdown-menu { display: block; }
-    .dropdown-header { padding: 12px 20px; border-bottom: 1px solid #eee; margin-bottom: 8px; }
-    .dropdown-user-name { font-weight: 800; font-size: 14px; color: var(--text); }
-    .dropdown-user-email { font-size: 12px; color: var(--muted); }
-    .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 10px 20px; color: var(--text); text-decoration: none; font-size: 13px; font-weight: 700; }
-    .dropdown-item:hover { background: var(--purple-bg); color: var(--purple); }
-    .dropdown-divider { height: 1px; background: #eee; margin: 8px 0; }
-
-    /* My Ads Tabs */
-    .content-wrapper { padding: 32px; flex: 1; }
-    .ads-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
-    .tab-nav { display: flex; gap: 32px; border-bottom: 2px solid #e0e0e0; padding-bottom: 0; }
-    .tab-link { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 15px; padding-bottom: 12px; position: relative; white-space: nowrap; }
-    .tab-link.active { color: var(--purple); }
-    .tab-link.active::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 3px; background: var(--purple); }
-    .count { font-size: 11px; background: #eee; padding: 2px 8px; border-radius: 10px; color: #666; margin-left: 4px; font-weight: 900; }
-    .tab-link.active .count { background: var(--purple); color: #fff; }
-
-    /* Ad Cards */
-    .ad-list { display: grid; gap: 16px; }
-    .ad-card-p { background: #fff; border-radius: 12px; border: 1px solid #eef0f5; padding: 16px; display: flex; gap: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
-    .ad-img-p { width: 120px; height: 120px; border-radius: 8px; background: #f9f9fc; object-fit: cover; flex-shrink: 0; }
-    .ad-body-p { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
-    .ad-title-p { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
-    .ad-loc-p { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-    .ad-meta-p { display: flex; gap: 15px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
-    .ad-actions-p { display: flex; gap: 10px; }
-    .btn-action { padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; border: 1.5px solid var(--border); background: #fff; color: var(--text); text-decoration: none; cursor: pointer; transition: 0.2s;}
-    .btn-action:hover { border-color: var(--purple); color: var(--purple); background: var(--purple-bg); }
-    .btn-action.primary { background: var(--purple); border-color: var(--purple); color: #fff; }
-    .btn-action.primary:hover { background: var(--purple-dark); color: #fff; border-color: var(--purple-dark); }
-
-    /* ============================================================ */
-    /* RESPONSIVE / COMPACT MOBILE                                   */
-    /* ============================================================ */
-    @media (max-width: 900px) {
-        .sidebar { display: none; }
-        .sticky-header { padding: 12px 16px; }
-    }
-
-    @media (max-width: 640px) {
-        .content-wrapper { padding: 14px 12px 24px; }
-
-        /* Header row: title left, "post ad" compact on right, stacked tighter */
-        .ads-header { margin-bottom: 14px; align-items: center; }
-
-        /* Tabs: horizontally scrollable pill strip instead of wide spaced links */
-        .tab-nav {
-            gap: 6px;
-            border-bottom: none;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            padding: 2px 2px 8px;
-            margin: 0 -12px 10px;
-            padding-left: 12px;
-            padding-right: 12px;
+    <style>
+        .ma {
+            --p: #5a3df0;
+            --navy: #27187e;
+            --ink: #1c1650;
+            --muted: #6a6590;
+            --line: #e7e3f5;
+            font-family: 'Urbanist', system-ui, sans-serif;
+            color: var(--ink);
         }
-        .tab-nav::-webkit-scrollbar { display: none; }
-        .tab-link {
-            font-size: 12.5px;
-            padding: 7px 12px;
+
+        .ma *,
+        .ma *::before,
+        .ma *::after {
+            box-sizing: border-box;
+        }
+
+        .ma a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .ma-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .ma-count {
+            margin-right: auto;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .ma-count b {
+            font-weight: 800;
+            color: var(--p);
+        }
+
+        .ma-search {
+            width: 280px;
+            max-width: 100%;
+            height: 50px;
+            padding: 0 18px;
+            border: 1.5px solid #d6d9e6;
+            border-radius: 14px;
             background: #fff;
-            border: 1px solid #e6e6f0;
-            border-radius: 20px;
+            font: inherit;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--ink);
+            outline: 0;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        .ma-search::placeholder {
+            color: #8a86a8;
+        }
+
+        .ma-search:focus {
+            border-color: var(--p);
+            box-shadow: 0 0 0 4px rgba(90, 61, 240, .12);
+        }
+
+        /* status pills (mobile only — desktop uses the left menu) */
+        .ma-tabs {
+            display: none;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 2px 0 12px;
+            scrollbar-width: none;
+        }
+
+        .ma-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .ma-tabs a {
             flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 38px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid var(--line);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy);
         }
-        .tab-link.active { background: var(--purple); color: #fff; border-color: var(--purple); }
-        .tab-link.active::after { display: none; }
-        .count { background: rgba(0,0,0,0.06); color: inherit; margin-left: 5px; }
-        .tab-link.active .count { background: rgba(255,255,255,0.25); color: #fff; }
 
-        .ad-list { gap: 10px; }
+        .ma-tabs a em {
+            font-style: normal;
+            min-width: 22px;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: #eeebf8;
+            color: var(--p);
+            font-size: 12px;
+            font-weight: 800;
+            text-align: center;
+        }
 
-        /* Compact card: smaller square thumb, tighter type, actions wrap full-width */
-        .ad-card-p {
-            padding: 10px;
-            gap: 12px;
-            border-radius: 10px;
+        .ma-tabs a.on {
+            background: var(--p);
+            border-color: var(--p);
+            color: #fff;
+        }
+
+        .ma-tabs a.on em {
+            background: rgba(255, 255, 255, .25);
+            color: #fff;
+        }
+
+        .ma-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .ma-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 22px rgba(60, 40, 160, .07);
+            transition: box-shadow .18s;
+        }
+
+        .ma-card:hover {
+            box-shadow: 0 12px 30px rgba(60, 40, 160, .14);
+        }
+
+        .ma-main {
+            display: flex;
+            gap: 20px;
+            padding: 14px;
+        }
+
+        .ma-thumb {
+            position: relative;
+            flex: 0 0 170px;
+            height: 170px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: linear-gradient(160deg, #ddd5fb, #cfc6f6);
+            display: grid;
+            place-items: center;
+            color: #8f84c9;
+        }
+
+        .ma-thumb img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ma-info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 4px 4px 0 0;
+        }
+
+        .ma-head {
+            display: flex;
             align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
         }
-        .ad-img-p { width: 72px; height: 72px; border-radius: 8px; }
-        .ad-title-p { font-size: 14px; line-height: 1.3; margin-bottom: 2px; }
-        .ad-loc-p { font-size: 11.5px; margin-bottom: 4px; }
-        .ad-meta-p { gap: 8px 10px; font-size: 10.5px; }
-        .ad-body-p { gap: 6px; }
 
-        .ad-actions-p { gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-        .btn-action { padding: 6px 10px; font-size: 11px; flex: 1; text-align: center; min-width: 0; }
+        .ma-title {
+            font-size: 21px;
+            line-height: 1.35;
+            font-weight: 600;
+            color: var(--navy);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word;
+        }
 
-        .btn-post-ad { padding: 7px 12px; font-size: 12px; }
-    }
+        .ma-promo {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            height: 36px;
+            padding: 0 16px;
+            border-radius: 10px;
+            background: var(--p);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .02em;
+        }
 
-    @media (max-width: 380px) {
-        .ad-img-p { width: 60px; height: 60px; }
-        .ad-title-p { font-size: 13px; }
-        .ad-meta-p { font-size: 10px; gap: 6px 8px; }
-        .btn-action { font-size: 10.5px; padding: 6px 8px; }
-    }
-</style>
+        .ma-promo.done {
+            background: #ece9ff;
+            color: var(--p);
+        }
+
+        .ma-meta {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 500;
+            color: #4a4575;
+        }
+
+        .ma-meta b {
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .ma-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .ma-status {
+            margin-top: auto;
+            align-self: flex-end;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 17px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .ma-status i {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .st-active {
+            color: #1fb85a;
+        }
+
+        .st-draft {
+            color: #7a7499;
+        }
+
+        .st-paused {
+            color: #e59a14;
+        }
+
+        .st-expired {
+            color: #d9455f;
+        }
+
+        .ma-acts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 10px;
+            padding: 12px 14px 14px;
+            border-top: 1px solid var(--line);
+        }
+
+        .ma-acts form {
+            display: contents;
+        }
+
+        .ma-btn {
+            height: 46px;
+            border: 0;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #7f93a6;
+            color: #fff;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .02em;
+            cursor: pointer;
+            transition: filter .15s, transform .15s;
+        }
+
+        .ma-btn:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .ma-btn.pri {
+            background: var(--p);
+        }
+
+        .ma-btn.ghost {
+            background: #ece9ff;
+            color: var(--p);
+        }
+
+        .ma-empty {
+            text-align: center;
+            padding: 64px 20px;
+            background: #fff;
+            border: 1px dashed #cfc7f2;
+            border-radius: 22px;
+            color: var(--muted);
+        }
+
+        .ma-empty svg {
+            color: #b4aed3;
+        }
+
+        .ma-empty h3 {
+            margin: 14px 0 6px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .ma-empty a {
+            display: inline-flex;
+            align-items: center;
+            height: 48px;
+            margin-top: 18px;
+            padding: 0 26px;
+            border-radius: 14px;
+            background: var(--p);
+            color: #fff;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .ma-none {
+            display: none;
+            text-align: center;
+            padding: 40px 0;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .ma-pager {
+            margin-top: 24px;
+        }
+
+        @media (max-width: 860px) {
+            .ma {
+                padding: 14px 12px 28px;
+            }
+
+            .ma-tabs {
+                display: flex;
+            }
+
+            .ma-top {
+                gap: 10px;
+                margin-bottom: 14px;
+            }
+
+            .ma-count {
+                flex: 1 0 100%;
+                font-size: 16px;
+            }
+
+            .ma-search {
+                width: 100%;
+                height: 46px;
+                font-size: 15px;
+            }
+
+            .ma-list {
+                gap: 12px;
+            }
+
+            .ma-card {
+                border-radius: 16px;
+            }
+
+            .ma-main {
+                gap: 12px;
+                padding: 10px;
+            }
+
+            .ma-thumb {
+                flex-basis: 96px;
+                height: 112px;
+                border-radius: 10px;
+            }
+
+            .ma-title {
+                font-size: 15.5px;
+                line-height: 1.3;
+                font-weight: 700;
+            }
+
+            .ma-promo {
+                height: 30px;
+                padding: 0 12px;
+                font-size: 11.5px;
+            }
+
+            .ma-head {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .ma-meta {
+                font-size: 12.5px;
+            }
+
+            .ma-stats {
+                font-size: 11.5px;
+                gap: 4px 12px;
+            }
+
+            .ma-status {
+                font-size: 13.5px;
+            }
+
+            .ma-status i {
+                width: 11px;
+                height: 11px;
+            }
+
+            .ma-acts {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                padding: 10px;
+            }
+
+            .ma-btn {
+                height: 42px;
+                font-size: 12.5px;
+            }
+        }
+    </style>
 @endpush
 
 @section('content')
-<div class="private-container">
-    {{-- Sidebar --}}
-    {{-- <aside class="sidebar">
-        <div class="sidebar-header">
-            <a href="{{ route('home') }}" class="sidebar-logo">DEEPESCORTS<span>|IN</span></a>
-        </div>
-        <nav class="sidebar-nav">
-            <a href="{{ route('dashboard') }}" class="nav-item">
-                <span class="nav-icon">📊</span> Dashboard
-            </a>
-            <a href="{{ route('ads.index') }}" class="nav-item active">
-                <span class="nav-icon">📋</span> My Ads
-            </a>
-            <a href="{{ route('profile.billing') }}" class="nav-item">
-                <span class="nav-icon">🧾</span> Billing History
-            </a>
-            <a href="#" class="nav-item">
-                <span class="nav-icon">⚙️</span> Settings
-            </a>
+    @php
+        $uid = auth()->id();
+        $counts = \App\Models\Ad::where('user_id', $uid)
+            ->selectRaw('status, count(*) as c')
+            ->groupBy('status')
+            ->pluck('c', 'status');
+        $promotedCount = \App\Models\Ad::where('user_id', $uid)->where('is_promoted', true)->count();
+        $cur = in_array($status, ['all', null, ''], true) ? 'active' : $status;
+        $tabs = [
+            'active' => 'Active',
+            'draft' => 'Draft',
+            'promoted' => 'Promoted',
+            'paused' => 'Paused',
+            'expired' => 'Expired',
+        ];
+    @endphp
+
+    <div class="ma">
+        {{-- status pills: shown on phones (desktop uses the left menu) --}}
+        <nav class="ma-tabs" aria-label="Ad status">
+            @foreach ($tabs as $key => $label)
+                <a href="{{ route('ads.index', ['status' => $key]) }}"
+                    class="{{ $cur === $key ? 'on' : '' }}">{{ $label }}
+                    <em>{{ $key === 'promoted' ? $promotedCount : $counts[$key] ?? 0 }}</em></a>
+            @endforeach
         </nav>
-        <div style="padding: 20px; border-top: 1px solid #eee;">
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" style="background:none; border:none; width:100%; text-align:left; cursor:pointer;" class="nav-item">
-                    <span class="nav-icon">🚪</span> Logout
-                </button>
-            </form>
+
+        <div class="ma-top">
+            <div class="ma-count"><b id="maTotal">{{ number_format($ads->total()) }}</b>
+                {{ \Illuminate\Support\Str::plural('ad', $ads->total()) }} present</div>
+            <input type="search" class="ma-search" id="maSearch" placeholder="Search here…" aria-label="Search your ads"
+                autocomplete="off">
         </div>
-    </aside> --}}
 
-    {{-- Main Area --}}
-    <main class="main-content">
-       
-
-        <div class="content-wrapper">
-            {{-- Tabs --}}
-            <div class="ads-header">
-                <nav class="tab-nav">
-                    <a href="{{ route('ads.index', ['status' => 'active']) }}" class="tab-link {{ $status === 'active' || $status === 'all' ? 'active' : '' }}">
-                        Active <span class="count">{{ \App\Models\Ad::where('user_id', auth()->id())->where('status', 'active')->count() }}</span>
-                    </a>
-                    <a href="{{ route('ads.index', ['status' => 'draft']) }}" class="tab-link {{ $status === 'draft' ? 'active' : '' }}">
-                        Draft <span class="count">{{ \App\Models\Ad::where('user_id', auth()->id())->where('status', 'draft')->count() }}</span>
-                    </a>
-                    <a href="{{ route('ads.index', ['status' => 'promoted']) }}" class="tab-link {{ $status === 'promoted' ? 'active' : '' }}">
-                        Promoted <span class="count">{{ \App\Models\Ad::where('user_id', auth()->id())->where('is_promoted', true)->count() }}</span>
-                    </a>
-                    <a href="{{ route('ads.index', ['status' => 'paused']) }}" class="tab-link {{ $status === 'paused' ? 'active' : '' }}">
-                        Paused <span class="count">{{ \App\Models\Ad::where('user_id', auth()->id())->where('status', 'paused')->count() }}</span>
-                    </a>
-                    <a href="{{ route('ads.index', ['status' => 'expired']) }}" class="tab-link {{ $status === 'expired' ? 'active' : '' }}">
-                        Expired <span class="count">{{ \App\Models\Ad::where('user_id', auth()->id())->where('status', 'expired')->count() }}</span>
-                    </a>
-                </nav>
-            </div>
-
-            {{-- Ad List --}}
-            <div class="ad-list">
-                @forelse($ads as $ad)
-                    <div class="ad-card-p">
-                        <img src="{{ $ad->coverImage ? asset('storage/'.$ad->coverImage->thumbnail_path) : 'https://via.placeholder.com/120?text=No+Image' }}" class="ad-img-p">
-                        <div class="ad-body-p">
-                            <div>
-                                <div class="ad-title-p">{{ $ad->title }}</div>
-                                <div class="ad-loc-p">📍 {{ $ad->district?->name }}, {{ $ad->district?->state?->name }}</div>
-                                <div class="ad-meta-p">
-                                    <span>👁️ {{ $ad->views_count }} views</span>
-                                    <span>📞 {{ $ad->contact_clicks }} clicks</span>
-                                    <span>📅 Expired: {{ $ad->expires_at?->format('d M Y') }}</span>
-                                </div>
-                            </div>
-                            <div class="ad-actions-p">
-                                <a href="{{ route('ads.edit', $ad) }}" class="btn-action">Edit Ad</a>
-                                @if($ad->status === 'active')
-                                    <form action="{{ route('ads.pause', $ad) }}" method="POST">@csrf<button type="submit" class="btn-action">Pause</button></form>
-                                @elseif($ad->status === 'paused')
-                                    <form action="{{ route('ads.resume', $ad) }}" method="POST">@csrf<button type="submit" class="btn-action">Resume</button></form>
+        <div class="ma-list" id="maList">
+            @forelse($ads as $ad)
+                @php
+                    $thumb = $ad->coverImage ? asset('storage/' . $ad->coverImage->thumbnail_path) : null;
+                    $loc = trim(
+                        ($ad->district?->state?->name ?? '') .
+                            ($ad->district?->name ? ' | ' . $ad->district->name : ''),
+                        ' |',
+                    );
+                    $st = $ad->status;
+                @endphp
+                <article class="ma-card" data-title="{{ \Illuminate\Support\Str::lower($ad->title . ' ' . $loc) }}">
+                    <div class="ma-main">
+                        <div class="ma-thumb">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="16" rx="3" />
+                                <circle cx="9" cy="10" r="2" />
+                                <path d="m21 16-5-5-9 9" />
+                            </svg>
+                            @if ($thumb)
+                                <img src="{{ $thumb }}" alt="" loading="lazy" onerror="this.remove()">
+                            @endif
+                        </div>
+                        <div class="ma-info">
+                            <div class="ma-head">
+                                <h3 class="ma-title"><a href="{{ route('ads.show', $ad) }}">{{ $ad->title }}</a></h3>
+                                @if ($ad->is_promoted)
+                                    <span class="ma-promo done">Promoted</span>
+                                @elseif (\Illuminate\Support\Facades\Route::has('ads.promote'))
+                                    <a class="ma-promo" href="{{ route('ads.promote', $ad) }}">Promote</a>
                                 @endif
-                                <a href="{{ route('ads.show', $ad) }}" class="btn-action primary">View Live</a>
                             </div>
+                            @if ($loc)
+                                <p class="ma-meta">{{ $loc }}</p>
+                            @endif
+                            {{-- <p class="ma-meta"><b>Deadline:</b> {{ $ad->expires_at?->format('d F Y') ?? '—' }}</p> --}}
+                            @if ($ad->gender)
+                                <p class="ma-meta"><b>Gender:</b> {{ ucfirst($ad->gender) }}</p>
+                            @endif
+                            <div class="ma-stats">
+                                <span>{{ number_format($ad->views_count) }} views</span>
+                                <span>{{ number_format($ad->contact_clicks) }} clicks</span>
+                            </div>
+                            <span class="ma-status st-{{ $st }}"><i></i>{{ $st }}</span>
                         </div>
                     </div>
-                @empty
-                    <div style="text-align: center; padding: 60px; color: #888;">
-                        <div style="font-size: 40px; margin-bottom: 10px;">📋</div>
-                        <p>No ads found in this category.</p>
-                        <a href="{{ route('ads.create') }}" style="color: var(--orange); font-weight: 700; text-decoration: none;">Post your first ad now</a>
-                    </div>
-                @endforelse
-            </div>
 
-            <div style="margin-top: 24px;">
-                {{ $ads->appends(request()->query())->links() }}
-            </div>
+                    <div class="ma-acts">
+                        <a href="{{ route('ads.edit', $ad) }}" class="ma-btn">Edit
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9" />
+                                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                            </svg></a>
+                        @if ($st === 'active')
+                            <form action="{{ route('ads.pause', $ad) }}" method="POST">@csrf<button type="submit"
+                                    class="ma-btn">Pause
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                                        <path d="M9 5v14M15 5v14" />
+                                    </svg></button></form>
+                        @elseif ($st === 'paused')
+                            <form action="{{ route('ads.resume', $ad) }}" method="POST">@csrf<button type="submit"
+                                    class="ma-btn pri">Resume</button></form>
+                        @endif
+                        <a href="{{ route('ads.show', $ad) }}" class="ma-btn ghost">View live</a>
+                    </div>
+                </article>
+            @empty
+                <div class="ma-empty">
+                    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+                        <path d="m3 13 9 5 9-5" />
+                    </svg>
+                    <h3>No ads found</h3>
+                    <p>You don't have any ads in this category yet.</p>
+                    <a href="{{ route('ads.create') }}">Post your first ad</a>
+                </div>
+            @endforelse
         </div>
-    </main>
-</div>
+        <p class="ma-none" id="maNone">No ads match your search.</p>
+
+        <div class="ma-pager">{{ $ads->appends(request()->query())->links() }}</div>
+    </div>
 @endsection
+
+@push('scripts')
+    <script>
+        (function() {
+            var input = document.getElementById('maSearch');
+            var cards = [].slice.call(document.querySelectorAll('.ma-card'));
+            var none = document.getElementById('maNone');
+            if (!input || !cards.length) return;
+            input.addEventListener('input', function() {
+                var q = input.value.trim().toLowerCase(),
+                    shown = 0;
+                cards.forEach(function(c) {
+                    var hit = !q || c.dataset.title.indexOf(q) > -1;
+                    c.style.display = hit ? '' : 'none';
+                    if (hit) shown++;
+                });
+                none.style.display = shown ? 'none' : 'block';
+            });
+        })();
+    </script>
+@endpush

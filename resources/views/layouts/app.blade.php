@@ -43,33 +43,27 @@
             --border: #d8d5ea;
             --danger: #cc355d;
             --radius: 14px;
+            --hd: 84px;
         }
 
         html,
         body {
-            height: 100%;
             font-family: 'Nunito', sans-serif;
             background: var(--bg);
             color: var(--text);
             -webkit-font-smoothing: antialiased;
         }
 
-        /* lets the sticky header stay on top for the whole page */
         body {
-            height: auto;
             min-height: 100%;
         }
 
-        /* stops the page behind the drawer from scrolling */
-        html.sb-lock,
-        html.sb-lock body {
-            overflow: hidden;
+        a {
+            -webkit-tap-highlight-color: transparent;
         }
 
         /* ===================================================================
-           HEADER
-           desktop: logo + Log in / Post your ad
-           mobile : logo + menu button (everything else lives in the drawer)
+           HEADER  (desktop: logo + Post your ad + Account | mobile: logo + search + account icon)
         =================================================================== */
         .main-header {
             position: sticky;
@@ -81,14 +75,15 @@
         }
 
         .ah-in {
+            position: relative;
             max-width: 1500px;
-            min-height: 92px;
+            min-height: var(--hd);
             margin: 0 auto;
             padding: 0 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 14px;
         }
 
         .ah-logo {
@@ -114,14 +109,15 @@
             border-left: 1px solid #bdb7de;
         }
 
-        .ah-nav {
+        .ah-right {
             display: flex;
             align-items: center;
-            gap: 26px;
+            gap: 14px;
             margin-left: auto;
         }
 
         .ah-login {
+            margin-right: 10px;
             font-size: 18px;
             font-weight: 700;
             text-transform: uppercase;
@@ -131,7 +127,7 @@
 
         .ah-post {
             height: 50px;
-            padding: 0 24px;
+            padding: 0 26px;
             display: inline-flex;
             align-items: center;
             border-radius: 12px;
@@ -142,68 +138,424 @@
             text-transform: uppercase;
             text-decoration: none;
             white-space: nowrap;
+            transition: background .15s;
         }
 
         .ah-post:hover {
             background: #4929d8;
         }
 
-        /* menu button (mobile only) */
-        .ah-burger {
+        .ah-search {
             display: none;
-            width: 46px;
-            height: 46px;
-            margin-left: auto;
-            border: 0;
-            border-radius: 14px;
-            background: #f1f4f9;
-            color: #27187e;
-            cursor: pointer;
+        }
+
+        .ah-acct {
+            height: 50px;
+            padding: 0 20px;
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            transition: background .2s, transform .2s;
-            -webkit-tap-highlight-color: transparent;
+            gap: 10px;
+            border: 1.5px solid #e7e3f5;
+            border-radius: 999px;
+            background: #fff;
+            color: #5a3df0;
+            font: inherit;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .15s, border-color .15s;
         }
 
-        .ah-burger:active {
-            transform: scale(.92);
-            background: #e6e9f4;
+        .ah-acct:hover,
+        .ah-acct[aria-expanded="true"] {
+            background: #f4f1ff;
+            border-color: #cfc6f6;
         }
 
-        .ah-burger span {
-            display: block;
-            width: 20px;
-            height: 14px;
+        .ah-acct svg {
+            flex-shrink: 0;
+        }
+
+        /* guests on desktop use the Log in link instead of the Account pill */
+        .is-guest-hdr .ah-acct {
+            display: none;
+        }
+
+        /* ---- account menu: hover dropdown on desktop, slide-in drawer on mobile ---- */
+        .acc-wrap {
             position: relative;
         }
 
-        .ah-burger span::before,
-        .ah-burger span::after,
-        .ah-burger span i {
+        .acc-backdrop {
+            display: none;
+        }
+
+        .acc-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 330px;
+            margin-top: 10px;
+            max-height: calc(100vh - var(--hd) - 20px);
+            overflow-y: auto;
+            padding: 10px;
+            border-radius: 22px;
+            background: #fff;
+            box-shadow: 0 24px 60px rgba(24, 14, 70, .28);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: opacity .2s, transform .2s, visibility 0s linear .2s;
+            z-index: 2;
+        }
+
+        /* invisible bridge so the menu stays open while the mouse travels to it */
+        .acc-menu::before {
             content: '';
             position: absolute;
             left: 0;
-            height: 2.4px;
-            border-radius: 2px;
-            background: currentColor;
+            right: 0;
+            top: -16px;
+            height: 16px;
         }
 
-        .ah-burger span::before {
-            top: 0;
-            width: 20px;
+        .acc-menu.on {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            transition-delay: 0s;
         }
 
-        .ah-burger span i {
-            top: 6px;
-            width: 14px;
+        @media (hover: hover) and (min-width: 861px) {
+
+            .acc-wrap:hover .acc-menu,
+            .acc-wrap:focus-within .acc-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                transition-delay: 0s;
+            }
         }
 
-        .ah-burger span::after {
-            bottom: 0;
-            width: 20px;
+        .acc-top,
+        .acc-big,
+        .m-only {
+            display: none;
         }
 
-        /* ── Shared buttons ── */
+        .acc-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 6px;
+            border-radius: 16px;
+            background: #f4f1ff;
+        }
+
+        .acc-av {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: #5a3df0;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .acc-user div {
+            min-width: 0;
+        }
+
+        .acc-user b {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            color: #27187e;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .acc-user small {
+            display: block;
+            font-size: 12.5px;
+            color: #6a6590;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .acc-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            min-height: 54px;
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 14px;
+            background: none;
+            color: #27187e;
+            font: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            text-align: left;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background .15s;
+        }
+
+        .acc-link:hover {
+            background: #f4f1ff;
+        }
+
+        .acc-link.active {
+            background: #ece9ff;
+            font-weight: 800;
+        }
+
+        .acc-link>svg:first-child {
+            flex-shrink: 0;
+            color: #5a3df0;
+        }
+
+        .acc-link .chev {
+            margin-left: auto;
+            color: #8f89b3;
+            transition: transform .25s;
+        }
+
+        .acc-tg[aria-expanded="true"] .chev {
+            transform: rotate(90deg);
+        }
+
+        /* My Ads sub-links (mobile) */
+        .acc-sub {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .3s ease;
+        }
+
+        .acc-sub.open {
+            grid-template-rows: 1fr;
+        }
+
+        .acc-sub>div {
+            overflow: hidden;
+        }
+
+        .acc-sub a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 2px 0 2px 38px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            color: #6a6590;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .acc-sub a:active {
+            background: #f4f1ff;
+        }
+
+        .acc-sub a.on {
+            background: #f4f1ff;
+            color: #27187e;
+            font-weight: 800;
+        }
+
+        .acc-sub a em {
+            font-style: normal;
+            min-width: 26px;
+            padding: 1px 9px;
+            border-radius: 999px;
+            background: #eeebf8;
+            color: #5a3df0;
+            font-size: 13px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .acc-sub a.on em {
+            background: #5a3df0;
+            color: #fff;
+        }
+
+        .acc-sep {
+            height: 1px;
+            margin: 8px 6px;
+            background: #eeebf8;
+        }
+
+        .acc-out {
+            color: #6a6590;
+        }
+
+        .acc-out>svg:first-child {
+            color: #6a6590;
+        }
+
+        .acc-out:hover {
+            background: #fdecf0;
+            color: var(--danger);
+        }
+
+        .acc-out:hover>svg:first-child {
+            color: var(--danger);
+        }
+
+        /* ===================================================================
+           ACCOUNT AREA (desktop): left link card + content
+        =================================================================== */
+        .acct-shell {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 28px 24px 40px;
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+            font-family: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+
+        .acct-side {
+            position: sticky;
+            top: calc(var(--hd) + 20px);
+        }
+
+        .as-card {
+            padding: 12px;
+            border-radius: 22px;
+            background: #fff;
+            border: 1px solid #e7e3f5;
+            box-shadow: 0 8px 26px rgba(60, 40, 160, .07);
+        }
+
+        .as-group summary {
+            list-style: none;
+            cursor: pointer;
+        }
+
+        .as-group summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .as-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 58px;
+            padding: 8px 14px;
+            border-radius: 16px;
+            color: #27187e;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .15s;
+        }
+
+        .as-row:hover {
+            background: #f4f1ff;
+        }
+
+        .as-row.active {
+            background: #ece9ff;
+            font-weight: 800;
+        }
+
+        .as-row svg:first-child {
+            flex-shrink: 0;
+            color: #5a3df0;
+        }
+
+        .as-row .chev {
+            margin-left: auto;
+            color: #8f89b3;
+            transition: transform .2s;
+        }
+
+        .as-group[open] .as-row .chev {
+            transform: rotate(180deg);
+        }
+
+        .as-sub {
+            margin: 2px 0 8px;
+            padding: 6px 6px 6px 54px;
+        }
+
+        .as-sub a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border-radius: 10px;
+            color: #6a6590;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background .15s, color .15s;
+        }
+
+        .as-sub a:hover {
+            background: #f4f1ff;
+            color: #27187e;
+        }
+
+        .as-sub a.on {
+            color: #27187e;
+            font-weight: 800;
+        }
+
+        .as-sub a em {
+            font-style: normal;
+            min-width: 24px;
+            padding: 1px 8px;
+            border-radius: 999px;
+            background: #eeebf8;
+            color: #5a3df0;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .as-sub a.on em {
+            background: #5a3df0;
+            color: #fff;
+        }
+
+        .as-post {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 60px;
+            margin-top: 10px;
+            border-radius: 14px;
+            background: #1f1470;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background .15s;
+        }
+
+        .as-post:hover {
+            background: #2d1d9a;
+        }
+
+        .main-area {
+            min-width: 0;
+            position: relative;
+        }
+
+        /* ── Shared helpers kept for other pages ── */
         .header-btn {
             background: none;
             border: none;
@@ -215,10 +567,6 @@
             justify-content: center;
             border-radius: 8px;
             transition: background 0.2s;
-        }
-
-        .header-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
         }
 
         .btn-login {
@@ -264,451 +612,7 @@
             background: var(--purple-dark);
         }
 
-        /* ── Layout ── */
-        .app-wrapper {
-            display: flex;
-            min-height: calc(100vh - 92px);
-        }
-
-        .main-area {
-            flex: 1;
-            min-width: 0;
-            position: relative;
-        }
-
-        /* ===================================================================
-           SIDEBAR / DRAWER
-           desktop (dashboard pages): static column
-           mobile: slide-in drawer with backdrop, staggered items, swipe-to-close
-        =================================================================== */
-        .global-sidebar {
-            width: 276px;
-            background: #fff;
-            border-right: 1.5px solid #e7e3f5;
-            flex-shrink: 0;
-            position: sticky;
-            top: 92px;
-            height: calc(100vh - 92px);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            z-index: 900;
-            font-family: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-        }
-
-        /* hidden on desktop unless we're in an account area */
-        .no-sidebar .global-sidebar {
-            display: none;
-        }
-
-        .sb-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 9998;
-            background: rgba(24, 14, 70, .5);
-            -webkit-backdrop-filter: blur(4px);
-            backdrop-filter: blur(4px);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity .35s ease, visibility 0s linear .35s;
-        }
-
-        .sb-backdrop.active {
-            opacity: 1;
-            visibility: visible;
-            transition-delay: 0s;
-        }
-
-        .sb-top {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            padding: 18px 18px 10px 22px;
-            flex-shrink: 0;
-        }
-
-        .sb-logo {
-            font-size: 23px;
-            font-weight: 500;
-            letter-spacing: .02em;
-            text-transform: uppercase;
-            text-decoration: none;
-            color: #27187e;
-            white-space: nowrap;
-        }
-
-        .sb-logo b {
-            font-weight: 500;
-            color: #5a3df0;
-        }
-
-        .sb-logo i {
-            font-style: normal;
-            margin-left: 8px;
-            padding-left: 8px;
-            border-left: 1px solid #bdb7de;
-        }
-
-        .sb-close {
-            width: 42px;
-            height: 42px;
-            border: 0;
-            border-radius: 50%;
-            background: #f1f4f9;
-            color: #27187e;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            transition: background .2s, transform .2s;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .sb-close:hover {
-            background: #e6e9f4;
-        }
-
-        .sb-close:active {
-            transform: scale(.9);
-        }
-
-        .sb-scroll {
-            flex: 1;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            padding: 14px 16px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        /* rows must keep their height; the list scrolls instead of squashing */
-        .sb-scroll>* {
-            flex-shrink: 0;
-        }
-
-        /* no focus ring on the close button after a tap (keyboard focus still shows) */
-        .sb-close:focus:not(:focus-visible) {
-            outline: none;
-        }
-
-        /* user card / guest card */
-        .sb-card {
-            position: relative;
-            overflow: hidden;
-            border-radius: 22px;
-            padding: 18px;
-            margin-bottom: 10px;
-            color: #fff;
-            background: linear-gradient(135deg, #27187e 0%, #4b2ee0 60%, #6b48ff 100%);
-            box-shadow: 0 14px 30px rgba(75, 46, 224, .28);
-        }
-
-        .sb-card::after {
-            content: '';
-            position: absolute;
-            right: -40px;
-            top: -50px;
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, .1);
-        }
-
-        @media (max-width: 860px) and (max-height: 760px) {
-            .sb-top {
-                padding: 12px 14px 6px 20px;
-            }
-
-            .sb-scroll {
-                padding: 8px 14px;
-                gap: 4px;
-            }
-
-            .sb-card {
-                padding: 14px;
-                margin-bottom: 4px;
-            }
-
-            .sb-avatar {
-                width: 42px;
-                height: 42px;
-                font-size: 18px;
-            }
-
-            .sb-label {
-                padding: 10px 8px 2px;
-            }
-
-            .sb-link {
-                min-height: 48px;
-            }
-
-            .sb-ic {
-                width: 34px;
-                height: 34px;
-            }
-
-            .sb-foot {
-                padding-top: 8px;
-            }
-
-            .sb-logout {
-                height: 46px;
-            }
-        }
-
-        .sb-user {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .sb-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            display: grid;
-            place-items: center;
-            background: rgba(255, 255, 255, .2);
-            border: 2px solid rgba(255, 255, 255, .5);
-            font-size: 20px;
-            font-weight: 800;
-        }
-
-        .sb-user div {
-            min-width: 0;
-        }
-
-        .sb-user b {
-            display: block;
-            font-size: 17px;
-            font-weight: 700;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .sb-user small {
-            display: block;
-            margin-top: 2px;
-            font-size: 12.5px;
-            opacity: .8;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .sb-guest-t {
-            position: relative;
-            z-index: 1;
-            font-size: 18px;
-            font-weight: 700;
-            line-height: 1.25;
-        }
-
-        .sb-guest-s {
-            position: relative;
-            z-index: 1;
-            margin: 4px 0 14px;
-            font-size: 13px;
-            opacity: .85;
-        }
-
-        .sb-btns {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .sb-btn {
-            height: 46px;
-            border-radius: 14px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 14.5px;
-            font-weight: 800;
-            letter-spacing: .02em;
-            text-transform: uppercase;
-            transition: transform .15s, background .2s;
-        }
-
-        .sb-btn:active {
-            transform: scale(.96);
-        }
-
-        .sb-btn.ghost {
-            border: 1.5px solid rgba(255, 255, 255, .7);
-            color: #fff;
-        }
-
-        .sb-btn.ghost:hover {
-            background: rgba(255, 255, 255, .15);
-        }
-
-        .sb-btn.solid {
-            background: #fff;
-            color: #4b2ee0;
-        }
-
-        .sb-label {
-            padding: 14px 8px 4px;
-            font-size: 11.5px;
-            font-weight: 800;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            color: #9a94b8;
-        }
-
-        .sb-link {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            min-height: 54px;
-            padding: 8px 12px 8px 10px;
-            border-radius: 16px;
-            color: #1b1550;
-            font-size: 16px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background .2s, color .2s;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .sb-link:hover {
-            background: #f4f1ff;
-        }
-
-        .sb-link:active {
-            background: #ece9ff;
-        }
-
-        .sb-ic {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            flex-shrink: 0;
-            display: grid;
-            place-items: center;
-            background: #f1f0fb;
-            color: #5a3df0;
-            transition: background .2s, color .2s, transform .25s;
-        }
-
-        .sb-link:hover .sb-ic {
-            transform: scale(1.08) rotate(-4deg);
-        }
-
-        .sb-chev {
-            margin-left: auto;
-            color: #b4aed3;
-            opacity: 0;
-            transform: translateX(-6px);
-            transition: opacity .2s, transform .2s;
-        }
-
-        .sb-link:hover .sb-chev {
-            opacity: 1;
-            transform: none;
-        }
-
-        .sb-link.active {
-            background: #ece9ff;
-            color: #3a22b8;
-            font-weight: 800;
-        }
-
-        .sb-link.active .sb-ic {
-            background: #5a3df0;
-            color: #fff;
-            box-shadow: 0 6px 14px rgba(90, 61, 240, .35);
-        }
-
-        .sb-link.active::before {
-            content: '';
-            position: absolute;
-            left: -16px;
-            top: 12px;
-            bottom: 12px;
-            width: 5px;
-            border-radius: 0 6px 6px 0;
-            background: #5a3df0;
-        }
-
-        .sb-link.cta {
-            margin-top: 6px;
-            background: #5a3df0;
-            color: #fff;
-            font-weight: 800;
-        }
-
-        .sb-link.cta .sb-ic {
-            background: rgba(255, 255, 255, .2);
-            color: #fff;
-        }
-
-        .sb-link.cta:hover {
-            background: #4929d8;
-        }
-
-        .sb-foot {
-            flex-shrink: 0;
-            padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));
-            border-top: 1px solid #efecf8;
-        }
-
-        .sb-logout {
-            width: 100%;
-            height: 50px;
-            border: 0;
-            border-radius: 16px;
-            background: #fdecf0;
-            color: var(--danger);
-            font: inherit;
-            font-size: 15px;
-            font-weight: 800;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            transition: background .2s, transform .15s;
-        }
-
-        .sb-logout:hover {
-            background: #fadbe4;
-        }
-
-        .sb-logout:active {
-            transform: scale(.97);
-        }
-
-        .sb-copy {
-            text-align: center;
-            font-size: 12px;
-            color: #9a94b8;
-            font-weight: 600;
-        }
-
-        /* desktop static sidebar: no drawer chrome, no entrance animation */
-        @media (min-width: 861px) {
-            .sb-card.is-guest {
-                display: none;
-            }
-
-            .sb-link.active::before {
-                left: -16px;
-            }
-        }
-
-        /* ── Search Overlay (kept as before) ── */
+        /* ── Search Overlay ── */
         .search-overlay {
             position: fixed;
             top: -100%;
@@ -796,21 +700,25 @@
             border: 1px solid #f5c6c6;
         }
 
-        /* ===== MEDIUM SCREENS ===== */
+        /* ===== MEDIUM ===== */
         @media (max-width: 1180px) {
             .ah-logo {
                 font-size: 26px;
             }
 
-            .ah-nav {
-                gap: 16px;
+            .acct-shell {
+                grid-template-columns: 260px minmax(0, 1fr);
+                gap: 20px;
             }
         }
 
-        /* ===== MOBILE: compact header + drawer ===== */
+        /* ===== MOBILE ===== */
         @media (max-width: 860px) {
+            :root {
+                --hd: 64px;
+            }
+
             .ah-in {
-                min-height: 64px;
                 padding: 8px 14px;
             }
 
@@ -823,72 +731,186 @@
                 padding-left: 7px;
             }
 
-            .ah-nav {
+            .ah-right {
+                gap: 4px;
+            }
+
+            .ah-post,
+            .ah-login,
+            .ah-acct span {
                 display: none;
             }
 
-            .ah-burger {
+            .ah-search,
+            .ah-acct {
+                display: inline-flex;
+                width: 44px;
+                height: 44px;
+                padding: 0;
+                align-items: center;
+                justify-content: center;
+                border: 0;
+                border-radius: 50%;
+                background: none;
+                color: #27187e;
+                cursor: pointer;
+            }
+
+            .ah-search:active,
+            .ah-acct:active {
+                background: #f1f4f9;
+            }
+
+            .is-guest-hdr .ah-acct {
                 display: inline-flex;
             }
 
-            .app-wrapper {
-                min-height: calc(100vh - 64px);
+            /* ---- account drawer (slides in from the right) ---- */
+            .acc-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 1;
+                background: rgba(24, 14, 70, .5);
+                -webkit-backdrop-filter: blur(4px);
+                backdrop-filter: blur(4px);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .35s ease, visibility 0s linear .35s;
             }
 
-            .sb-top {
-                display: flex;
+            .acc-backdrop.on {
+                opacity: 1;
+                visibility: visible;
+                transition-delay: 0s;
             }
 
-            .global-sidebar,
-            .no-sidebar .global-sidebar {
-                display: flex !important;
+            .acc-menu {
                 position: fixed;
                 top: 0;
-                left: 0;
+                right: 0;
                 bottom: 0;
+                left: auto;
+                width: min(86vw, 340px);
                 height: 100vh;
                 height: 100dvh;
-                width: min(86vw, 336px);
-                border: 0;
-                border-radius: 0 30px 30px 0;
-                z-index: 9999;
-                transform: translateX(-104%);
-                visibility: hidden;
+                max-height: none;
+                margin: 0;
+                padding: 6px 14px calc(24px + env(safe-area-inset-bottom, 0px));
+                border-radius: 30px 0 0 30px;
+                opacity: 1;
+                transform: translateX(104%);
                 box-shadow: none;
+                overscroll-behavior: contain;
                 transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease, visibility 0s linear .45s;
                 will-change: transform;
             }
 
-            .global-sidebar.active {
-                transform: translateX(0);
-                visibility: visible;
-                box-shadow: 28px 0 70px rgba(24, 14, 70, .4);
-                transition-delay: 0s;
+            .acc-menu.on {
+                transform: none;
+                box-shadow: -28px 0 70px rgba(24, 14, 70, .4);
             }
 
-            /* staggered entrance for every row */
-            .sb-item {
+            .acc-menu::before {
+                display: none;
+            }
+
+            .acc-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 12px 2px 12px 6px;
+            }
+
+            .acc-logo {
+                font-size: 22px;
+                font-weight: 500;
+                letter-spacing: .02em;
+                text-transform: uppercase;
+                text-decoration: none;
+                color: #27187e;
+                white-space: nowrap;
+            }
+
+            .acc-logo b {
+                font-weight: 500;
+                color: #5a3df0;
+            }
+
+            .acc-logo i {
+                font-style: normal;
+                margin-left: 7px;
+                padding-left: 7px;
+                border-left: 1px solid #bdb7de;
+            }
+
+            .acc-close {
+                width: 42px;
+                height: 42px;
+                border: 0;
+                border-radius: 50%;
+                background: #f1f4f9;
+                color: #27187e;
+                display: grid;
+                place-items: center;
+                cursor: pointer;
+            }
+
+            .acc-close:active {
+                background: #e6e9f4;
+            }
+
+            .acc-menu.on .acc-close svg {
+                animation: accSpin .6s cubic-bezier(.22, 1, .36, 1) .2s both;
+            }
+
+            .acc-big {
+                display: flex;
+                height: 56px;
+                margin-bottom: 10px;
+                align-items: center;
+                justify-content: center;
+                border-radius: 12px;
+                background: #1f1470;
+                color: #fff;
+                font-size: 17px;
+                font-weight: 800;
+                text-transform: uppercase;
+                text-decoration: none;
+            }
+
+            .m-only {
+                display: block;
+            }
+
+            .d-only {
+                display: none !important;
+            }
+
+            /* staggered entrance */
+            .sb-i {
                 opacity: 0;
-                transform: translateX(-18px);
+                transform: translateX(22px);
             }
 
-            .global-sidebar.active .sb-item {
+            .acc-menu.on .sb-i {
                 opacity: 1;
                 transform: none;
                 transition: opacity .45s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
                 transition-delay: calc(var(--i, 0) * 45ms + 140ms);
             }
 
-            .global-sidebar.active .sb-close svg {
-                animation: sbSpin .6s cubic-bezier(.22, 1, .36, 1) .2s both;
+            .acct-shell {
+                display: block;
+                padding: 0;
             }
 
-            .sb-link.active::before {
-                left: -16px;
+            .acct-side {
+                display: none;
             }
         }
 
-        @keyframes sbSpin {
+        @keyframes accSpin {
             from {
                 opacity: 0;
                 transform: rotate(-120deg) scale(.4);
@@ -902,14 +924,10 @@
 
         @media (prefers-reduced-motion: reduce) {
 
-            .global-sidebar,
-            .sb-backdrop,
-            .sb-item,
-            .global-sidebar.active .sb-item,
-            .global-sidebar.active .sb-close svg {
+            .acc-menu,
+            .sb-i,
+            .acc-backdrop {
                 transition-duration: .01s !important;
-                transition-delay: 0s !important;
-                animation: none !important;
             }
         }
     </style>
@@ -919,188 +937,327 @@
     @stack('styles')
 </head>
 
-<body
-    class="{{ (request()->is('dashboard') || request()->is('private/*') || request()->is('ads/create') || request()->is('ads/*/edit')) && auth()->check() ? 'has-sidebar' : 'no-sidebar' }}">
+@php
+    // pages that get the account link card on the left
+    $acct =
+        auth()->check() &&
+        (request()->is('dashboard') ||
+            request()->is('private/*'));
 
-    <header class="main-header">
+    if (auth()->check()) {
+        $adCounts = \App\Models\Ad::where('user_id', auth()->id())
+            ->selectRaw('status, count(*) as c')
+            ->groupBy('status')
+            ->pluck('c', 'status');
+        $promotedCount = \App\Models\Ad::where('user_id', auth()->id())->where('is_promoted', true)->count();
+        $curStatus = request()->routeIs('ads.index') ? request('status', 'active') : null;
+        if ($curStatus === 'all') {
+            $curStatus = 'active';
+        }
+    }
+
+    $uName = auth()->check() ? auth()->user()->name : '';
+    $uInit = strtoupper(mb_substr($uName ?: 'U', 0, 1));
+@endphp
+
+<body class="{{ $acct ? 'has-sidebar' : 'no-sidebar' }}">
+
+    <header class="main-header {{ auth()->check() ? '' : 'is-guest-hdr' }}">
         <div class="ah-in">
             <a href="{{ route('home') }}" class="ah-logo">Deep<b>Escorts</b><i>IN</i></a>
 
-            <nav class="ah-nav">
-                @auth
-                    <a class="ah-login" href="{{ url('/dashboard') }}">Dashboard</a>
-                @else
+            <div class="ah-right">
+                @guest
                     <a class="ah-login" href="{{ route('login') }}">Log in</a>
-                @endauth
+                @endguest
                 <a class="ah-post" href="{{ route('ads.create') }}">Post your ad</a>
-            </nav>
 
-            <button type="button" class="ah-burger" id="openSidebarBtn" aria-label="Open menu"
-                aria-controls="globalSidebar" aria-expanded="false">
-                <span><i></i></span>
-            </button>
+                <button type="button" class="ah-search" id="hdrSearch" aria-label="Search">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                </button>
+
+                <div class="acc-wrap">
+                    <button type="button" class="ah-acct" id="acctBtn" aria-label="Account" aria-haspopup="true"
+                        aria-expanded="false" aria-controls="acctMenu">
+                        @auth
+                        {{-- Logged-in: User icon --}}
+                        <span>Account</span>
+                        <svg width="28" height="28" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="9.5"/>
+                            <circle cx="12" cy="10" r="3.2"/>
+                            <path d="M5.6 18.6c1.4-2.4 3.7-3.6 6.4-3.6s5 1.2 6.4 3.6"/>
+                        </svg>
+                    @else
+                        {{-- Guest: Hamburger icon --}}
+                        <svg width="28" height="28" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round">
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    @endauth
+                    </button>
+
+                    <div class="acc-backdrop" id="acctBackdrop"></div>
+
+                    <div class="acc-menu" id="acctMenu" role="menu" aria-label="Account menu">
+                        <div class="acc-top sb-i" style="--i:0">
+                            <a href="{{ route('home') }}" class="acc-logo">Deep<b>Escorts</b><i>IN</i></a>
+                            <button type="button" class="acc-close" id="acctClose" aria-label="Close menu">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round">
+                                    <path d="M5 5l14 14M19 5 5 19" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <a class="acc-big sb-i" style="--i:1" href="{{ route('ads.create') }}">Post your ad</a>
+
+                        @auth
+                            <div class="acc-user sb-i" style="--i:2">
+                                <span class="acc-av">{{ $uInit }}</span>
+                                <div><b>{{ $uName }}</b><small>{{ auth()->user()->email }}</small></div>
+                            </div>
+
+                            {{-- desktop: plain link --}}
+                            <a class="acc-link d-only {{ request()->routeIs('ads.index') ? 'active' : '' }}"
+                                href="{{ route('ads.index') }}">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+                                    <path d="m3 13 9 5 9-5" />
+                                    <path d="m3 17.5 9 5 9-5" />
+                                </svg>
+                                <span>My Ads</span>
+                                <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                                    <path d="m9 6 6 6-6 6" />
+                                </svg>
+                            </a>
+
+                            {{-- mobile: expandable group with status links --}}
+                            <div class="acc-grp m-only sb-i" style="--i:3">
+                                <button type="button" class="acc-link acc-tg"
+                                    aria-expanded="{{ request()->routeIs('ads.index') ? 'true' : 'false' }}">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+                                        <path d="m3 13 9 5 9-5" />
+                                        <path d="m3 17.5 9 5 9-5" />
+                                    </svg>
+                                    <span>My Ads</span>
+                                    <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                                        <path d="m9 6 6 6-6 6" />
+                                    </svg>
+                                </button>
+                                <div class="acc-sub {{ request()->routeIs('ads.index') ? 'open' : '' }}">
+                                    <div>
+                                        <a href="{{ route('ads.index', ['status' => 'active']) }}"
+                                            class="{{ ($curStatus ?? null) === 'active' ? 'on' : '' }}">Active
+                                            <em>{{ $adCounts['active'] ?? 0 }}</em></a>
+                                        <a href="{{ route('ads.index', ['status' => 'draft']) }}"
+                                            class="{{ ($curStatus ?? null) === 'draft' ? 'on' : '' }}">Draft
+                                            <em>{{ $adCounts['draft'] ?? 0 }}</em></a>
+                                        <a href="{{ route('ads.index', ['status' => 'promoted']) }}"
+                                            class="{{ ($curStatus ?? null) === 'promoted' ? 'on' : '' }}">Promoted
+                                            <em>{{ $promotedCount ?? 0 }}</em></a>
+                                        <a href="{{ route('ads.index', ['status' => 'paused']) }}"
+                                            class="{{ ($curStatus ?? null) === 'paused' ? 'on' : '' }}">Paused
+                                            <em>{{ $adCounts['paused'] ?? 0 }}</em></a>
+                                        <a href="{{ route('ads.index', ['status' => 'expired']) }}"
+                                            class="{{ ($curStatus ?? null) === 'expired' ? 'on' : '' }}">Expired
+                                            <em>{{ $adCounts['expired'] ?? 0 }}</em></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a class="acc-link d-only sb-i {{ request()->routeIs('dashboard') ? 'active' : '' }}"
+                                style="--i:4" href="{{ route('dashboard') }}">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                                    <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                                    <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                                    <rect x="3" y="16" width="7" height="5" rx="1.5" />
+                                </svg>
+                                <span>Dashboard</span>
+                                <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                                    <path d="m9 6 6 6-6 6" />
+                                </svg>
+                            </a>
+                            <a class="acc-link sb-i {{ request()->routeIs('profile.billing') ? 'active' : '' }}"
+                                style="--i:4" href="{{ route('profile.billing') }}">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
+                                    <path d="M9 8h6M9 12h6" />
+                                </svg>
+                                <span>Billing History</span>
+                                <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                                    <path d="m9 6 6 6-6 6" />
+                                </svg>
+                            </a>
+
+                            <div class="acc-sep sb-i" style="--i:5"></div>
+
+                            <a class="acc-link sb-i" style="--i:6" href="{{ route('home') }}">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linejoin="round">
+                                    <path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5Z" />
+                                </svg>
+                                <span>Home</span>
+                            </a>
+                            <a class="acc-link sb-i" style="--i:7" href="{{ route('search') }}">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="m21 21-4.35-4.35" />
+                                </svg>
+                                <span>Browse Ads</span>
+                            </a>
+
+                            <div class="acc-sep sb-i" style="--i:8"></div>
+
+                            <form method="POST" action="{{ route('logout') }}" class="sb-i" style="--i:9">
+                                @csrf
+                                <button type="submit" class="acc-link acc-out">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                        <path d="m16 17 5-5-5-5M21 12H9" />
+                                    </svg>
+                                    <span>Log out</span>
+                                </button>
+                            </form>
+                        @else
+                            <a class="acc-link sb-i" style="--i:2" href="{{ route('login') }}">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                                    <path d="m10 17-5-5 5-5M5 12h12" />
+                                </svg>
+                                <span>Log in</span>
+                            </a>
+                            <a class="acc-link sb-i" style="--i:3" href="{{ route('register') }}">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="12" cy="8" r="4" />
+                                    <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+                                </svg>
+                                <span>Sign up</span>
+                            </a>
+                            <div class="acc-sep sb-i" style="--i:4"></div>
+                            <a class="acc-link sb-i" style="--i:5" href="{{ route('home') }}">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linejoin="round">
+                                    <path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5Z" />
+                                </svg>
+                                <span>Home</span>
+                            </a>
+                            <a class="acc-link sb-i" style="--i:6" href="{{ route('search') }}">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="m21 21-4.35-4.35" />
+                                </svg>
+                                <span>Browse Ads</span>
+                            </a>
+                        @endauth
+                    </div>
+                </div>
+            </div>
         </div>
     </header>
 
-    <div class="app-wrapper">
-        <div class="sb-backdrop" id="sidebarOverlay"></div>
+    @if (session('success'))
+        <div
+            style="position:fixed;top:100px;left:50%;transform:translateX(-50%);z-index:9999;min-width:280px;max-width:90vw">
+            <div class="alert alert-success">{{ session('success') }}</div>
+        </div>
+        <script>
+            setTimeout(() => document.querySelector('.alert-success')?.remove(), 3500)
+        </script>
+    @endif
 
-        <aside class="global-sidebar" id="globalSidebar" aria-label="Main menu">
-            <div class="sb-top">
-                <a href="{{ route('home') }}" class="sb-logo">Deep<b>Escorts</b><i>IN</i></a>
-                <button type="button" class="sb-close" id="closeSidebar" aria-label="Close menu">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.4" stroke-linecap="round">
-                        <path d="M5 5l14 14M19 5 5 19" />
-                    </svg>
-                </button>
-            </div>
-
-            <div class="sb-scroll">
-                @auth
-                    <div class="sb-card sb-item" style="--i:0">
-                        <div class="sb-user">
-                            <span class="sb-avatar">{{ strtoupper(mb_substr(auth()->user()->name ?? 'U', 0, 1)) }}</span>
-                            <div>
-                                <b>{{ auth()->user()->name }}</b>
-                                <small>{{ auth()->user()->email }}</small>
-                            </div>
-                        </div>
-                    </div>
-                @else
-                    <div class="sb-card is-guest sb-item" style="--i:0">
-                        <div class="sb-guest-t">Welcome to Deep Escorts</div>
-                        <p class="sb-guest-s">Log in or create a free account to post your ads.</p>
-                        <div class="sb-btns">
-                            <a href="{{ route('login') }}" class="sb-btn ghost">Log in</a>
-                            <a href="{{ route('register') }}" class="sb-btn solid">Sign up</a>
-                        </div>
-                    </div>
-                @endauth
-
-                <div class="sb-label sb-item" style="--i:1">Menu</div>
-
-                <a href="{{ route('home') }}" class="sb-link sb-item {{ request()->routeIs('home') ? 'active' : '' }}"
-                    style="--i:2">
-                    <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-                            <path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5Z" />
-                        </svg></span>
-                    <span>Home</span>
-                    <svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                        <path d="m9 6 6 6-6 6" />
-                    </svg>
-                </a>
-
-                <a href="{{ route('search') }}"
-                    class="sb-link sb-item {{ request()->routeIs('search') ? 'active' : '' }}" style="--i:3">
-                    <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <circle cx="11" cy="11" r="7" />
-                            <path d="m21 21-4.35-4.35" />
-                        </svg></span>
-                    <span>Browse Ads</span>
-                    <svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                        <path d="m9 6 6 6-6 6" />
-                    </svg>
-                </a>
-
-                @auth
-                    <div class="sb-label sb-item" style="--i:4">My account</div>
-
-                    <a href="{{ route('dashboard') }}"
-                        class="sb-link sb-item {{ request()->routeIs('dashboard') ? 'active' : '' }}" style="--i:5">
-                        <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-                                <rect x="3" y="3" width="7" height="9" rx="1.5" />
-                                <rect x="14" y="3" width="7" height="5" rx="1.5" />
-                                <rect x="14" y="12" width="7" height="9" rx="1.5" />
-                                <rect x="3" y="16" width="7" height="5" rx="1.5" />
-                            </svg></span>
-                        <span>Dashboard</span>
-                        <svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                            <path d="m9 6 6 6-6 6" />
-                        </svg>
-                    </a>
-
-                    <a href="{{ route('ads.index') }}"
-                        class="sb-link sb-item {{ request()->routeIs('ads.index') ? 'active' : '' }}" style="--i:6">
-                        <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                                <path d="M8 6h12M8 12h12M8 18h12" />
-                                <path d="M4 6h.01M4 12h.01M4 18h.01" />
-                            </svg></span>
-                        <span>My Ads</span>
-                        <svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                            <path d="m9 6 6 6-6 6" />
-                        </svg>
-                    </a>
-
-                    <a href="{{ route('profile.billing') }}"
-                        class="sb-link sb-item {{ request()->routeIs('profile.billing') ? 'active' : '' }}"
-                        style="--i:7">
-                        <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
-                                <path d="M9 8h6M9 12h6" />
-                            </svg></span>
-                        <span>Billing History</span>
-                        <svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                            <path d="m9 6 6 6-6 6" />
-                        </svg>
-                    </a>
-                @endauth
-
-                <a href="{{ route('ads.create') }}"
-                    class="sb-link cta sb-item {{ request()->routeIs('ads.create') ? 'active' : '' }}"
-                    style="--i:8">
-                    <span class="sb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 2 11 13" />
-                            <path d="M22 2 15 22l-4-9-9-4Z" />
-                        </svg></span>
-                    <span>Post your ad</span>
-                </a>
-            </div>
-
-            <div class="sb-foot sb-item" style="--i:9">
-                @auth
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="sb-logout">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                                <path d="m16 17 5-5-5-5M21 12H9" />
+    @if ($acct)
+        <div class="acct-shell">
+            <aside class="acct-side" aria-label="Account">
+                <div class="as-card">
+                    <details class="as-group" {{ request()->routeIs('ads.index') ? 'open' : '' }}>
+                        <summary class="as-row {{ request()->routeIs('ads.index') ? 'active' : '' }}">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+                                <path d="m3 13 9 5 9-5" />
+                                <path d="m3 17.5 9 5 9-5" />
                             </svg>
-                            Log out
-                        </button>
-                    </form>
-                @else
-                    <div class="sb-copy">© {{ date('Y') }} Deep Escorts</div>
-                @endauth
-            </div>
-        </aside>
+                            <span>My Ads</span>
+                            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </summary>
+                        <div class="as-sub">
+                            <a href="{{ route('ads.index', ['status' => 'active']) }}"
+                                class="{{ $curStatus === 'active' ? 'on' : '' }}">Active
+                                <em>{{ $adCounts['active'] ?? 0 }}</em></a>
+                            <a href="{{ route('ads.index', ['status' => 'draft']) }}"
+                                class="{{ $curStatus === 'draft' ? 'on' : '' }}">Draft
+                                <em>{{ $adCounts['draft'] ?? 0 }}</em></a>
+                            <a href="{{ route('ads.index', ['status' => 'promoted']) }}"
+                                class="{{ $curStatus === 'promoted' ? 'on' : '' }}">Promoted
+                                <em>{{ $promotedCount }}</em></a>
+                            <a href="{{ route('ads.index', ['status' => 'paused']) }}"
+                                class="{{ $curStatus === 'paused' ? 'on' : '' }}">Paused
+                                <em>{{ $adCounts['paused'] ?? 0 }}</em></a>
+                            <a href="{{ route('ads.index', ['status' => 'expired']) }}"
+                                class="{{ $curStatus === 'expired' ? 'on' : '' }}">Expired
+                                <em>{{ $adCounts['expired'] ?? 0 }}</em></a>
+                        </div>
+                    </details>
 
-        <main class="main-area">
-            @if (session('success'))
-                <div
-                    style="position:fixed;top:100px;left:50%;transform:translateX(-50%);z-index:9999;min-width:280px;max-width:90vw">
-                    <div class="alert alert-success">{{ session('success') }}</div>
+                    <a class="as-row {{ request()->routeIs('dashboard') ? 'active' : '' }}"
+                        href="{{ route('dashboard') }}">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                    <a class="as-row {{ request()->routeIs('profile.billing') ? 'active' : '' }}"
+                        href="{{ route('profile.billing') }}">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
+                            <path d="M9 8h6M9 12h6" />
+                        </svg>
+                        <span>Billing History</span>
+                    </a>
+
+                    <a class="as-post" href="{{ route('ads.create') }}">Post your ad</a>
                 </div>
-                <script>
-                    setTimeout(() => document.querySelector('.alert-success')?.remove(), 3500)
-                </script>
-            @endif
+            </aside>
 
+            <main class="main-area">
+                @yield('content')
+            </main>
+        </div>
+    @else
+        <main class="main-area">
             @yield('content')
         </main>
-    </div>
+    @endif
 
     <!-- Search Overlay -->
     <div class="search-overlay" id="searchOverlay">
@@ -1152,128 +1309,104 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            var sidebar = document.getElementById('globalSidebar');
-            var backdrop = document.getElementById('sidebarOverlay');
-            var burger = document.getElementById('openSidebarBtn');
-            var closeBtn = document.getElementById('closeSidebar');
+            var btn = document.getElementById('acctBtn');
+            var menu = document.getElementById('acctMenu');
+            var back = document.getElementById('acctBackdrop');
             var searchOverlay = document.getElementById('searchOverlay');
-            var closeSearch = document.getElementById('closeSearch');
+
+            var closeBtn = document.getElementById('acctClose');
             var mobile = window.matchMedia('(max-width: 860px)');
-            var lastFocus = null;
 
-            /* ---------- drawer ---------- */
-            function openDrawer() {
-                if (!mobile.matches) return;
-                lastFocus = document.activeElement;
-                sidebar.style.transform = '';
-                sidebar.classList.add('active');
-                backdrop.classList.add('active');
-                document.documentElement.classList.add('sb-lock');
-                if (burger) burger.setAttribute('aria-expanded', 'true');
-                setTimeout(function() {
-                    if (closeBtn) closeBtn.focus({
-                        preventScroll: true
-                    });
-                }, 380);
+            function setMenu(on) {
+                menu.classList.toggle('on', on);
+                back.classList.toggle('on', on);
+                btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+                // stop the page behind the drawer from scrolling (phones only)
+                document.documentElement.style.overflow = (on && mobile.matches) ? 'hidden' : '';
             }
-
-            function closeDrawer() {
-                sidebar.classList.remove('active');
-                backdrop.classList.remove('active');
-                backdrop.style.opacity = '';
-                document.documentElement.classList.remove('sb-lock');
-                if (burger) burger.setAttribute('aria-expanded', 'false');
-                if (lastFocus && lastFocus.focus) lastFocus.focus({
-                    preventScroll: true
-                });
-            }
-
-            // kept for any page that calls them directly
-            window.openSidebar = function(e) {
-                if (e && e.preventDefault) e.preventDefault();
-                openDrawer();
-            };
-            window.closeSidebar = closeDrawer;
-
-            if (burger) burger.addEventListener('click', openDrawer);
-            if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-            if (backdrop) backdrop.addEventListener('click', closeDrawer);
-
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                setMenu(!menu.classList.contains('on'));
+            });
+            if (closeBtn) closeBtn.addEventListener('click', function() {
+                setMenu(false);
+            });
+            back.addEventListener('click', function() {
+                setMenu(false);
+            });
             document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && sidebar.classList.contains('active')) closeDrawer();
+                if (e.key === 'Escape') {
+                    setMenu(false);
+                    searchOverlay.classList.remove('active');
+                }
+            });
+            menu.addEventListener('click', function(e) {
+                if (e.target.closest('a[href]')) setMenu(false);
+            });
+            document.addEventListener('click', function(e) {
+                if (!menu.contains(e.target) && !btn.contains(e.target)) setMenu(false);
             });
 
-            // close after tapping a link (page is about to change)
-            sidebar.addEventListener('click', function(e) {
-                var a = e.target.closest('a[href]');
-                if (a && sidebar.classList.contains('active')) {
-                    backdrop.classList.remove('active');
-                    document.documentElement.classList.remove('sb-lock');
-                }
+            // My Ads group (mobile): expand / collapse the status links
+            var tg = menu.querySelector('.acc-tg');
+            if (tg) tg.addEventListener('click', function() {
+                var open = tg.getAttribute('aria-expanded') !== 'true';
+                tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+                tg.nextElementSibling.classList.toggle('open', open);
+            });
+
+            // swipe right to close the drawer
+            var sx = 0, sdx = 0, sdrag = false;
+            menu.addEventListener('touchstart', function(e) {
+                if (!mobile.matches || !menu.classList.contains('on')) return;
+                sx = e.touches[0].clientX; sdx = 0; sdrag = true;
+                menu.style.transition = 'none';
+            }, {passive: true});
+            menu.addEventListener('touchmove', function(e) {
+                if (!sdrag) return;
+                sdx = Math.max(0, e.touches[0].clientX - sx);
+                menu.style.transform = 'translateX(' + sdx + 'px)';
+            }, {passive: true});
+            menu.addEventListener('touchend', function() {
+                if (!sdrag) return;
+                sdrag = false;
+                menu.style.transition = '';
+                menu.style.transform = '';
+                if (sdx > 70) setMenu(false);
             });
 
             // leaving mobile width resets everything
-            function onBreakpoint() {
-                if (!mobile.matches) {
-                    sidebar.classList.remove('active');
-                    backdrop.classList.remove('active');
-                    sidebar.style.transform = '';
-                    document.documentElement.classList.remove('sb-lock');
-                }
-            }
-            if (mobile.addEventListener) mobile.addEventListener('change', onBreakpoint);
-            else mobile.addListener(onBreakpoint);
+            var onBp = function() { if (!mobile.matches) setMenu(false); };
+            if (mobile.addEventListener) mobile.addEventListener('change', onBp);
+            else mobile.addListener(onBp);
 
-            /* ---------- swipe left to close (drawer follows the finger) ---------- */
-            var startX = 0,
-                dx = 0,
-                dragging = false;
+            // pages that used the old drawer still work
+            window.openSidebar = function(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                setMenu(true);
+            };
+            window.closeSidebar = function() {
+                setMenu(false);
+            };
 
-            sidebar.addEventListener('touchstart', function(e) {
-                if (!sidebar.classList.contains('active')) return;
-                startX = e.touches[0].clientX;
-                dx = 0;
-                dragging = true;
-                sidebar.style.transition = 'none';
-            }, {
-                passive: true
-            });
-
-            sidebar.addEventListener('touchmove', function(e) {
-                if (!dragging) return;
-                dx = Math.min(0, e.touches[0].clientX - startX);
-                sidebar.style.transform = 'translateX(' + dx + 'px)';
-                backdrop.style.opacity = String(Math.max(0, 1 + dx / sidebar.offsetWidth));
-            }, {
-                passive: true
-            });
-
-            sidebar.addEventListener('touchend', function() {
-                if (!dragging) return;
-                dragging = false;
-                sidebar.style.transition = '';
-                if (dx < -70) {
-                    sidebar.style.transform = 'translateX(-104%)';
-                    closeDrawer();
-                    setTimeout(function() {
-                        sidebar.style.transform = '';
-                    }, 480);
-                } else {
-                    sidebar.style.transform = '';
-                    backdrop.style.opacity = '';
-                }
-            });
-
-            /* ---------- search overlay (unchanged) ---------- */
+            // search overlay
             window.openSearch = function(e) {
                 if (e) e.preventDefault();
                 searchOverlay.classList.add('active');
             };
-
-            function closeSearchOverlay() {
+            var hs = document.getElementById('hdrSearch');
+            if (hs) hs.addEventListener('click', window.openSearch);
+            var cs = document.getElementById('closeSearch');
+            if (cs) cs.addEventListener('click', function() {
                 searchOverlay.classList.remove('active');
-            }
-            if (closeSearch) closeSearch.addEventListener('click', closeSearchOverlay);
+            });
+
+            @if (auth()->check() && request()->routeIs('dashboard'))
+                // on phones the account area opens on My Ads instead of the dashboard
+                if (window.matchMedia('(max-width: 860px)').matches) {
+                    window.location.replace(@json(route('ads.index')));
+                }
+            @endif
         });
     </script>
     @stack('scripts')
