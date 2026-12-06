@@ -11,10 +11,9 @@ use App\Models\AdSetting;
 use App\Models\ServiceCategory;
 use App\Models\State;
 use App\Services\Plans\PlanUsageService;
+use App\Support\AdPath;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class AdController extends Controller
 {
@@ -40,7 +39,7 @@ class AdController extends Controller
     // ── Show create form ──────────────────────────────────────────────────────
     public function create()
     {
-        $this->planUsageService->ensureCanPostAd(auth()->user());
+        $this->ensureCanPost();
 
         $settings   = AdSetting::get();
         $states     = State::where('is_active', true)
@@ -58,7 +57,7 @@ class AdController extends Controller
     public function store(StoreAdRequest $request)
     {
         if ($request->action === 'publish') {
-            $this->planUsageService->ensureCanPostAd(auth()->user());
+            $this->ensureCanPost();
         }
 
         $ad = null;
@@ -111,7 +110,7 @@ class AdController extends Controller
         });
 
         if ($publishedNow) {
-            $this->planUsageService->recordPublishedAd(auth()->user());
+            $this->recordPublished();
         }
 
         return redirect()->route('ads.show', $ad)
@@ -163,8 +162,8 @@ class AdController extends Controller
         DB::transaction(function () use ($request, $ad) {
             $settings = AdSetting::get();
 
+            // NOTE: location (district_id) is locked once an ad is created.
             $ad->update([
-                'district_id'     => $request->integer('district_id'),
                 'title'           => $request->title,
                 'description'     => $this->sanitizeDescription($request->description),
                 'name'            => $request->name,
@@ -176,11 +175,10 @@ class AdController extends Controller
                 'alt_contact'     => $request->alt_contact,
             ]);
 
-            // Remove deleted images
-            $keepIds = $request->input('existing_images', []);
+            // Remove images the user took out (edit form sends keep_images[])
+            $keepIds = array_map('intval', (array) $request->input('keep_images', $request->input('existing_images', [])));
             $ad->images()->whereNotIn('id', $keepIds)->each(function (AdImage $img) {
-                Storage::disk('public')->delete($img->path);
-                Storage::disk('public')->delete($img->thumbnail_path);
+                $this->deleteImageFiles($img);
                 $img->delete();
             });
 
@@ -192,6 +190,8 @@ class AdController extends Controller
                     $this->handleImageUpload($ad, $request->file('images'), $remaining);
                 }
             }
+
+            $this->syncCover($ad);
 
             // Sync services
             if ($request->filled('services')) {
@@ -206,9 +206,9 @@ class AdController extends Controller
             }
 
             if ($request->action === 'publish' && $ad->isDraft()) {
-                $this->planUsageService->ensureCanPostAd(auth()->user());
+                $this->ensureCanPost();
                 $ad->publish();
-                $this->planUsageService->recordPublishedAd(auth()->user());
+                $this->recordPublished();
             }
         });
 
@@ -220,10 +220,9 @@ class AdController extends Controller
     {
         $this->authorizeAd($ad);
 
-        $ad->images->each(function (AdImage $img) {
-            Storage::disk('public')->delete($img->path);
-            Storage::disk('public')->delete($img->thumbnail_path);
-        });
+        // files outside the new folder (older uploads) first, then the whole ad folder
+        $ad->images->each(fn(AdImage $img) => $this->deleteImageFiles($img));
+        AdPath::deleteAd($ad);
 
         $ad->delete();
 
@@ -261,27 +260,65 @@ class AdController extends Controller
     //  PRIVATE HELPERS
     // ═══════════════════════════════════════════════════════════════════════════
 
+    /**
+     * Saves uploads to users/user_{id}/ads/ad_{id}/images/ (see App\Support\AdPath).
+     */
     private function handleImageUpload(Ad $ad, array $files, int $max): void
     {
-        $files   = array_slice($files, 0, $max);
-        $isFirst = $ad->images()->count() === 0;
+        $files = array_slice($files, 0, $max);
+        $next  = $ad->images()->exists() ? ((int) $ad->images()->max('sort_order')) + 1 : 0;
 
-        foreach ($files as $index => $file) {
-            $extension = strtolower((string) $file->getClientOriginalExtension());
-            $extension = $extension !== '' ? $extension : 'jpg';
-            $filename  = Str::uuid() . '.' . $extension;
-
-            // Store original
-            $file->storeAs('ads/original', $filename, 'public');
-
-            $storedPath = 'ads/original/' . $filename;
+        foreach ($files as $file) {
+            $path = AdPath::storeImage($ad, $file, $next + 1);
 
             $ad->images()->create([
-                'path'           => $storedPath,
-                'thumbnail_path' => $storedPath,
-                'sort_order'     => $ad->images()->count() + $index,
-                'is_cover'       => $isFirst && $index === 0,
+                'path'           => $path,
+                'thumbnail_path' => $path, // resized thumbs can go to AdPath::thumb() later
+                'sort_order'     => $next,
+                'is_cover'       => false,
             ]);
+
+            $next++;
+        }
+
+        $this->syncCover($ad);
+    }
+
+    /** Deletes the original (and separate thumbnail, if any) of one image. */
+    private function deleteImageFiles(AdImage $img): void
+    {
+        AdPath::deleteFile($img->path);
+
+        if ($img->thumbnail_path && $img->thumbnail_path !== $img->path) {
+            AdPath::deleteFile($img->thumbnail_path);
+        }
+    }
+
+    /** First image (by sort order) is always the cover. */
+    private function syncCover(Ad $ad): void
+    {
+        $first = $ad->images()->orderBy('sort_order')->orderBy('id')->first();
+
+        if (!$first) {
+            return;
+        }
+
+        $ad->images()->where('id', '!=', $first->id)->update(['is_cover' => false]);
+        $first->update(['is_cover' => true]);
+    }
+
+    // ── Plan limits (switch with ADS_ENFORCE_LIMITS in .env, see config/ads.php) ──
+    private function ensureCanPost(): void
+    {
+        if (config('ads.enforce_limits')) {
+            $this->planUsageService->ensureCanPostAd(auth()->user());
+        }
+    }
+
+    private function recordPublished(): void
+    {
+        if (config('ads.enforce_limits')) {
+            $this->planUsageService->recordPublishedAd(auth()->user());
         }
     }
 
